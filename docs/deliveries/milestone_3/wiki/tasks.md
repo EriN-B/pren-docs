@@ -65,3 +65,23 @@ MS3 ist der letzte Meilenstein für die Zulassung zum Kompetenznachweis. Danach 
 - [ ] 4.1: Tabelle rausnehmen
 - [ ] IMU als Backup beschreiben
 - [ ] Kapitel besser untereinander verlinken
+## I. Einheitlicher Grafikstil
+Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte und Hilfsfunktionen: `docs/library/diagramme.typ` (Schrift Inter, Linien 0.8 pt #374151, Rechner #1f2937, Sensor blau, Aktor orange, Legende). Referenzbeispiel: Systemdiagramm (`milestone_3/assets/systemdiagramm.typ`). Im Code markiert mit `TODO(grafik-stil)` → `grep -rn "TODO(grafik-stil)" docs/`.
+- [x] Systemdiagramm (Abb. Elektronik) nativ in Typst neu gezeichnet
+- [ ] NX-Momentenverlauf Beinprüfstand (`loesungskonzept.typ`, Berechnungen) als eigener Graph neu zeichnen (NX-Daten als CSV)
+- [ ] Pinbelegung Pico 2 (draw.io, Anhang) an Farben/Schrift anpassen
+- [ ] Pinbelegung Raspberry Pi 4 (draw.io, Anhang) an Farben/Schrift anpassen
+- [ ] Pinout Pico 2 allgemein (Fremdgrafik, Anhang): Quelle angeben oder nachzeichnen
+- [ ] Foto Beinprüfstand: einheitlich zuschneiden, Beschriftungen im Diagramm-Stil
+- [ ] Neue Grafiken (Kontext-, Ablauf-, Zustandsdiagramm, SW-Architektur, Energieversorgung) direkt mit `diagramme.typ` erstellen
+- [ ] Grafiken aus MS1/MS2 beim Übernehmen in den Schlussbericht prüfen
+
+## J. Offene Punkte aus den übernommenen Kapiteln (27.11.)
+- [ ] Versuchsbericht: Strom beim Aufstehen («3.5 A prüfen») und Messmittel («Netzteil oder Multimeter») klären (Jan)
+- [ ] Versuchsbericht: 36 % → 35 %, 1.64 Nm → 1.63 Nm prüfen (Jan)
+- [ ] Texte wurden 1:1 übernommen (keine Korrekturen). Verfassende prüfen Schreibweisen selbst, z. B. «RaspberryPi», «Raspberry Pico», «Taster/Schalter Stellungen», «Bild/Spracherkennung» (Erin: Pinbelegung)
+- [ ] Verbindungstexte fehlen noch: Systemdiagramm im Lösungskonzept, Schnittstellen und Berechnungen (Material dafür liegt 1:1 im Anhang bzw. im Testnachweis)
+- [ ] Servo-Quelle: Shop-Link durch Datenblatt ersetzen (`quellen.bib`, `hebu-servo-946r`)
+- [ ] Systemdiagramm: «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi klären, «PMW» → «PWM»
+- [ ] Hauptschalter: Entscheid ADC oder Hilfskontakt
+- [ ] Schnittstellen: UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx` ergänzen
