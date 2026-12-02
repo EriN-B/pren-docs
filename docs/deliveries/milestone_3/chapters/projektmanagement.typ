@@ -12,7 +12,29 @@
 
 == Projektorganisation und Rollen <kap-organisation>
 
-// TODO: Organisation, Rollen, Verantwortlichkeiten.
+// Übernommen aus Meilenstein 1, Kapitel «Gruppenorganisation».
+
+Das Team 03 besteht aus sechs Mitgliedern aus den Studiengängen Maschinenbau, Elektrotechnik und Informatik. @tab-gruppenorganisation zeigt, welche Verantwortung und welche Tätigkeiten die einzelnen Mitglieder im Projekt übernehmen sowie ihren beruflichen Hintergrund.
+
+#figure(
+  {
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr, auto, auto, auto),
+      align: left + top,
+      table.header([Name], [Verantwortung], [Tätigkeiten], [Beruf], [Studiengang]),
+      [Lee Kürsener], [–], [Mechanik], [Polymechaniker], [Maschinenbau],
+      [Jan Grisiger], [Finanzen], [Mechanik], [Schreiner], [Maschinenbau],
+      [Cédric Gerber], [Applikation, Simulation], [Software], [Mediamatiker], [Informatik],
+      [Erin Bachmann], [Dokumentation, Abgaben], [Software], [Informatiker], [Informatik],
+      [Eric Frick], [Projektleitung], [Elektronik], [Automatiker], [Elektrotechnik],
+      [Samuel Felder], [–], [Elektronik], [Elektroinstallateur], [Elektrotechnik],
+    )
+  },
+  caption: [Projektorganisation und Rollen],
+) <tab-gruppenorganisation>
+
+// TODO: Prüfen, ob sich Rollen seit Meilenstein 1 geändert haben (z. B. Verantwortung Simulator, Testnachweis).
 
 == Umfang <kap-umfang>
 

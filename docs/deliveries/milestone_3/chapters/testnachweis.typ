@@ -12,8 +12,131 @@
 #let offen(body) = text(fill: rgb("#b91c1c"))[#body]
 
 // TODO: Einleitung: welche Funktionen als kritisch gelten und wie sie nachgewiesen werden.
-// TODO: Weitere Teilfunktionsmuster ergänzen (z. B. Objekterkennung, Spracherkennung, Antrieb).
+// TODO: Weitere Teilfunktionsmuster ergänzen (z. B. Fahrantrieb, Gestenerkennung auf dem Raspberry Pi,
+//       Spracherkennung live über Mikrofon, UART-Kommunikation).
 
+// ┌ Abschnitte Objekterkennung, Spracherkennung und Rechenauslastung übernommen aus MS2
+// │ (git show e7c3735:docs/deliveries/milestone_2/chapters/loesungsprinzipien.typ),
+// │ ursprünglich aus «Sprach- und Objekterkennung.docx». Wortlaut weitgehend unverändert,
+// └ in die Gliederung Ziel/Vorgehen – Ergebnisse – Auswertung gebracht.
+
+== Objekterkennung <kap-test-objekterkennung>
+
+=== Ziel und Vorgehen
+
+Zur Erkennung des Knochens wurden YOLO-World @ultralytics-yoloworld und YOLO-26n @ultralytics-yolo26 vorgesehen. Da YOLO-26n Fine-Tuning benötigt, ist es kaum sinnvoll. Bei der genaueren Evaluation von YOLO-World ist das Modell YOLOE-26n @ultralytics-yoloe aufgefallen. Es ist kleiner als das World-Modell, benötigt aber kein eigenes Training. Beide Modelle wurden auf einem Raspberry Pi 4 getestet. Dabei wurden drei Positivbilder mit Knochen und zwei Negativbilder ohne Knochen verwendet.
+
+Für den späteren Videobetrieb wurde YOLOE-26n auf die Ausgabe von Bounding Boxes ohne Segmentierung reduziert und im NCNN-Format exportiert. Das Modell verwendet eine feste Eingabeauflösung von 512 × 384 Pixeln und einen Konfidenzschwellwert von 0.30. Die vier Textbeschreibungen «bone», «dog bone», «dog chew bone» und «chew toy» sind im exportierten Modell fest hinterlegt. Neue Beschreibungen erfordern einen erneuten Export.
+
+=== Ergebnisse
+
+@tab-test-objekterkennung zeigt die Ergebnisse beider Modelle.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Kriterium], [YOLO-World], [YOLOE-26n]),
+      [Ø Inferenzzeit], [2.06 s], [0.235 s],
+      [FPS], [0.12], [4.20],
+      [Ø CPU-Auslastung], [136 %], [179 %],
+      [True Positives], [2/3], [3/3],
+      [False Positives], [1/2], [0/2],
+      [Total Ergebnisse], [3/5], [5/5],
+    )
+  },
+  caption: [Vergleich der Objekterkennung auf dem Raspberry Pi 4],
+) <tab-test-objekterkennung>
+
+=== Auswertung
+
+YOLOE-26n mit NCNN wird bevorzugt, da alle fünf Testbilder korrekt ausgewertet wurden und der separate Leistungstest durchschnittlich 4.26 Bilder pro Sekunde erreichte. YOLO-World erkannte im letzten Vergleichstest nur eines der drei Positivbilder. Bei beiden Modellen wurden die zwei Negativbilder korrekt zurückgewiesen.
+// TODO: Widerspruch klären – Tabelle: YOLO-World 2/3 TP und 1/2 FP; Text: 1/3 erkannt, beide
+//       Negativbilder korrekt zurückgewiesen, aber im nächsten Absatz «ein False Positive».
+
+YOLOE-26n mit NCNN benötigt während der Inferenz zwar mehr CPU-Leistung, verarbeitet die Bilder jedoch wesentlich schneller. Bei YOLO-World trat zudem ein False Positive auf (@fig-yoloworld-fp). Aufgrund der längeren Inferenzzeit und geringeren Zuverlässigkeit wird dieses Modell nicht weiter priorisiert.
+
+#figure(
+  image("../assets/yoloworld-false-positive.jpg", width: 70%),
+  caption: [False Positive von YOLO-World: Murmeltier als «dog chew bone» erkannt (Konfidenz 0.357)],
+) <fig-yoloworld-fp>
+
+Die Tests wurden noch nicht mit der endgültigen Kamera durchgeführt.
+
+#pagebreak()
+== Spracherkennung <kap-test-spracherkennung>
+
+=== Ziel und Vorgehen
+
+Für die Spracherkennung wurden Whisper @whisper, Whistle und Vosk @vosk auf einem Raspberry Pi 4 verglichen. Gemessen wurden die Verarbeitungszeit einer Audioaufnahme von 12.14 s, die CPU-Auslastung und die Erkennung von sechs gesprochenen Testwörtern.
+// TODO: Quelle für Whistle ergänzen; Picovoice Rhino – Begründung, weshalb nicht getestet.
+
+=== Ergebnisse
+
+Alle drei Modelle erkannten die sechs gesprochenen Testwörter korrekt (@tab-test-spracherkennung).
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Modell], [Verarbeitungszeit (12.14 s Audio)], [CPU-Auslastung], [Testergebnisse]),
+      [Whisper], [50.87 s], [362.6 %], [Alle bestanden],
+      [Whistle], [5.18 s], [353.1 %], [Alle bestanden],
+      [Vosk], [2.76 s], [99 %], [Alle bestanden],
+    )
+  },
+  caption: [Vergleich der Spracherkennung auf dem Raspberry Pi 4],
+) <tab-test-spracherkennung>
+
+Die CPU-Auslastung bezieht sich auf die vier Kerne des Raspberry Pi 4, wobei 100 % einem vollständig ausgelasteten Kern entsprechen.
+
+=== Auswertung
+
+Vosk wird bevorzugt, da es die kürzeste Verarbeitungszeit und mit Abstand die geringste CPU-Auslastung aufwies.
+
+Whisper wird aufgrund der sehr langen Verarbeitungszeit ausgeschlossen. Bereits bei alleiniger Ausführung benötigte das Modell rund 50 Sekunden für eine zwölf Sekunden lange Aufnahme.
+
+Whistle verarbeitet die Aufnahme zwar schneller als in Echtzeit, beansprucht dabei jedoch nahezu alle vier CPU-Kerne. Bei gleichzeitiger Objekterkennung ist deshalb mit erheblichen Leistungseinbussen zu rechnen.
+
+Vosk beansprucht dagegen nur ungefähr einen CPU-Kern und lässt somit deutlich mehr Ressourcen für die Bildverarbeitung frei.
+
+Die Unterscheidung zwischen eigenständigen Sprachbefehlen und Wörtern innerhalb gewöhnlicher Sätze muss noch verbessert werden. Auch die Erkennung über ein Mikrofon im Livebetrieb steht noch aus.
+
+== Rechenauslastung bei gleichzeitigem Betrieb <kap-test-cpu>
+
+Die Tests zur Objekt- und Spracherkennung (@kap-test-objekterkennung, @kap-test-spracherkennung) wurden auf einem Raspberry Pi 4 mit vier CPU-Kernen durchgeführt. Aus den gemessenen CPU-Auslastungen lässt sich der gleichzeitige Betrieb abschätzen (@tab-cpu-kombination).
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Modellkombination], [Addierte CPU-Auslastung], [Verbleibende Kapazität]),
+      [YOLOE-26n + Vosk], [279 %], [121 %],
+      [YOLO-World + Vosk], [236 %], [164 %],
+      [YOLOE-26n + Whistle], [565 %], [keine],
+      [YOLOE-26n + Whisper], [547 %], [keine],
+    )
+  },
+  caption: [Abschätzung der CPU-Auslastung auf dem Raspberry Pi 4 bei gleichzeitigem Betrieb],
+) <tab-cpu-kombination>
+
+Da maximal 400 % CPU-Leistung zur Verfügung stehen, können die Kombinationen mit Whisper und Whistle ihre einzeln gemessene Verarbeitungsgeschwindigkeit bei gleichzeitiger Ausführung nicht aufrechterhalten. Dadurch wären Verzögerungen zu erwarten.
+
+YOLOE-26n und Vosk benötigen zusammen rechnerisch ungefähr 279 % CPU-Leistung. Damit verbleiben rund 121 % für Gestenerkennung, Navigation und weitere Systemprozesse, wobei nicht alle gleichzeitig laufen.
+
+Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich bewältigen. Allerdings ist unklar, ob die verbleibende Rechenleistung für alle weiteren Funktionen ausreicht. Der Raspberry Pi 5 bietet durch seinen leistungsfähigeren Prozessor zusätzliche Reserven. Falls im Verlauf weiterer Tests Bedenken zur Rechenkapazität aufkommen, sollte ein Wechsel zu dieser Plattform diskutiert werden.
+
+// TODO: ENTSCHEID NÖTIG – In MS2 stand hier zusätzlich «Für die weitere Konzeptentwicklung wird der
+//       Raspberry Pi 5 mit 4 GB RAM bevorzugt». Lösungskonzept und Pinbelegung gehen vom Raspberry Pi 4
+//       aus. Nach dem Teamentscheid hier und in @kap-basis-steuerung angleichen.
+
+#pagebreak()
 == Beinprüfstand <kap-test-beinpruefstand>
 
 // ┌ Text 1:1 aus «Versuchsbericht_Beinpruefstand.docx» (OneDrive Abgaben/Schlussdokumentation).

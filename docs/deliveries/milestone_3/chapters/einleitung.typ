@@ -8,6 +8,19 @@
 
 // TODO: Ausgangslage, Zielsetzung, Aufbau des Berichts.
 
-== Aufgabenskizze <kap-aufgabenskizze>
+// Übernommen aus Meilenstein 1, Kapitel «Aufgabenskizze».
+// Querformat, damit die Skizze möglichst gross dargestellt wird
+#[
+  #set page(flipped: true)
 
-// TODO: Skizze der Aufgabenstellung.
+  == Aufgabenskizze <kap-aufgabenskizze>
+
+  @fig-aufgabenskizze fasst die Aufgabenstellung @aufgabe zusammen: die Befehle im Interaktionsbereich (r = 1.5 m), die Suche im Suchbereich (Kreissegment 30°, r = 5 m) und das Kunststück mit den jeweiligen Zeitvorgaben.
+
+  #align(center + horizon)[
+    #figure(
+      image("../assets/aufgabenskizze.png", height: 12cm),
+      caption: [Aufgabenskizze],
+    ) <fig-aufgabenskizze>
+  ]
+]
