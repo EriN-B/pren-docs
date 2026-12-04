@@ -167,47 +167,6 @@ Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich
 }
 
 
-// Hilfsfunktion: Verlauf der Validierungskennzahlen aus results.csv (Ultralytics) als Liniendiagramm.
-#let trainingsverlauf(datei, breite: 14cm, hoehe: 6cm) = {
-  import "../../../library/diagramme.typ": stil
-  let zeilen = csv(datei, row-type: dictionary)
-  let reihen = (
-    ("metrics/mAP50(B)", "mAP50"),
-    ("metrics/mAP50-95(B)", "mAP50-95"),
-    ("metrics/precision(B)", "Precision"),
-    ("metrics/recall(B)", "Recall"),
-  )
-  let n = zeilen.len()
-  let px(e) = (e - 1) / (n - 1) * breite
-  let py(v) = (1 - v) * hoehe
-  set text(size: 7.5pt, fill: stil.label)
-  let diagramm = box(width: breite, height: hoehe, {
-    for t in (0, 0.2, 0.4, 0.6, 0.8, 1.0) {
-      place(line(start: (0pt, py(t)), end: (breite, py(t)), stroke: 0.4pt + luma(225)))
-      place(dx: -2.2em, dy: py(t) - 0.5em, str(t))
-    }
-    for e in (1, 20, 40, 60, 80, 100) {
-      place(dx: px(e) - 0.6em, dy: hoehe + 0.3em, str(e))
-    }
-    place(line(start: (0pt, hoehe), end: (breite, hoehe), stroke: 0.8pt + stil.linie))
-    place(line(start: (0pt, 0pt), end: (0pt, hoehe), stroke: 0.8pt + stil.linie))
-    for (i, (spalte, _)) in reihen.enumerate() {
-      let punkte = zeilen.map(z => (px(int(z.epoch)), py(float(z.at(spalte)))))
-      place(curve(
-        stroke: 1pt + stil.reihen.at(i),
-        curve.move(punkte.first()),
-        ..punkte.slice(1).map(q => curve.line(q)),
-      ))
-    }
-  })
-  align(center, block({
-    pad(left: 2.4em, bottom: 1.6em, diagramm)
-    v(-0.6em)
-    align(center, [Epoche])
-    v(0.2em)
-    align(center, reihen.enumerate().map(((i, (_, name))) => box[#box(width: 1.2em, height: 0.5pt + 0.6pt, fill: stil.reihen.at(i)) #name]).join(h(1.2em)))
-  }))
-}
 
 === Ausgangslage <kap-test-knochen-ausgangslage>
 
@@ -227,32 +186,62 @@ Als Ersatz wurde das Modell YOLO26n @ultralytics-yolo26 auf einem eigenen Datens
   caption: [Gerenderte Trainingsbilder aus dem Simulator mit automatisch erzeugter Bounding Box (grün)],
 ) <fig-trainingsbilder-sim>
 
-Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Validiert wurde nach jeder Epoche auf 76 realen Bildern, die nicht im Training verwendet wurden (@fig-trainingsverlauf).
+@fig-training-datensatz zeigt die Zusammensetzung der Trainingsdaten. Der Knochen ist mit 1074 Bounding Boxes deutlich häufiger vertreten als Personen (236) und Schuhe (217). Die Knochen sind über das ganze Bild verteilt, die meisten sind aber klein: Ihre Bounding Box ist typischerweise nur 5 bis 10 % so breit wie das Bild.
+
+// TODO(grafik-stil): Ultralytics-Ausgaben (labels.jpg, results.png, Box*_curve.png, confusion_matrix*.png)
+//   aus datasets/runs/sim-real-2 1:1 übernommen (Achsen englisch). Bei Bedarf im Diagrammstil neu zeichnen.
+#figure(
+  image("../assets/training-datensatz.jpg", width: 75%),
+  caption: [Trainingsdaten: Anzahl Bounding Boxes pro Klasse (oben links), überlagerte Boxgrössen (oben rechts), Lage der Boxmitte im Bild (unten links) und Breite und Höhe der Boxen relativ zur Bildgrösse (unten rechts)],
+) <fig-training-datensatz>
+
+Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Validiert wurde nach jeder Epoche auf 76 realen Bildern, die nicht im Training verwendet wurden.
+
+@fig-training-verlauf zeigt den Verlauf des Trainings. Die Verluste (Loss) für Lage und Klasse der Bounding Boxes sinken sowohl auf den Trainings- als auch auf den Validierungsdaten stetig. Das Modell hat sich also nicht bloss die Trainingsbilder gemerkt (kein Overfitting). Bereits nach der ersten Epoche liegt mAP50 bei rund 0.75, da das Modell von vortrainierten Gewichten ausgeht. Die strengere Kennzahl mAP50-95 steigt in den ersten rund 40 Epochen von 0.51 auf etwa 0.60 und bleibt danach bei rund 0.63. Der beste Zwischenstand nach mAP50-95 wurde in Epoche 81 erreicht und als Modell übernommen.
 
 #figure(
-  trainingsverlauf("../assets/training-sim-real-2.csv"),
-  caption: [Verlauf der Kennzahlen auf den Validierungsbildern während des Trainings (alle Klassen)],
-) <fig-trainingsverlauf>
+  image("../assets/training-verlauf.png", width: 100%),
+  caption: [Trainingsverlauf über 100 Epochen: Verluste auf Trainings- (oben) und Validierungsdaten (unten) sowie Precision, Recall, mAP50 und mAP50-95 auf den Validierungsdaten],
+) <fig-training-verlauf>
 
-Bereits nach der ersten Epoche liegt mAP50 bei rund 0.75, da das Modell von vortrainierten Gewichten ausgeht. Die strengere Kennzahl mAP50-95 steigt in den ersten rund 40 Epochen von 0.51 auf etwa 0.60 und bleibt danach bei rund 0.63. Der beste Zwischenstand nach mAP50-95 wurde in Epoche 81 erreicht und als Modell übernommen. @tab-knochen-training zeigt dessen Kennzahlen pro Klasse.
+Die Precision-Recall-Kurve (@fig-training-pr) zeigt die Qualität pro Klasse. Für den Knochen verläuft sie fast rechteckig: Das Modell findet nahezu alle Knochen, ohne dabei falsche Boxen zu liefern. Der Knochen erreicht einen mAP50 von 0.985 (Precision 0.983, Recall 0.986, mAP50-95 0.820). Personen (mAP50 0.686) und Schuhe (0.849) werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
 
 #figure(
-  {
-    set text(size: 9pt)
-    table(
-      columns: (1fr, auto, auto, auto, auto, auto),
-      align: (x, _) => if x == 0 { left } else { center },
-      table.header([Klasse], [Objekte], [Precision], [Recall], [mAP50], [mAP50-95]),
-      [Knochen], [74], [0.983], [0.986], [0.985], [0.820],
-      [Person], [52], [0.687], [0.677], [0.686], [0.538],
-      [Schuh], [36], [0.840], [0.778], [0.849], [0.553],
-      [Alle], [162], [0.837], [0.814], [0.840], [0.637],
-    )
-  },
-  caption: [Kennzahlen des nachtrainierten Modells auf den Validierungsbildern],
-) <tab-knochen-training>
+  image("../assets/training-pr-kurve.png", width: 85%),
+  caption: [Precision-Recall-Kurve pro Klasse auf den Validierungsdaten (Zahl in der Legende = mAP50)],
+) <fig-training-pr>
 
-Für den Knochen erreicht das Modell eine Precision und einen Recall von je rund 98 %. Personen und Schuhe werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
+Precision, Recall und F1-Wert (harmonisches Mittel aus Precision und Recall) hängen vom Konfidenzschwellwert ab, ab dem eine Bounding Box akzeptiert wird (@fig-training-f1, @fig-training-p-r). Ein tiefer Schwellwert findet mehr Objekte, liefert aber auch mehr falsche Boxen. Über alle Klassen ist der F1-Wert bei einer Konfidenz von 0.301 am höchsten (0.83). Das entspricht dem Schwellwert von 0.30, den der Erkennungscode auf dem Roboter verwendet (@kap-test-objekterkennung). Für den Knochen liegt der F1-Wert zwischen einer Konfidenz von etwa 0.05 und 0.75 über 0.95. Die genaue Wahl des Schwellwerts ist für den Knochen also unkritisch.
+
+#figure(
+  image("../assets/training-f1-kurve.png", width: 85%),
+  caption: [F1-Wert in Abhängigkeit vom Konfidenzschwellwert],
+) <fig-training-f1>
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 8pt,
+    image("../assets/training-p-kurve.png", width: 100%),
+    image("../assets/training-r-kurve.png", width: 100%),
+  ),
+  caption: [Precision (links) und Recall (rechts) in Abhängigkeit vom Konfidenzschwellwert],
+) <fig-training-p-r>
+
+Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche Klasse für welche gehalten wird. Von den 74 Knochen in den Validierungsbildern wurden 73 erkannt und keiner mit einer Person oder einem Schuh verwechselt. Die Zeile und Spalte «background» stehen für übersehene Objekte bzw. Boxen ohne zugehöriges Objekt.
+// TODO: Spalte «background» prüfen (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt). Die Matrix
+//   wird vermutlich mit einer tieferen Konfidenzschwelle als 0.30 erstellt und widerspricht sonst der
+//   Precision von 0.983 für den Knochen. Klären, bevor die Werte im Text erwähnt werden.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 8pt,
+    image("../assets/training-konfusionsmatrix.png", width: 100%),
+    image("../assets/training-konfusionsmatrix-normiert.png", width: 100%),
+  ),
+  caption: [Konfusionsmatrix auf den Validierungsdaten, absolut (links) und normiert pro tatsächlicher Klasse (rechts); Zeilen: Vorhersage, Spalten: tatsächliche Klasse],
+) <fig-training-konfusion>
 
 Das Modell wird wie bisher im NCNN-Format mit einer Eingabeauflösung von 384 × 512 Pixeln exportiert und mit unveränderten Schwellwerten im Erkennungscode des Roboters ausgeführt.
 // TODO: Kennzahlen und Verlauf stammen aus dem Trainingslauf «sim-real-2» (args.yaml: yolo26n.pt,
