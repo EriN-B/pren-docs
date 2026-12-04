@@ -79,8 +79,8 @@ Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energ
 
 // TODO: Aufbau, Komponenten, Antriebe der Variante «Spass» (@kap-spass-mechanik): Knickbeine mit
 //       Servomotoren (Auslegung siehe @kap-test-beinpruefstand), DC-Motoren mit Encoder.
-// TODO: Räder fehlen: laut Komponentenwahl (29.11.) 2 × Rad Ø80 mm und 2 × Omni-Rad Ø80 mm (gedruckt).
-//       Angetriebene Achse, Bild und Masse ergänzen (CAD-Rad ist noch Platzhalter). Siehe wiki/tasks.md J.
+// TODO: Räder fehlen: bestätigt (04.12.) 2 × Rad Ø80 mm vorne angetrieben, 2 × Omni-Rad Ø80 mm hinten (gedruckt).
+//       Bild und Masse ergänzen (CAD-Rad ist noch Platzhalter). Siehe wiki/tasks.md J.
 
 == Elektronik und Energieversorgung <kap-elektronik>
 
@@ -554,7 +554,7 @@ Das Spielfeld entspricht der Skizze der Aufgabenstellung @aufgabe: Startfeld von
 
 Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Radius 20 mm) sind angetrieben, hinten stützen reibungsfreie Kugeln. Kamera (20° nach unten geneigt), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript erzeugt die Beine aus den Lochpositionen der CAD-Teile, sodass eine Änderung der Mechanik mit einem Befehl übernommen werden kann.
 
-// TODO: Räder im Modell (Radius 20 mm, hinten Kugeln) passen nicht zur Komponentenwahl (Ø80 mm, Omni-Räder).
+// TODO: Simulator ist auf Räder Ø80 mm umgestellt (pren-software PR 7): Radius 20 mm im Text nachführen, Kugeln hinten = Näherung der Omni-Räder.
 // TODO: Rumpf, Kopf, Schwanz, Massen und Federrate sind noch Annahmen aus der Skizze (Gesamtmasse
 //       im Modell 2.8 kg bei angenommener PLA-Dichte 1250 kg/m³). Nach Freigabe des CAD-Modells nachführen.
 
