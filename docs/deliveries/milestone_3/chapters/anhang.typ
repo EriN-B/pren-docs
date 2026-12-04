@@ -180,7 +180,7 @@ Das Robotermodell ist im MJCF-Format von MuJoCo beschrieben (Achsen: x vorwärts
 ) <fig-anhang-sim-bein>
 // TODO(grafik-stil): Grafik aus der Simulator-Doku 1:1 übernommen.
 
-Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und Massen von Rumpf, Kopf und Schwanz, die Lage der Servowelle, die Zuordnung der Koppeln zu den Bohrungen, die Federaufhängung und -rate (600 N/m) sowie die hinteren Räder (im Modell reibungsfreie Kugeln).
+Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und Massen von Rumpf, Kopf und Schwanz, die Lage der Servowelle, die Zuordnung der Koppeln zu den Bohrungen, die Federaufhängung und -rate (600 N/m) sowie die Breite der Räder (5 mm wie am Beinprüfstand). Die hinteren Omni-Räder sind im Modell als reibungsfreie Kugeln genähert.
 
 === Architekturentscheide
 
