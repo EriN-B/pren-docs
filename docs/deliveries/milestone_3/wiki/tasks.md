@@ -89,22 +89,27 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 - [ ] **Bedeutung der Risikostufen 1–4** definieren (`projektmanagement.typ`, @tab-risiko-skala)
 
 ### 1 Zusammenfassung, 2 Einleitung
-- [ ] **Fehlt:** Zusammenfassung / Abstract (`zusammenfassung.typ`)
-- [ ] **Fehlt:** Einleitung: Ausgangslage, Zielsetzung, Aufbau des Berichts (`einleitung.typ`)
+- [x] **Fehlt:** Zusammenfassung / Abstract (`zusammenfassung.typ`) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [x] **Fehlt:** Einleitung: Ausgangslage, Zielsetzung, Aufbau des Berichts (`einleitung.typ`) *(Entwurf PR 25, 04.12.: bitte prüfen)*
 
 ### 3.1 Projektmanagement
-- [ ] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist, Review/Retro), Projektsupport (Tools, Repositories)
+- [x] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist), Projektsupport (Tools, Repositories) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Ist-Zeiten Sprint 6 in `Sprintplanung_v1.xlsx` nachtragen (erst 4 von 12 Aufgaben erfasst), dann @tab-sprints nachführen
+- [ ] **Fehlt:** Findings aus Review und Retrospektive pro Sprint (in den Unterlagen nicht festgehalten, Input Team)
+- [ ] **Prüfen:** Einsatz von KI-Werkzeugen (Code, Dokumentation) im Bericht offenlegen? Entscheid Team (`projektmanagement.typ` @kap-projektsupport)
 - [ ] **Prüfen:** Rollen seit MS1 geändert? (z. B. Verantwortung Simulator, Testnachweis)
-- [ ] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1)
+- [x] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Prüfen:** Risikobewertungen nach den Tests von Sprint 6 neu beurteilen (R13/R23, R17/R18, R19); seit MS2 unverändert
 - [ ] **Prüfen:** R13 «Nicht genug Drehmoment» und R23 «Beinmechanismus» überschneiden sich; R03/R14/R24 (Gewicht) ebenfalls. Zusammenlegen oder abgrenzen
 - [ ] **Prüfen:** Spalte «Funktion» der Risiken ist im Excel nicht erfasst (aus dem Inhalt abgeleitet)
 - [ ] **Veraltet:** R06 «Audioortung» – Antwort der Betreuung festhalten (W = 0 bedeutet geklärt?)
 
 ### 3.2 Technische Anforderungen
-- [ ] **Fehlt:** Anforderungsliste (aktualisierter Stand). Der Versuchsbericht verweist auf Anforderungen 1.02 und 1.11, die im Bericht noch nicht stehen (`anforderungen.typ`)
+- [x] **Fehlt:** Anforderungsliste (aktualisierter Stand). Der Versuchsbericht verweist auf Anforderungen 1.02 und 1.11, die im Bericht noch nicht stehen (`anforderungen.typ`) *(PR 25: Liste aus MS1 + 1.13 akustisches Signal; Verweis im Versuchsbericht auf 1.09 korrigiert)*
+- [ ] **Veraltet:** `Anforderungsliste.docx` (Teams) hat eine andere Nummerierung als der Bericht (z. B. 1.11 = Sitz/Platz, 1.12 = akustisches Signal) und die Änderungen aus der Rückmeldung MS1 nicht. Word nachführen
 
 ### 3.3 Funktionszerlegung und Technologierecherche
-- [ ] **Fehlt:** Teilfunktionen je Funktionsbereich beschreiben (Rückmeldung MS1 «Genügend detailliert?»)
+- [x] **Fehlt:** Teilfunktionen je Funktionsbereich beschreiben (Rückmeldung MS1 «Genügend detailliert?») *(Entwurf PR 25, 04.12.: bitte prüfen)*
 - [ ] **Prüfen:** Stereo-Kamera mit Bewertung 9, obwohl im morphologischen Kasten verworfen
 
 ### 3.4 Lösungsfindung und Bewertung
@@ -114,12 +119,14 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 - [ ] **Prüfen:** Gewichtung Reaktion/Emotion (1.3 %), Bewertung «Stabiles System» mit Piezo-Buzzer (Word nachführen)
 - [x] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-zustandsablauf im Lösungskonzept)
 - [ ] **Fehlt:** Kriterien Kosten/Budget und Gewicht fehlen in der Nutzwertanalyse (Risiken R03, R20)
-- [ ] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren
+- [x] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren *(Entwurf PR 25, 04.12.: bitte prüfen)*
 
 ### 3.5 Lösungskonzept
 Allgemein
-- [ ] **Fehlt:** Übersichtszeichnung mit wichtigsten Dimensionen, Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste
-- [ ] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder)
+- [x] **Fehlt:** Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Übersichtszeichnung bzw. Rendering aus dem CAD mit wichtigsten Dimensionen (Mechanik; CAD liegt nur als NX-.prt vor)
+- [ ] **Veraltet:** `Komponentenwahl_provisorisch.xlsx`: Pi Camera Module 3 als bestellt markiert (gewählt ist OV4689), Akku «6Ah» vs. Link 4 Ah
+- [x] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder) *(Entwurf PR 25: Lee/Jan prüfen Masse, Material ABS/PLA, Befestigung Radmotoren)*
 - [ ] **Fehlt:** Verbindungstext zum Systemdiagramm, Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» (in MS2 leer)
 
 Elektronik und Energieversorgung
@@ -138,16 +145,20 @@ Software
 - [x] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2 *(geprüft: bis 6 fehlende Frames werden überbrückt, bei anhaltendem Verlust hält «searching» weiterhin an → als Risiko in @kap-zustandsablauf festgehalten)*
 
 Schnittstellen und Berechnungen
-- [ ] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx`
+- [x] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx` *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Entscheid:** UART-Protokoll festlegen: JSON oder binäres Bitfeld (Kommentar SAFE), Not-Aus in der Telemetrie (Traktanden 27.11.), `sitz`/`platz` oder `legs_front`/`legs_back`, `heading_rad` ohne IMU
+- [ ] **Widerspruch:** Motortreiber: Energie-Text/Komponentenwahl L298N, Testbericht Motorenansteuerung DRI0002
 - [ ] **Falsch:** UART: Das 50-Hz-JSON-Messpaket (ca. 350 B) passt bei 115200 Baud nicht auf die Leitung (17.5 statt 11.5 kB/s). Baudrate, Rate oder Format anpassen
-- [ ] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht)
+- [x] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Prüfen:** Fahrgeschwindigkeit unter Last messen (theoretisch 1 m/s bei 240 min⁻¹, @kap-ber-geschwindigkeit)
 
 Simulator (PR 19)
 - [ ] **Fehlt:** Viewer-Screenshot (800 × 500) durch schärferen ersetzen, aufgenommen während einer Suche
 - [ ] **Prüfen:** Annahmen im Robotermodell mit der Mechanik prüfen (Rumpf/Kopf, 2.8 kg, PLA-Dichte, Federrate 600 N/m, Servowelle). Klären, ob die Servolast 0.61 → 0.35 Nm im Bericht bleibt
 
 ### 3.6 Testnachweis
-- [ ] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden); weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
+- [x] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
 - [ ] **Widerspruch:** Objekterkennung YOLO-World: Tabelle 2/3 TP und 1/2 FP, Text 1/3 erkannt und beide Negativbilder korrekt
 - [ ] **Fehlt:** Quelle für Whistle; Begründung, weshalb Picovoice Rhino nicht getestet wurde
 - [ ] **Prüfen:** Spracherkennung «Unterscheidung eigenständiger Befehle muss verbessert werden» – mit Software.docx (Reaktion auf exaktes Zwischenergebnis) noch aktuell?
@@ -164,7 +175,12 @@ Simulator (PR 19)
 - [ ] **Prüfen:** Datenschutz (PR 20): Trainingsdaten mit Personen (Klasse «person», reale Bilder) – Einverständnis vorhanden?
 
 ### 4 Schlussdiskussion
-- [ ] **Fehlt:** Nachhaltigkeit (quantitativ), Kosten und Funktionserfüllung, Offene Punkte/Risiken PREN2, Reflexion Arbeitsweise
+- [x] **Fehlt:** Kosten und Funktionserfüllung, Offene Punkte/Risiken PREN2 *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Teilweise:** Nachhaltigkeit: Gerüst mit vorhandenen Zahlen (PR 25). Fehlt: gedruckte Masse und Druckzeit (Slicer/CAD), graue Energie mit Quelle, Akku-Zyklen
+- [ ] **Fehlt:** Reflexion Arbeitsweise und Zusammenarbeit (Input Team: Stichworte pro Person)
+- [ ] **Fehlt:** 3D-Druck-Menge ausweisen (Anforderung 5.03) und HSLU-Lagermaterial (50 %) im Budget kennzeichnen
+- [ ] **Widerspruch:** `PREN-Budget.xlsx` vs. Komponentenwahl: gekaufte «Räder und Lenkrolle» (gewählt: gedruckte Räder), «RGB-Kamera» CHF 20.78 (gewählt: OV4689)
+- [ ] **Fehlt:** Kunststück festlegen (Anforderung 2.09; im Konzept nicht beschrieben)
 - [ ] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19)
 - [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
 
@@ -172,6 +188,7 @@ Simulator (PR 19)
 - [x] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
 - [x] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
 - [ ] **Fehlt:** Inhalt des elektronischen Anhangs (ZIP): Testprotokolle (Versuchsbericht Beinprüfstand 02.12., Testbericht Motorenansteuerung), Sitzungsprotokolle, Berechnungen, MkDocs-Doku von pren-software (PR 19)
+- [ ] **Fehlt:** Sitzungsprotokolle: im Teams-Ordner nur SW2–SW4, Traktanden bis 27.11. (Eric/Samuel)
 - [ ] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang)
 
 ### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)

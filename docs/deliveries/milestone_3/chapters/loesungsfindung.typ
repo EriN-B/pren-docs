@@ -458,5 +458,10 @@ Der Nutzwert beträgt bei maximal 10 Punkten 7.65 für «Schnell», 7.91 für «
 
 Das Team verfolgt die Variante «Spass» (@kap-variante-spass) weiter. Sie bildet zusammen mit der gemeinsamen Basis die Grundlage für das Lösungskonzept (@kap-loesungskonzept).
 
-// TODO: Entscheid begründen (Rückmeldung/Analyse): geringe Abstände der Nutzwerte diskutieren
+// Begründung neu (Claude, 04.12.2026) aus @tab-nutzwertanalyse abgeleitet.
+
+#thema[Begründung des Entscheids]
+Die Abstände der Nutzwerte sind mit 0.30 Punkten zwischen «Spass» und «Stabiles System» bzw. 0.56 Punkten zu «Schnell» klein. Der Entscheid hängt trotzdem nicht von der Gewichtung ab: «Spass» ist in keinem Kriterium schlechter bewertet als eine der beiden anderen Varianten und in mehreren Kriterien besser. Gegenüber «Stabiles System» kommt der Vorsprung aus der Energie (+0.15, LiFePO4-Akku), der Reaktion/Emotion (+0.09) und dem Simulator (+0.06). Gegenüber «Schnell» kommt zusätzlich der Antrieb mit Encoder hinzu (+0.27). Jede andere Gewichtung der Kriterien würde «Spass» deshalb ebenfalls vorne oder gleichauf sehen.
+
+Die Unterschiede liegen allerdings in Kriterien, die nur wenig zum Gesamterfolg beitragen. Bei den hoch gewichteten Kriterien wie Rechenplattform, Steuerung oder Kommunikation wählen alle Varianten dieselbe Lösung. Der Entscheid für «Spass» ist damit vor allem ein Entscheid für die Ausprägungen, in denen sich die Varianten unterscheiden: Knickbeine mit Servos, LiFePO4-Akku, ausgeprägtere Reaktionen und ein Simulator mit Visualisierung. Die Risiken dieser Wahl, insbesondere Drehmoment und Gewicht der Beine (R23, R24), wurden im Beinprüfstand untersucht (@kap-test-beinpruefstand).
 //       (Sensitivität), Kosten und Gewicht berücksichtigen, Bezug zu Risiken R03 und R20.

@@ -67,7 +67,18 @@
 
 == Übersicht <kap-konzept-uebersicht>
 
-// TODO: Übersichtszeichnung / Übersichtsmodell inkl. wichtigster Dimensionen, Kontextdiagramm.
+// Neu geschrieben (Claude, 04.12.2026). Kontextdiagramm nativ im einheitlichen Stil.
+// TODO: Übersichtszeichnung bzw. Rendering aus dem CAD-Gesamtmodell («Roboterhund-BG-01.prt») mit den
+//       wichtigsten Abmessungen (L × B × H im Startzustand, Bodenfreiheit, Radstand) durch die Mechanik.
+
+Der Roboterhund ist ein autonomes System, das ohne Netzwerkverbindung mit seiner Umgebung interagiert (Anforderung 1.03). @fig-kontextdiagramm zeigt die Systemgrenze: Die Bedienperson gibt im Interaktionsbereich Sprach- und Gestenbefehle, auf die der Roboter mit Ton, LED-Matrix und Körperhaltung reagiert. Team oder Jury starten die Suche über den Taster und können den Roboter über den Not-Aus anhalten. Im Suchfeld erfasst die Kamera den Knochen, und der Roboter fährt auf Rädern über den Boden zum Knochen und zurück ins Startfeld. Der Simulator ersetzt während der Entwicklung den Pico mit Sensoren und Aktoren und ist am Wettbewerb nicht beteiligt (@kap-simulator).
+
+#figure(
+  include "../assets/kontextdiagramm.typ",
+  caption: [Kontextdiagramm des Roboterhunds],
+) <fig-kontextdiagramm>
+
+Die folgenden Abschnitte beschreiben das Konzept nach Fachbereichen: Mechanik (@kap-mechanik), Elektronik und Energieversorgung (@kap-elektronik), Software (@kap-software), Abläufe (@kap-ablaeufe), Schnittstellen (@kap-schnittstellen) und Berechnungen (@kap-berechnungen). Die verwendeten Komponenten sind in @tab-komponenten zusammengefasst.
 
 == Mechanik <kap-mechanik>
 
@@ -77,8 +88,27 @@ Der Roboterhund bewegt sich auf vier Beinen fort, an deren Enden je ein Rad sitz
 
 Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energieeffizienter und einfacher zu regeln, da kein Gleichgewicht beim Gehen gehalten werden muss. Durch die Beine bleibt das Erscheinungsbild eines Hundes trotzdem erhalten.
 
-// TODO: Aufbau, Komponenten, Antriebe der Variante «Spass» (@kap-spass-mechanik): Knickbeine mit
-//       Servomotoren (Auslegung siehe @kap-test-beinpruefstand), DC-Motoren mit Encoder.
+// Entwurf (Claude, 04.12.2026) aus «Komponentenwahl_provisorisch.xlsx» (Stand 29.11.2026), CAD-Ordner,
+// Versuchsbericht Beinprüfstand und Entscheid Räder (Erin, 04.12.2026).
+// TODO: Durch die Mechanik (Lee, Jan) prüfen und ergänzen: Masse, Material (Budget nennt ABS), Radbreite,
+//       Befestigung der Radmotoren, finales Rad (im CAD noch Platzhalter).
+
+#thema[Aufbau]
+Der Aufbau folgt der Variante «Spass» (@kap-variante-spass). Der Rumpf besteht aus einem 3D-gedruckten Grundkörper mit Deckel und trägt Akku, Raspberry Pi 4, Pico 2, Wandler und die Servos der Beine. An den vier Ecken sitzen Beinhalter, an denen je ein Knickbein befestigt ist. Der Kopf ist über ein Kopfgelenk mit dem Rumpf verbunden und trägt Kamera, Ultraschallsensor, Mikrofon und die beiden LED-Matrizen.
+
+#thema[Beine]
+Jedes Bein ist ein Viergelenk (@fig-bein-kinematik): Ein Servo Digital Servo 946R MG dreht über einen Antriebshebel den Oberschenkel, eine Schwinge führt den Unterschenkel, und am Fuss sitzt das Rad. Zwischen der eingefahrenen Stellung und dem Stand hebt das Bein den Rumpf um 130 mm. Damit nimmt der Roboter die Haltungen «Sitz» (Hinterbeine eingefahren), «Platz» (alle Beine eingefahren) und «Auf» ein. Der Beinprüfstand hat gezeigt, dass ein Bein die Auslegungslast mit Reserve hebt, der Servo dabei aber nahe an seinem Haltemoment arbeitet (@kap-test-beinpruefstand).
+
+#thema[Räder und Antrieb]
+Vorne sitzen zwei angetriebene Räder mit 80 mm Durchmesser, hinten zwei Omni-Räder mit ebenfalls 80 mm Durchmesser. Alle Räder werden selbst gedruckt. Die Vorderräder werden je von einem Getriebemotor DCGM-3865 mit Hall-Encoder angetrieben (@tab-radmotor). Die Omni-Räder rollen quer zur Fahrtrichtung frei ab, sodass die Hinterachse beim Drehen an Ort nicht radiert. Bei der Leerlaufdrehzahl von 240 min#super[−1] ergibt sich mit 80 mm Durchmesser eine theoretische Geschwindigkeit von rund 1 m/s, unter Last entsprechend weniger (Anforderung 1.12: mindestens 0.5 m/s, @kap-ber-geschwindigkeit).
+
+#thema[Kopf und Schwanz]
+Ein weiterer Servo 946R MG neigt den Kopf, damit der Knochen bei der Annäherung im Bild bleibt (@kap-basis-erkennung). Ein Mikroservo SG90 bewegt den Schwanz als Teil der Reaktion auf Befehle.
+
+#vor-risiko(
+  ([Fahren auf Rädern ist schneller und einfacher zu regeln als Laufen], [Haltungen «Sitz», «Platz» und «Auf» mit einem Servo pro Bein], [Omni-Räder hinten ermöglichen Drehen an Ort ohne Lenkung]),
+  ([Beinservos arbeiten nahe am Haltemoment (Risiko R23, @kap-test-beinpruefstand)], [Gewicht über der Abschätzung belastet Beine und Antrieb (Risiko R24)], [Gedruckte Räder: Haftung auf glattem Boden (Risiko R11)]),
+)
 
 == Elektronik und Energieversorgung <kap-elektronik>
 
@@ -134,7 +164,52 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der 
 ) <fig-systemdiagramm>
 
 // TODO: Verbindungstext zum Systemdiagramm (@fig-systemdiagramm) durch Verfassende ergänzen.
-// TODO: Komponentenliste ergänzen.
+
+=== Komponentenliste <kap-komponentenliste>
+
+// Neu (Claude, 04.12.2026) aus «Komponentenwahl_provisorisch.xlsx» (Stand 29.11.2026, markiert als
+// bestellt/erhalten/ausgewählt) und den Entscheiden im Bericht (Kamera OV4689, Raspberry Pi 4).
+// TODO: Komponentenwahl im Teams-Ordner nachführen: dort ist noch die Pi Camera Module 3 als bestellt markiert,
+//       und das Akku-Feld nennt «6Ah», der Link einen 4-Ah-Akku. Motortreiber: Komponentenwahl L298N,
+//       Testbericht DRI0002 – klären.
+
+@tab-komponenten fasst die gewählten Komponenten zusammen. Die Kosten sind in @kap-kosten aufgeführt.
+
+#[
+  #show figure: set block(breakable: true)
+  #figure(
+    {
+      set text(size: 8.5pt)
+      set par(justify: false, leading: 0.5em)
+      set table.cell(breakable: false)
+      table(
+        columns: (auto, 1fr, 1.2fr, auto, auto),
+        align: (x, _) => if x == 3 { center + top } else { left + top },
+        table.header([Funktion], [Komponente], [Daten], [Anz.], [Stand]),
+        [Rechenplattform], [Raspberry Pi 4], [4 GB], [1], [vorhanden],
+        [Mikrocontroller], [Raspberry Pi Pico 2], [RP2350], [1], [bestellt],
+        [Akku], [LiFePO4-Akku mit BMS], [12.8 V, 4 Ah (@tab-akku)], [1], [ausgewählt],
+        [Akkuüberwachung], [INA228 mit Shunt 2 mΩ (optional)], [I2C, 20 bit], [1], [ausgewählt],
+        [Wandler 5 V], [Joy-IT SBC-Buck02], [9–35 V auf 5 V], [1], [vorhanden],
+        [Wandler 7.2 V], [Eigenes PCB mit MP8770], [8–17 V auf 7.2 V, max. 8 A], [2], [ausgewählt],
+        [Radantrieb], [DCGM-3865 mit Hall-Encoder], [12 V, 240 min#super[−1], 0.4 Nm], [2], [bestellt],
+        [Motortreiber], [Dual-H-Brücke 2 A], [2 A pro Kanal], [1], [bestellt],
+        [Räder], [Rad, 3D-gedruckt, angetrieben], [Ø 80 mm], [2], [ausgewählt],
+        [Räder], [Omni-Rad, 3D-gedruckt], [Ø 80 mm], [2], [ausgewählt],
+        [Beine, Kopf], [Servo Digital Servo 946R MG], [7.2 V, 1.52 Nm], [5], [4 bestellt],
+        [Schwanz], [Mikroservo SG90], [5 V, 0.25 Nm], [1], [ausgewählt],
+        [Kamera], [Waveshare OV4689 USB-Kamera], [4 MP, 92° diagonal], [1], [ausgewählt],
+        [Mikrofon], [Mini-USB-Mikrofon], [treiberlos], [1], [bestellt],
+        [Lautsprecher], [USB-Lautsprecher], [5 V, 2 × 0.5 W], [1], [ausgewählt],
+        [Anzeige], [Adafruit Mini 8×8 LED-Matrix mit Backpack], [I2C], [2], [bestellt],
+        [Distanz], [Ultraschallsensor RCWL-1601], [2–450 cm], [1], [vorhanden],
+        [Navigation (optional)], [IMU MPU-6050], [I2C], [1], [optional],
+        [Bedienung], [Taster, Hauptschalter 12 V/20 A, Not-Aus 1 × NC], [–], [je 1], [ausgewählt],
+      )
+    },
+    caption: [Komponentenliste (Stand 04.12.2026)],
+  ) <tab-komponenten>
+]
 
 === Energieversorgung <kap-energieversorgung>
 
@@ -351,10 +426,18 @@ Die Massnahmen zum Schutz der Energieversorgung sind in @tab-energie-schutz zusa
 // │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert. Die Abschnitte
 // │ «Sprach- und Gestenerkennung» und «Objekterkennung» des Dokuments stehen unter
 // └ @kap-basis-erkennung.
-// TODO: Softwaresubsysteme als Architekturdiagramm mit Legende ergänzen.
 
 Der Roboterhund soll auf Sprachbefehle und Handzeichen reagieren und einen Knochen im Suchfeld selbstständig finden. Dazu übernimmt der Raspberry Pi 4 die lokale Verarbeitung der Mikrofon- und Kameradaten sowie die Ablaufsteuerung. Die Ansteuerung der Motoren und Aktoren liegt beim Raspberry Pi Pico 2. Die beiden Rechner tauschen ihre Daten über UART aus (@kap-schnittstellen). Der Raspberry Pi übermittelt die Fahr- und Aktorbefehle und empfängt die Odometrie-Daten, mit denen er den zurückgelegten Weg für die Rückfahrt ins Startfeld aufzeichnet.
 
+
+#thema[Softwaresubsysteme]
+// Neu (Claude, 04.12.2026) auf Basis von pren-software (Branch «develop»), README und Architekturkonzept.
+@fig-softwarearchitektur zeigt die Softwaresubsysteme. Auf dem Raspberry Pi laufen drei Python-Pakete: `dog-perception` erkennt Objekte (YOLO26n) und Gesten (MediaPipe) im Kamerabild, `dog-recorder` wandelt das Mikrofonsignal mit Vosk in Befehlswörter um, und `dog-core` enthält den Zustandsautomaten, die Suche, die Odometrie, die Ausgabe von Ton und LED-Matrix sowie die UART-Kommunikation zum Pico. Die Firmware des Pico ist in C geschrieben und übernimmt die Drehzahlregelung der Radmotoren, die PWM-Signale der Servos und das Einlesen der Sensoren. Im Simulator ersetzt der Sim-Host den Pico mit allen Sensoren und Aktoren; `dog-core` läuft dort unverändert (@kap-simulator).
+
+#figure(
+  include "../assets/softwarearchitektur.typ",
+  caption: [Softwaresubsysteme auf Raspberry Pi und Pico],
+) <fig-softwarearchitektur>
 
 === Erkennung von Objekten, Gesten und Sprache <kap-basis-erkennung>
 
@@ -411,7 +494,14 @@ Als Alternativen mit höherer Präzision wurden SLAM @slam-durrant-whyte und vis
 
 == Abläufe und Zustände <kap-ablaeufe>
 
-// TODO: Ablaufdiagramm.
+// Ablaufdiagramm neu (Claude, 04.12.2026) aus dem Abschnitt «Zustandsbasierter Ablauf» und der Aufgabenstellung.
+
+@fig-ablaufdiagramm zeigt den Ablauf eines Wettbewerbslaufs mit dem Suchauftrag. Die übrigen Befehle werden in den Bereitschaftszuständen angenommen, ausgeführt und quittiert. Die Zustände und Übergänge im Detail beschreibt @kap-zustandsablauf.
+
+#figure(
+  include "../assets/ablaufdiagramm.typ",
+  caption: [Ablauf eines Wettbewerbslaufs (Suchauftrag)],
+) <fig-ablaufdiagramm>
 
 // ┌ Texte aus «Core und StateMachine.docx» (OneDrive Abgaben/Schlussdokumentation).
 // │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert.
@@ -450,15 +540,97 @@ Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge i
 
 == Schnittstellen <kap-schnittstellen>
 
-// TODO: Schnittstellenbeschreibungen. Vorhandenes Material (1:1 im Anhang, @kap-anhang-pinbelegung):
-//   UART Pi ↔ Pico, I2C, USB/CSI (Abschnitt «Raspberry Pi 4 – Belegung»), PWM-Slices.
-//   Protokoll: «Konzeption/UART/UART_PROTOCOL.docx».
+// Neu (Claude, 04.12.2026). Quellen: «Konzeption/UART/UART_PROTOCOL.docx» und «UART_PROTOCOL_Kommentar_SAFE.docx»
+// (Teams-Ordner), Pinbelegung V2 (@kap-anhang-pinbelegung), Simulator-Doku (@kap-anhang-simulator).
+// TODO: UART-Protokoll im Team festlegen (JSON oder binär gemäss Kommentar SAFE, Not-Aus im Protokoll,
+//       sitz/platz oder legs_front/legs_back) und diesen Abschnitt nachführen.
+
+@tab-schnittstellen gibt einen Überblick über die elektrischen Schnittstellen. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, auto, 1fr),
+      align: left + top,
+      table.header([Schnittstelle], [Verbindung], [Inhalt]),
+      [UART], [Raspberry Pi (UART0, GPIO14/15) ↔ Pico (UART1, GP4/GP5)], [Befehle und Telemetrie (unten). Alternativ über USB möglich.],
+      [USB], [Raspberry Pi], [Kamera, Mikrofon, Lautsprecher (3 von 4 Ports)],
+      [I2C], [Raspberry Pi (I2C1)], [LED-Matrizen],
+      [I2C], [Pico (I2C0, I2C1)], [IMU und Stromsensor (beide optional)],
+      [PWM], [Pico], [4 Beinservos, Kopf- und Schwanzservo, Enable der H-Brücke (@tab-pwm-slices)],
+      [GPIO], [Pico], [Encoder, Ultraschall, Taster, Not-Aus-Überwachung, Hauptschalter, Load-Switch, Richtung der H-Brücke],
+    )
+  },
+  caption: [Elektrische Schnittstellen],
+) <tab-schnittstellen>
+
+#thema[UART-Protokoll Raspberry Pi ↔ Pico]
+Die Kommunikation läuft mit 115200 Baud im Format 8N1. Jede Nachricht ist ein kompaktes JSON-Objekt auf einer Zeile, abgeschlossen mit einem Zeilenumbruch. In beiden Richtungen wird jeweils das vollständige Objekt gesendet. Geschwindigkeiten werden in cm/s, Distanzen in cm und Winkel im Bogenmass übertragen.
+
+Der Raspberry Pi sendet Befehle an den Pico (@tab-uart-befehle). Felder, die nicht gesetzt sind, enthalten `null`.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, auto, 1fr),
+      align: left + top,
+      table.header([Feld], [Beispielwert], [Bedeutung]),
+      [`drive`], [`{"speed": 3, "angle": 0}`], [Fahrgeschwindigkeit (cm/s) und Lenkwinkel (rad) dauerhaft einstellen],
+      [`rotate`], [`1.570796`], [An Ort um den Winkel (rad) drehen, danach anhalten],
+      [`stop`], [`true`], [Fahrt und Drehung stoppen],
+      [`sitz`, `platz`, `auf`], [`true`], [Haltung einnehmen],
+      [`brav`], [`true`], [Sequenz «Brav» ausführen],
+      [`signal_found`], [`true`], [Fundsignal einmal ausführen],
+      [`head_tilt`], [`0.523599`], [Kopf auf absoluten Neigungswinkel bewegen (begrenzt auf ±π/4)],
+    )
+  },
+  caption: [UART-Befehle vom Raspberry Pi an den Pico],
+) <tab-uart-befehle>
+
+Der Pico sendet alle 50 ms (20 Hz) die aktuellen Messwerte, auch im Stillstand (@tab-uart-telemetrie).
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr),
+      align: left + top,
+      table.header([Feld], [Bedeutung]),
+      [`encoder_odometry.left_distance_cm`, `…right_distance_cm`], [Vorzeichenbehafteter Gesamtweg des linken bzw. rechten Rads (cm)],
+      [`heading_rad`], [Richtungswinkel aus der IMU (rad)],
+      [`ultrasonic_cm`], [Zuletzt gemessene Ultraschalldistanz (cm)],
+      [`search_button`], [Entprellter Zustand des Tasters],
+    )
+  },
+  caption: [UART-Telemetrie vom Pico an den Raspberry Pi],
+) <tab-uart-telemetrie>
+
+Eine Telemetrienachricht umfasst rund 130 Byte. Bei 20 Hz sind das etwa 2.6 kB/s, deutlich unter der Kapazität der Leitung von rund 11.5 kB/s bei 115200 Baud. Der Simulator nutzt dasselbe Protokoll über einen virtuellen seriellen Port; Fahrbefehle verfallen dort nach 0.5 s, wenn sie nicht erneuert werden (@kap-anhang-simulator).
+
+Offen sind noch drei Punkte: Die Elektronik schlägt ein binäres Format mit Bitfeld für die Befehle vor, was die Auswertung auf dem Pico vereinfacht und die Datenmenge senkt. Der Not-Aus fehlt bisher in der Telemetrie. Und `heading_rad` setzt die IMU voraus, die nur noch als optionales Backup vorgesehen ist (@kap-basis-navigation).
 
 == Berechnungen <kap-berechnungen>
 
-// TODO: Wichtige Berechnungen (Resultate). Die Auslegung des Beinantriebs (3 kg, 7.4 N,
-//   862 N·mm aus NX) steht im Versuchsbericht, Abschnitt «Erwartung aus der NX-Simulation»
-//   (@kap-test-bein-erwartung). Hier bei Bedarf durch Verfassende zusammenfassen.
+// Abschnitte «Beinantrieb» und «Fahrgeschwindigkeit» neu (Claude, 04.12.2026): Zusammenfassung aus dem
+// Versuchsbericht Beinprüfstand bzw. Rechnung aus den Motordaten (@tab-radmotor).
+
+=== Beinantrieb <kap-ber-beinantrieb>
+
+Die Beine heben den Körper aus Torso und Kopf mit rund 1.5 kg (@tab-gewicht). Mit Sicherheitsfaktor 2 wurde der Antrieb auf 3 kg ausgelegt, also auf 7.4 N pro Bein. Die NX-Simulation ergibt dafür ein maximales Moment von 862 N·mm am Servo, unter dem Haltemoment des Digital Servo 946R MG von 1.52 Nm bei 7.2 V @towerpro-mg946r. Im Prüfstand hob das Bein 9.8 bis 13.7 N; umgerechnet entspricht das 1.14 bis 1.60 Nm und damit dem Bereich des Haltemoments (@kap-test-bein-auswertung). Beim Aufstehen fliessen kurzzeitig rund 2.6 A, danach rund 0.25 A zum Halten. Diese Werte gehen in die Strombilanz ein (@kap-ber-strombilanz).
+
+=== Fahrgeschwindigkeit <kap-ber-geschwindigkeit>
+
+Mit der Leerlaufdrehzahl der Radmotoren von 240 min#super[−1] und einem Raddurchmesser von 80 mm beträgt die theoretische Höchstgeschwindigkeit:
+
+$ v_max = pi dot d dot n = pi dot 0.08 "m" dot 240 / (60 "s") approx 1.0 "m/s" $
+
+Für die Mindestgeschwindigkeit von 0.5 m/s (Anforderung 1.12) genügt damit eine Drehzahl von rund 120 min#super[−1], also etwa die Hälfte der Leerlaufdrehzahl. Für Suchweg und Rückkehr von je rund 5 m ergibt sich bei 0.5 m/s eine reine Fahrzeit von 20 s, was innerhalb der 2 min für den Suchvorgang (Anforderung 2.04) Reserve für Drehen und Suchen lässt.
+// TODO: Drehzahl unter Last (Masse 2.4 kg, Rollwiderstand) messen und hier bestätigen.
 
 // ┌ Abschnitte «Laufzeit» (3.2) und «Strombilanz» (8) aus «Energieversorgung_V2.docx».
 // └ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert.

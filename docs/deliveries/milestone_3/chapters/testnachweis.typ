@@ -11,9 +11,33 @@
 // Platzhalter aus dem Originaltext (Wortlaut unverändert, nur rot hervorgehoben – vor der Abgabe klären!)
 #let offen(body) = text(fill: rgb("#b91c1c"))[#body]
 
-// TODO: Einleitung: welche Funktionen als kritisch gelten und wie sie nachgewiesen werden.
-// TODO: Weitere Teilfunktionsmuster ergänzen (z. B. Fahrantrieb, Gestenerkennung auf dem Raspberry Pi,
+// Einleitung neu (Claude, 04.12.2026) aus Risikoanalyse und den Abschnitten dieses Kapitels.
+// TODO: Weitere Teilfunktionsmuster ergänzen (Gestenerkennung auf dem Raspberry Pi,
 //       Spracherkennung live über Mikrofon, UART-Kommunikation).
+
+Als kritisch gelten Funktionen, bei denen ein Versagen den Wettbewerb gefährdet und die in der Risikoanalyse (@tab-risikoanalyse) hoch bewertet sind. @tab-kritische-funktionen zeigt, wie sie nachgewiesen wurden.
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    set par(justify: false, leading: 0.5em)
+    table(
+      columns: (1fr, auto, 1.3fr, auto),
+      align: left + top,
+      table.header([Kritische Funktion], [Risiken], [Nachweis], [Abschnitt]),
+      [Knochen erkennen], [R15, R17, R18], [Vergleich von Modellen auf Testbildern, Nachtraining, Prüfstand im Simulator, reale Bilder], [@kap-test-objekterkennung, @kap-test-knochenerkennung],
+      [Sprachbefehle erkennen], [R04, R17], [Vergleich von Vosk, Whisper und Whistle auf Aufnahmen], [@kap-test-spracherkennung],
+      [Rechenleistung Raspberry Pi 4], [R01, R19], [Messung der CPU-Auslastung bei gleichzeitigem Betrieb], [@kap-test-cpu],
+      [Gesamtablauf der Software], [–], [Vollständiger Lauf im Simulator], [@kap-test-simulator],
+      [Beine heben den Rumpf], [R13, R23, R24], [Teilfunktionsmuster Beinprüfstand, Vergleich mit NX], [@kap-test-beinpruefstand],
+      [Ansteuerung von Servo und Radmotor], [–], [Teilfunktionsmuster mit Pico 2, Strommessung, Drehzahlregelung], [@kap-test-motoren],
+      [Akkulaufzeit], [R09], [Berechnung], [@kap-ber-laufzeit],
+    )
+  },
+  caption: [Kritische Funktionen und ihr Nachweis],
+) <tab-kritische-funktionen>
+
+Noch nicht nachgewiesen sind die Gestenerkennung und die Spracherkennung live auf dem Raspberry Pi sowie die UART-Kommunikation zwischen Raspberry Pi und Pico. Sie werden zu Beginn von PREN2 getestet (@kap-offene-punkte).
 
 // ┌ Abschnitte Objekterkennung, Spracherkennung und Rechenauslastung übernommen aus MS2
 // │ (git show e7c3735:docs/deliveries/milestone_2/chapters/loesungsprinzipien.typ),
@@ -428,7 +452,7 @@ Der Hunderoboter muss «Sitz» und «Platz» einnehmen und darf laut Anforderung
       columns: (auto, 1fr, 1.3fr),
       align: left + top,
       table.header([Quelle], [Inhalt], [Folge für den Versuch]),
-      [Anforderung 1.11 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
+      [Anforderung 1.09 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
       [Anforderung 1.02 (M)], [Gewicht höchstens 7 kg], [Obere Grenze der Last],
       [Risiko 23 (4 × 4 = 16)], [Beinmechanismus braucht zu viel Drehmoment], [Moment am Servo messen, nicht nur rechnen],
       [Risiko 24 (3 × 4 = 12)], [Gewicht über der Auslegungslast der Antriebe], [Last aus der Gewichtsabschätzung ableiten],
