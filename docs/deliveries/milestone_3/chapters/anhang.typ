@@ -10,12 +10,14 @@
 
 == Pinbelegung <kap-anhang-pinbelegung>
 
-// ┌ Text 1:1 aus «Pinbelegung_Pico_RP.docx» (OneDrive Abgaben/Schlussdokumentation,
-// │ Stand 25.11.2026), Abschnitte 1–4. Einleitung steht in @kap-elektronik.
-// │ Wortlaut nicht verändert. Technisch angepasst: «(Tabelle unten)» bleibt als Text,
-// │ Bildunterschriften wie im Original, Tabellenunterschriften neu (im Original keine;
-// │ «PWM-Slices» war Zwischentitel). Die Farblegende unter der Pin-Tabelle
-// └ («Sensor Aktor Raspberry Pi I2C UART») gehört zur Grafik und ist dort enthalten.
+// ┌ Text aus «Pinbelegung_Pico_RP_V2.docx» (OneDrive Abgaben/Schlussdokumentation),
+// │ Einleitung und Abschnitte 1–4; ersetzt die erste Fassung vom 25.11.2026.
+// │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert. Technisch angepasst:
+// │ «(Tabelle unten)» als Verweis, Bildunterschriften wie im Original, Tabellenunterschriften
+// │ neu (im Original keine; «PWM-Slices» war Zwischentitel). Die Farblegende unter der
+// └ Pin-Tabelle («Sensor Aktor Raspberry Pi I2C UART») gehört zur Grafik und ist dort enthalten.
+
+Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden grafischen Übersichten eine vorläufige Pinbelegung am Raspberry Pi und am Raspberry Pi Pico festgelegt. Dabei wurden alle Aktoren und Sensoren in die Grafiken einbezogen, auch solche, die optional verbaut werden.
 
 === Pico 2 – Pinout allgemein
 
@@ -53,12 +55,12 @@
     [*Encoder rechts A / B*], [11 / 12], [GP8 / GP9], [GPIO Eingang],
     [*H-Brücke M1 / M2 (Richtung)*], [14 / 15], [GP10 / GP11], [GPIO Ausgang],
     [*H-Brücke E1 / E2 (Enable)*], [16 / 17], [GP12 / GP13], [PWM],
-    [*IMU SDA / SCL (optional)*], [19 / 20], [GP14 / GP15], [*I2C1*],
-    [*Stromsensor SDA / SCL*], [21 / 22], [GP16 / GP17], [*I2C0*],
+    [*Servo Kopf*], [19], [GP14], [PWM],
+    [*Servo Schwanz*], [20], [GP15], [PWM],
+    [*IMU SDA / SCL (optional)*], [21 / 22], [GP16 / GP17], [*I2C0*],
     [*Servo Beine (4×)*], [24 – 27], [GP18 – GP21], [PWM],
     [*Not-Aus (Überwachung)*], [29], [GP22], [GPIO Eingang],
-    [*Servo Schwanz*], [31], [GP26], [PWM],
-    [*Servo Kopf*], [32], [GP27], [PWM],
+    [*Stromsensor SDA / SCL (optional)*], [31 / 32], [GP26 / GP27], [*I2C1 (alternativ ADC)*],
     [*Hauptschalter*], [34], [GP28 (ADC2)], [ADC oder GPIO Eingang],
   ),
   caption: [Pico 2 – Belegung],
@@ -70,9 +72,10 @@
 - *Hauptschalter (GP28, Pin 34):* Der Pin ist als ADC konfigurierbar. Entweder wird die Spannung in der Versorgung eingelesen (ADC) oder der Schalter erhält einen Hilfskontakt (GPIO-Eingang).
 - *Load-Switch (GP2, Pin 4):* GPIO-Ausgang. Nach Betätigen des Hauptschalters schaltet der Load-Switch Raspberry Pi und Pico ab.
 - *UART zum Raspberry Pi (GP4 / GP5):* Alternativ ist die serielle Verbindung auch direkt über die USB-Schnittstelle möglich. Dann bleiben GP4 / GP5 frei.
-- *IMU (I2C1, GP14 / GP15):* Optional, steht aber im Pinout.
+- *IMU (I2C0, GP16 / GP17):* Optional, steht aber im Pinout.
+- *Stromsensor (I2C1, GP26 SDA / GP27 SCL):* Optional. Der Stromsensor wird per I2C am Pico angeschlossen. Wird er nicht verbaut, wird dieser Pin als ADC (GP26 = ADC0 bzw. GP27 = ADC1) zur Überwachung der Akkuspannung konfiguriert.
 - *H-Brücke:* E1 / E2 (GP12 / GP13) sind die Enable-Signale und werden per PWM angesteuert. M1 / M2 (GP10 / GP11) bestimmen die Richtung (GPIO).
-- *PWM:* Jeder verwendete PWM-Kanal wird nur von einem Pin genutzt, die Aufteilung funktioniert (Tabelle unten).
+- *PWM:* Jeder verwendete PWM-Kanal wird nur von einem Pin genutzt, die Aufteilung funktioniert (@tab-pwm-slices).
 
 #figure(
   table(
@@ -80,8 +83,8 @@
     table.header([Slice], [Kanal A], [Kanal B]),
     [*1*], [GP18 – Servo Bein 1], [GP19 – Servo Bein 2],
     [*2*], [GP20 – Servo Bein 3], [GP21 – Servo Bein 4],
-    [*5*], [GP26 – Servo Schwanz], [GP27 – Servo Kopf],
     [*6*], [GP12 – H-Brücke E1], [GP13 – H-Brücke E2],
+    [*7*], [GP14 – Servo Kopf], [GP15 – Servo Schwanz],
   ),
   caption: [PWM-Slices],
 ) <tab-pwm-slices>
@@ -98,7 +101,7 @@
 - *UART0 (GPIO14 TX, Pin 8 / GPIO15 RX, Pin 10):* Verbindung zum Pico (UART1, GP4 / GP5), TX und RX gekreuzt, GND gemeinsam.
 - *LED-Matrix (I2C1, GPIO2 SDA, Pin 3 / GPIO3 SCL, Pin 5)*
 - *USB:* Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen.
-- *Kamera:* über CSI-Flachbandkabel.
+- *Kamera:* über CSI-Flachbandkabel (kein Header-Pin).
 
 == Training des Knochenerkennungsmodells <kap-anhang-training>
 
@@ -289,5 +292,18 @@ Ohne `--core` startet der Simulator ohne dog-core und lässt sich mit den Tasten
 
 == Testprotokolle <kap-anhang-testprotokolle>
 
-// TODO: Testprotokolle (z. B. Versuchsbericht Beinprüfstand, Jan Grisiger, 26.11.2026 – im
-//   Hauptteil: @kap-test-beinpruefstand) als Dateien in den elektronischen Anhang (ZIP) legen und hier auflisten.
+// TODO: Testprotokolle als Dateien in den elektronischen Anhang (ZIP) legen und hier auflisten:
+//   – Versuchsbericht Beinprüfstand, Jan Grisiger, 02.12.2026 (Hauptteil: @kap-test-beinpruefstand)
+//   – Testbericht Motorenansteuerung über Mikrocontroller, WIP (Hauptteil: @kap-test-motoren)
+
+// Grafik aus «Core und StateMachine.docx» bzw. «state_machine_uml.svg» (OneDrive
+// Abgaben/Schlussdokumentation), 1:1 übernommen. Beschreibung: @kap-zustandsablauf.
+#[
+#set page(flipped: true)
+== Zustandsdiagramm (UML) <kap-anhang-zustandsdiagramm>
+
+#figure(
+  image("../assets/zustandsdiagramm-uml.svg", width: 100%),
+  caption: [Zustandsdiagramm der Ablaufsteuerung als UML (Ereignisnamen aus dem Code, Happy Path)],
+) <fig-zustandsdiagramm-uml>
+]
