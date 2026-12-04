@@ -159,6 +159,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   },
   caption: [Unterschiede der drei Lösungsvarianten],
 ) <tab-varianten-uebersicht>
+// TODO: Rückmeldung MS2: Aussage/Schlussfolgerung der Tabelle fehlt («Siehe Kap. 4.2?») oder Tabelle
+//       herausnehmen; Skizzen A/C als Abbildung einfügen und verlinken (tasks.md, Abschnitt K).
 // TODO: Akkuüberwachung «Stabiles System» im Word nicht beschrieben – ergänzen oder Zeile anpassen.
 
 // Querformat, damit die Grafik lesbar bleibt
@@ -177,6 +179,9 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
 ]
 
 === Variante 1 «Schnell» <kap-variante-schnell>
+
+// TODO: Rückmeldung MS2: Jede Variante mit einem einleitenden Satz und Verweis auf den
+//       morphologischen Kasten beginnen (tasks.md, Abschnitt K).
 
 #steckbrief(farbe-schnell, 1, [Leicht und einfach: möglichst wenig Gewicht und Komponenten, damit der Roboter schnell am Ziel ist.], (
   ([Mechanik], [Knickbeine, DC-Motoren ohne Encoder, Endlagenschalter]),
@@ -198,6 +203,8 @@ Die Beingeometrie entspricht Design C (Knickbeine, Skizze C). Um Gewicht zu spar
 
 #thema[Antrieb]
 Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorgesehen, die sowohl die Beine als auch die Räder antreiben. Damit der Roboter erkennt, wann die Beine komplett ein- oder ausgefahren sind, werden zusätzlich Endlagenschalter verbaut. Diese Lösung ist etwas günstiger als die anderen Varianten. Sie hat aber den Nachteil, dass die Beine nicht exakt angesteuert werden können, was mögliche Kunststücke einschränkt, und dass die gefahrene Distanz nur abgeschätzt werden kann, was die Navigation erschwert.
+// TODO: Rückmeldung MS2: Ohne Encoder reicht die IMU für die Navigation vermutlich nicht – als Risiko
+//       festhalten, Vorteile-/Risiken-Box für den Antrieb ergänzen (tasks.md, Abschnitt K).
 // TODO: Navigation (Gemeinsame Basis) setzt Rad-Encoder voraus – für «Schnell» klären,
 //       wie die Odometrie ohne Encoder umgesetzt wird.
 
@@ -392,6 +399,7 @@ Im paarweisen Vergleich wurde jedes Kriterium mit jedem anderen verglichen (2 = 
     },
     caption: [Paarweiser Vergleich der Kriterien (Zeile im Vergleich zu Spalte)],
   ) <tab-paarweiser-vergleich>
+// TODO: Rückmeldung MS2: Kürzel-Spalte (Fb, De, An …) fett setzen (tasks.md, Abschnitt K).
 ]
 
 Am höchsten gewichtet ist die Energie (15.4 %), da ohne netzunabhängige Versorgung keine Funktion läuft. Es folgt die Schnittstelle / Kommunikation (12.2 %), welche die Wahrnehmung mit der Ansteuerung der Aktoren verbindet. Rechenplattform, Antriebskonzepte und Steuerung liegen mit 8.3 bis 9.6 % im Mittelfeld. Die Kriterien für das Erkennen von Befehlen und das Finden des Knochens (Navigation, visuelle Erfassung, Audioerfassung, Spracherkennung) sowie die Fortbewegung folgen mit je 7.1 bis 7.7 %. Sie bringen direkt Punkte, setzen aber Energie und Kommunikation voraus. Der Simulator (5.8 %) wird im Wettbewerb nicht bewertet. Reaktion / Emotion (1.3 %) und Design (0.6 %) sind am tiefsten gewichtet, da eine einfache Quittierung genügt und das Design nur ein Wunsch ist.

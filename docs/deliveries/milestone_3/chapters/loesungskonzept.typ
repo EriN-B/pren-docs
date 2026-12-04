@@ -77,6 +77,7 @@ Der Roboterhund bewegt sich auf vier Beinen fort, an deren Enden je ein Rad sitz
 
 Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energieeffizienter und einfacher zu regeln, da kein Gleichgewicht beim Gehen gehalten werden muss. Durch die Beine bleibt das Erscheinungsbild eines Hundes trotzdem erhalten.
 
+// TODO: Rückmeldung MS2: Vorteile-/Risiken-Box für die Fortbewegung ergänzen (tasks.md, Abschnitt K).
 // TODO: Aufbau, Komponenten, Antriebe der Variante «Spass» (@kap-spass-mechanik): Knickbeine mit
 //       Servomotoren (Auslegung siehe @kap-test-beinpruefstand), DC-Motoren mit Encoder.
 
@@ -419,6 +420,8 @@ Eine höhere Präzision liesse sich durch ein Umgebungsmapping über Kamera oder
 )
 // TODO: Rückmeldungen umsetzen: IMU als Backup beschreiben (Encoder primär, MS2-Feedback 13.11.)
 //       und SLAM / V-SLAM getrennt betrachten (MS1-Feedback).
+// TODO: Rückmeldung MS2: Encoder + IMU als Sensorfusion benennen und Verfahren konkretisieren,
+//       Quelle für SLAM/VSLAM, Aussage «zu rechenintensiv / Budget» belegen (tasks.md, Abschnitt K).
 
 == Abläufe und Zustände <kap-ablaeufe>
 
