@@ -77,7 +77,35 @@
 
 Um für jede Teilfunktion des Hunde-Roboters eine fundierte Grundlage für die spätere Variantenauswahl zu schaffen, wurde das System in zwölf Funktionsbereiche gegliedert (@fig-funktionsbereiche). Für jeden Funktionsbereich hat das Team eine Technologierecherche durchgeführt und mögliche Lösungsvarianten mit Beschreibung, Vor- und Nachteilen sowie Quellen erfasst (@kap-technologierecherche). Die bewerteten Lösungsprinzipien bilden die Ausprägungen des morphologischen Kastens (@kap-morph-kasten).
 
-// TODO: Funktionszerlegung detaillieren (Rückmeldung MS1 «Genügend detailliert?»): Teilfunktionen je Funktionsbereich beschreiben.
+// Teilfunktionen neu (Claude, 04.12.2026) aus Aufgabenstellung, Anforderungsliste und Technologierecherche
+// abgeleitet (Rückmeldung MS1 «Genügend detailliert?»). TODO: Im Team prüfen.
+
+@tab-teilfunktionen zeigt die Teilfunktionen je Funktionsbereich und die zugehörigen Anforderungen (@kap-anforderungen).
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    set par(justify: false, leading: 0.5em)
+    table(
+      columns: (auto, 1fr, auto),
+      align: left + top,
+      table.header([Funktionsbereich], [Teilfunktionen], [Anforderungen]),
+      [Energieversorgung], [Energie netzunabhängig speichern, Spannungen für Rechner, Servos und Motoren bereitstellen, Akkuzustand überwachen, System ein- und ausschalten], [1.06, 1.07],
+      [Rechenplattform], [Bild- und Audiodaten lokal verarbeiten, Erkennungsmodelle ausführen, Ablauf steuern], [1.03],
+      [Steuerung], [Zeitkritische Aufgaben (PWM, Encoder, Sensoren) getrennt von der Erkennung ausführen, Not-Aus überwachen], [1.07],
+      [Fortbewegung], [Vorwärts und rückwärts fahren, an Ort drehen, Haltungen «Sitz», «Platz» und «Auf» einnehmen], [1.04, 1.09, 1.12],
+      [Navigation], [Eigene Position schätzen, zum Knochen fahren, ins Startfeld zurückkehren], [2.02, 2.04],
+      [Simulator], [Welt und Roboter nachbilden, Befehlserkennung und Suche visualisieren, Software ohne Hardware testen], [6.01–6.04],
+      [Reaktion und Emotion], [Befehle quittieren (Ton, LED-Matrix, Bewegung), Fund und Ende der Suche akustisch melden, Kunststück vorführen], [1.10, 1.11, 1.13],
+      [Audio-Erfassung], [Sprache im Interaktionsbereich aufnehmen], [2.07, 2.08],
+      [Objekterkennung], [Knochen im Suchfeld erkennen und lokalisieren, Distanz im Nahbereich messen, Handzeichen erkennen], [1.08, 2.02, 2.06],
+      [Spracherkennung], [Befehlswörter «Hier», «Brav», «Sitz», «Platz», «Auf» und «Such» erkennen], [2.07],
+      [Kommunikation], [Befehle und Messwerte zwischen Raspberry Pi und Mikrocontroller austauschen], [–],
+      [Material und Design], [Komponenten tragen und schützen, hundeähnliches Erscheinungsbild, Abmessungen und Gewicht einhalten], [1.01, 1.02, 1.05],
+    )
+  },
+  caption: [Teilfunktionen je Funktionsbereich],
+) <tab-teilfunktionen>
 
 #figure(
   image("../assets/funktionsbereiche.png", width: 78%),
@@ -303,7 +331,7 @@ Die Bewertungen spiegeln den aktuellen Wissensstand nach der Recherche wider. Di
 #tech-tabelle(
   [Technologievarianten Navigation],
   (
-    name: [SLAM / V-SLAM],
+    name: [SLAM / V-SLAM], quelle: [@slam-durrant-whyte @vslam-taketomi],
     text: [Simultane Lokalisierung und Kartierung anhand von Umgebungsmerkmalen; bei V-SLAM über die Kamera],
     pro: ([Sehr flexibel gegenüber der Umgebung],),
     contra: ([Wahrscheinlich überdimensioniert], [Schwierig umsetzbar und rechenintensiv], [V-SLAM ist beleuchtungsempfindlich]),
