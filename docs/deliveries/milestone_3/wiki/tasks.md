@@ -210,3 +210,29 @@ Simulator (PR 19)
 - [x] «Simulationsumgebung» (MS2-Text) durch Kapitel Simulator (@kap-simulator) ersetzt (PR 19)
 - [x] Doppelter Anhang «Softwarearchitektur Simulator» nach dem Zusammenführen von PR 19 und PR 21 entfernt (PR 22)
 - [x] Trainingsparameter (args.yaml) und 909 gerenderte Bilder (= datasets/sim-1000) bestätigt (PR 18)
+
+## K. Rückmeldung Meilenstein 2
+
+Quelle: `Projektunterlagen/Abgaben/Meilenstein 2/Rückmeldung.pdf` (OneDrive, handschriftliche Notizen der Betreuung im Bericht v3.1.0). Die Notizen sind kurz; die Spalte «Punkt» gibt den Wortlaut (soweit lesbar) und unsere Deutung wieder. Kapitel- und Seitenangaben beziehen sich auf den MS2-Bericht, in Klammern die Stelle im MS3-Bericht. Im Code zusätzlich als `// TODO: Rückmeldung MS2` markiert. Status: **offen**, **teilweise**, **erledigt**, **siehe J/H** (schon in einer anderen Liste erfasst).
+
+Positiv vermerkt (Häkchen, nichts zu tun): Einleitung (S. 1), Soll-Ist-Vergleich (S. 2), Verlinkung im Vorgehen 3.1 («Link ✓», S. 4), Risikoanalyse (S. 26).
+
+| Kap. MS2 (MS3) | Punkt | Status |
+|---|---|---|
+| 3.2 Morph. Kasten, S. 5 (`loesungsfindung.typ` @fig-morph-kasten) | «Die einzigen Bilder – schade»: Die Design-Skizzen A/B/C im Kasten sind die einzigen Bilder der Beinvarianten. Mehr Skizzen/Bilder zeigen (z. B. Designvarianten als eigene Abbildung, Übersichtszeichnung) | offen |
+| 4.1 Übersicht, S. 6 (@tab-varianten-uebersicht) | «Skizze A / Skizze C – wo? Link»: Auf die Skizzen wird verwiesen, sie sind aber nirgends als Abbildung referenzierbar. Abbildung der Designvarianten einfügen und verlinken (auch in den Varianten «Schnell» und «Spass», Mechanik/Design) | offen |
+| 4.1 Übersicht, S. 6 (@tab-varianten-uebersicht) | «Aussage Tabelle? Schlussfolgerung? Siehe Kap. 4.2?»: Tabelle steht ohne Aussage da. Schlussfolgerung formulieren oder Tabelle herausnehmen (Team-Notiz 13.11. «4.1: Tabelle rausnehmen») | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.2.1 Fortbewegung, S. 8 (@kap-basis-fortbewegung) | Skizze «Vorteile / Risiken»: Als einziger Abschnitt der gemeinsamen Basis ohne Vorteile-/Risiken-Box. Box ergänzen | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «Entsprechend voll Sensor-Fusion»: Das Vergleichen von Encoder und IMU mit «Mittelungsverfahren» als Sensorfusion benennen und das Verfahren konkretisieren (z. B. Komplementär- oder Kalman-Filter) | offen |
+| 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «VSLAM – Verweis»: Quelle für SLAM/VSLAM fehlt im Lösungskonzept (in der Technologierecherche ohne Quelle). Zudem SLAM und V-SLAM getrennt betrachten (MS1) | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «Stimmt die Behauptung?»: Aussage «zu rechenintensiv und mit dem Budget nicht umsetzbar» belegen (Zahlen, Quelle) oder abschwächen | offen |
+| 4.2.3 Navigation (@kap-basis-navigation) | IMU als Backup beschreiben (Besprechung 13.11.) | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.2.5 Objekterkennung, S. 10 (@kap-basis-erkennung) | «2× verweisen»: Quellen für YOLOE-26n und das NCNN-Format. YOLOE ist inzwischen zitiert (@ultralytics-yoloe), NCNN noch nicht. Text wird durch das nachtrainierte YOLO26n ohnehin ersetzt (PR 18) | teilweise |
+| 4.2.5 Spracherkennung, S. 11 (`loesungskonzept.typ` Spracheingabe) | «Vosk ?»: Quelle bzw. kurze Erklärung zu Vosk. Im MS3-Text mit @vosk zitiert | erledigt |
+| 4.2.7 Simulationsumgebung, S. 12 (@kap-simulator) | «Verweise» bei MediaPipe, Vosk, Knochenerkennung, Webots, CoppeliaSim, Gazebo, ROS 2: Quellen fehlten. Text durch das Kapitel Simulator ersetzt (PR 19). Dort werden MediaPipe und Vosk (@tab-simulator-ersatz) ohne Quelle genannt (zitiert erst in @kap-basis-erkennung), Webots/Gazebo/ROS 2 nicht mehr. Beim ersten Nennen zitieren | teilweise |
+| 4.3–4.5 Varianten, S. 13 (@kap-variante-schnell ff.) | «Einleitung, Verweis morph. Kasten»: Jede Variante mit einem einleitenden Satz beginnen und auf die gewählte Linie im morphologischen Kasten verweisen | offen |
+| 4.3.1 «Schnell», Antrieb, S. 13 (@kap-schnell-mechanik) | «Navigation? IMU reicht nicht → Risiko» und Skizze «Vorteile / Risiken»: Ohne Encoder reicht die IMU für die Navigation vermutlich nicht. Als Risiko festhalten und für den Antrieb eine Vorteile-/Risiken-Box ergänzen (Widerspruch Encoder auch in J) | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.5.4 «Spass», Simulation, S. 19 (@kap-variante-spass) | «(Abschnitt 4.2.7)» eingekreist: Querverweis als Link. Im MS3-Bericht als @kap-basis-simulation verlinkt | erledigt |
+| 5.1 Paarweiser Vergleich, S. 20 (@tab-paarweiser-vergleich) | «Bold»: Spalte mit den Kürzeln (Fb, De, An …) fett setzen, damit Zeilen- und Spaltenköpfe lesbar sind | offen |
+| Gesamter Bericht | Kapitel besser untereinander verlinken (Besprechung 13.11.); in MS3 weitgehend mit `@kap-…` umgesetzt, am Schluss nochmals durchsehen | teilweise, siehe H |
+| 4 Schlussdiskussion (@tab-rueckmeldungen) | Punkte dieser Liste in die Tabelle «Umgang mit Rückmeldungen» (Zeilen MS 2) aufnehmen und Spalte «Umsetzung» nachführen | offen, siehe J |
