@@ -222,6 +222,71 @@ Ohne `--core` startet der Simulator ohne dog-core und lässt sich mit den Tasten
 
 // TODO: Abgegebene Version festhalten: Commit-Hash bzw. Tag von pren-software (Branch «develop»).
 
+== Training des Knochenerkennungsmodells <kap-anhang-training>
+
+// Entwurf (Claude), zum Prüfen. Grafiken: Ultralytics-Ausgaben aus pren-software datasets/runs/sim-real-2,
+// 1:1 übernommen (Achsen englisch). Hauptteil: @kap-test-knochen-training.
+
+Dieser Abschnitt ergänzt den Testnachweis der Knochenerkennung (@kap-test-knochenerkennung) mit den Auswertungen, die beim Training des Modells entstanden sind. Alle Kennzahlen beziehen sich auf die 76 realen Validierungsbilder, die nicht im Training verwendet wurden.
+
+=== Trainingsdaten
+
+@fig-training-datensatz beschreibt die Trainingsdaten. Oben links ist die Anzahl Bounding Boxes pro Klasse dargestellt: Der Knochen ist mit 1074 Boxen deutlich häufiger vertreten als Personen (236) und Schuhe (217). Unten links ist die Lage der Boxmitte im Bild aufgetragen (x und y relativ zur Bildbreite bzw. -höhe), unten rechts die Grösse der Boxen. Die Knochen liegen über das ganze Bild verteilt, sind aber meist klein: Die häufigste Box ist nur 5 bis 10 % so breit wie das Bild. Oben rechts sind alle Boxen übereinandergelegt, was die Spannweite der Boxgrössen zeigt.
+
+#figure(
+  image("../assets/training-datensatz.jpg", width: 70%),
+  caption: [Statistik der Trainingsdaten: Boxen pro Klasse, überlagerte Boxgrössen, Lage der Boxmitte und Boxgrösse relativ zum Bild],
+) <fig-training-datensatz>
+
+=== Trainingsverlauf
+
+@fig-training-verlauf zeigt die Entwicklung über die 100 Epochen (x-Achse jeweils die Epoche). Die ersten drei Spalten zeigen die Verluste (Loss), also wie stark die Vorhersagen des Modells von den Beschriftungen abweichen: «box_loss» für die Lage der Box, «cls_loss» für die Klasse und «l1_loss» für die Genauigkeit der Boxkoordinaten. Die obere Zeile bezieht sich auf die Trainingsdaten, die untere auf die Validierungsdaten. Die beiden rechten Spalten zeigen Precision, Recall, mAP50 und mAP50-95 auf den Validierungsdaten.
+
+Die Verluste sinken auf den Trainings- und Validierungsdaten gleichermassen. Würde das Modell die Trainingsbilder nur auswendig lernen (Overfitting), stiegen die Verluste auf den Validierungsdaten wieder an. Das ist nicht der Fall. mAP50 liegt dank der vortrainierten Gewichte bereits nach der ersten Epoche bei rund 0.75. Die strengere Kennzahl mAP50-95 steigt in den ersten rund 40 Epochen von 0.51 auf etwa 0.60 und bleibt danach bei rund 0.63.
+
+#figure(
+  image("../assets/training-verlauf.png", width: 100%),
+  caption: [Trainingsverlauf: Verluste auf Trainingsdaten (oben) und Validierungsdaten (unten) sowie Kennzahlen auf den Validierungsdaten (rechts)],
+) <fig-training-verlauf>
+
+=== Precision und Recall
+
+Die Precision-Recall-Kurve (@fig-training-pr) zeigt für jede Klasse, wie sich die Precision verändert, wenn durch Senken des Konfidenzschwellwerts mehr Objekte gefunden werden (höherer Recall). Ein ideales Modell hätte eine rechteckige Kurve mit Precision 1 bis Recall 1. Die Fläche unter der Kurve entspricht dem mAP50 (Zahl in der Legende). Die Kurve des Knochens ist nahezu rechteckig (mAP50 0.985). Bei Personen fällt die Precision ab einem Recall von etwa 0.5 deutlich ab.
+
+#figure(
+  image("../assets/training-pr-kurve.png", width: 80%),
+  caption: [Precision-Recall-Kurve pro Klasse (Zahl in der Legende = mAP50)],
+) <fig-training-pr>
+
+@fig-training-p-r zeigt Precision und Recall getrennt in Abhängigkeit vom Konfidenzschwellwert. Mit steigendem Schwellwert steigt die Precision, weil nur noch sichere Boxen übrig bleiben, während der Recall sinkt, weil auch richtige Boxen verworfen werden. Der F1-Wert im Hauptteil (@fig-training-f1) fasst beide Kurven zusammen.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 8pt,
+    image("../assets/training-p-kurve.png", width: 100%),
+    image("../assets/training-r-kurve.png", width: 100%),
+  ),
+  caption: [Precision (links) und Recall (rechts) in Abhängigkeit vom Konfidenzschwellwert],
+) <fig-training-p-r>
+
+=== Konfusionsmatrix
+
+Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klasse (Spalte) als welche Klasse erkannt wurde (Zeile). Werte auf der Diagonalen sind richtige Erkennungen. Die Zeile «background» enthält übersehene Objekte, die Spalte «background» Boxen, zu denen kein Objekt gehört. Von den 74 Knochen wurden 73 erkannt und einer übersehen. Kein Knochen wurde als Person oder Schuh erkannt und umgekehrt. Die rechte Matrix zeigt dieselben Werte als Anteil pro tatsächlicher Klasse.
+// TODO: Spalte «background» prüfen (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt). Die Matrix
+//   wird vermutlich mit einer tieferen Konfidenzschwelle als 0.30 erstellt und widerspricht sonst der
+//   Precision von 0.983 für den Knochen. Klären, bevor die Werte im Text erwähnt werden.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 8pt,
+    image("../assets/training-konfusionsmatrix.png", width: 100%),
+    image("../assets/training-konfusionsmatrix-normiert.png", width: 100%),
+  ),
+  caption: [Konfusionsmatrix, absolut (links) und normiert pro tatsächlicher Klasse (rechts); Zeilen: Vorhersage, Spalten: tatsächliche Klasse],
+) <fig-training-konfusion>
+
 == Testprotokolle <kap-anhang-testprotokolle>
 
 // TODO: Testprotokolle (z. B. Versuchsbericht Beinprüfstand, Jan Grisiger, 26.11.2026 – im
