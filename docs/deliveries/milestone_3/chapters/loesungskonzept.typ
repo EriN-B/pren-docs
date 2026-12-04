@@ -209,25 +209,99 @@ Die Ablauflogik wird als Zustandsautomat mit der Bibliothek python-statemachine 
 
 == Simulator <kap-simulator>
 
-// TODO: «Digitaler Twin» (Softwarearchitektur-Dokumentation im Anhang), aktueller Stand und
-//       Screenshot des Simulators. Vorlage: wiki/simulator-dokumentation.md.
+// ┌ Abschnitt neu geschrieben (Claude, 04.12.2026) auf Basis der Simulator-Dokumentation im
+// │ Software-Repo (pren-software, Branch «develop»: docs/simulator/*, docs/concepts/*, docs/adr/*,
+// │ PR #4 und #5). Ersetzt den Konzepttext aus MS2 («Python oder Web», «Erkennungsrate nachgebildet»).
+// └ Die ausführliche Softwarearchitektur steht im Anhang (@kap-anhang-simulator).
 
-=== Simulationsumgebung <kap-basis-simulation>
+Die Aufgabenstellung verlangt einen Simulator, der die Prozessschritte, vor allem die Befehlserkennung und das Auffinden des Knochens, sichtbar macht und die Entwicklung der Software ohne Hardware ermöglicht @aufgabe. Eine erste lauffähige Version ist auf Meilenstein 3 gefordert. Der Simulator ersetzt dafür den Körper und die Umgebung des Roboters. Das «Gehirn», die Software dog-core mit Ablauflogik und Erkennung, ist dasselbe Programm, das später auf dem Raspberry Pi läuft. Der Simulator ist damit ein einfacher digitaler Zwilling: Die Steuerlogik wird gegen ein Modell des Roboters getestet, bevor dieser gebaut ist (Software-in-the-Loop). Die Softwarearchitektur ist im Anhang dokumentiert (@kap-anhang-simulator).
 
-Der Simulator wird als Eigenentwicklung (Python oder Web) umgesetzt. Er zeigt das Spielfeld mit Startfeld, Suchbereich, Knochen und Roboter in einer 2D- oder 3D-Ansicht. Die Bewegung wird über ein einfaches Modell des Differenzialantriebs berechnet. Für die Gesten- und Spracherkennung werden Webcam und Mikrofon des Laptops verwendet, sodass MediaPipe und Vosk mit demselben Code laufen wie auf dem Raspberry Pi. Die Knochenerkennung wird über eine aus Tests ermittelte Erkennungsrate nachgebildet.
+=== Aufbau und Austauschgrenze <kap-basis-simulation>
 
-Kamera, Mikrofon und Antriebe sind über austauschbare Schnittstellen angebunden. Die Ablauflogik (@kap-basis-ablauflogik) bleibt gleich, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). So kann der Simulator in PREN2 oder schon früher als Testumgebung für die reale Hardware dienen, auch in Mischformen (z. B. echte Kamera mit simuliertem Antrieb).
+Der Simulator besteht aus drei Teilen, die auf einem Laptop laufen (@fig-simulator-architektur):
 
-Gegenüber Webots, CoppeliaSim oder Gazebo mit ROS 2 braucht die Eigenentwicklung kein detailliertes Robotermodell und keine Einarbeitung in ROS. Als mögliche Erweiterung wird ein physikbasierter Simulator wie ManiSkill geprüft, sobald die Eigenentwicklung läuft. Dank der austauschbaren Schnittstellen wäre er ohne Änderung der Ablauflogik anbindbar.
-#vor-risiko(
-  ([Volle Kontrolle über Darstellung und Bedienung], [Leichtgewichtig und bis Meilenstein 3 lauffähig umsetzbar], [Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Testszenarien mit Befehlen und Knochenposition frei einstellbar]),
-  ([Keine echte Physik: Schlupf, Trägheit und Ungenauigkeit der Odometrie werden nur vereinfacht abgebildet], [Kamerabild des Roboters wird nicht simuliert; die simulierte Knochenerkennung ist nur so gut wie die gemessenen Erkennungsraten], [Aufwand für Darstellung und Bedienelemente liegt vollständig beim Team]),
-)
+- *dog-core:* die Software des Roboters (Ablauflogik, Objekt-, Gesten- und Spracherkennung). Sie wird unverändert ausgeführt, inklusive der trainierten Modelle.
+- *Sim-Host:* ein Python-Programm, das die Hardware ersetzt. Die Physik-Engine MuJoCo @mujoco simuliert Roboter und Spielfeld. Ein Emulator bildet die Firmware des Pico 2 nach und ist über einen virtuellen seriellen Port mit dog-core verbunden. Die Kamera des Hundes wird aus der 3D-Szene gerendert.
+- *Browser-Viewer:* eine Webseite mit three.js @threejs, die den Zustand der Simulation darstellt und Bedienbefehle an den Sim-Host schickt. Der Viewer simuliert selbst nichts.
+
+#figure(
+  include "../assets/simulatordiagramm.typ",
+  caption: [Aufbau des Simulators: dog-core läuft unverändert, der Sim-Host ersetzt die Hardware.],
+) <fig-simulator-architektur>
+
+Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwischen Raspberry Pi und Pico (@kap-schnittstellen). dog-core sendet dieselben JSON-Befehle und erhält dieselben Messwerte wie auf dem Roboter. Kamera und Mikrofon öffnet dog-core über dieselben Aufrufe. @tab-simulator-ersatz zeigt, was der Simulator jeweils ersetzt. Die Ablauflogik (@kap-basis-ablauflogik) bleibt damit unverändert, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). Auch Mischformen sind möglich, z. B. echte Webcam und echtes Mikrofon mit simuliertem Antrieb und gerenderter Hundekamera.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr, 1fr),
+      align: left,
+      table.header([Teil], [Roboter], [Simulator]),
+      [Körper, Motoren, Sensoren], [Hardware], [MuJoCo-Modell aus den CAD-Teilen],
+      [Firmware], [C-Programm auf dem Pico 2], [Pico-Emulator im Sim-Host],
+      [UART-Verbindung], [serielle Schnittstelle des Raspberry Pi], [virtueller serieller Port],
+      [Kamera und Objekterkennung], [Kameramodul, YOLO-Modell von dog-core], [gerenderte Hundekamera (640 × 480, 30 Bilder/s), dasselbe YOLO-Modell],
+      [Gestenerkennung], [Kameramodul, MediaPipe und kNN-Klassifikator], [Webcam des Laptops, dieselben Modelle],
+      [Spracherkennung], [USB-Mikrofon, Vosk], [Mikrofon des Laptops oder Sprach-Buttons, dasselbe Modell],
+    )
+  },
+  caption: [Was der Simulator ersetzt und was gleich bleibt],
+) <tab-simulator-ersatz>
+
+=== Spielfeld und Robotermodell <kap-simulator-modell>
+
+Das Spielfeld entspricht der Skizze der Aufgabenstellung @aufgabe: Startfeld von 20 × 50 cm in der Mitte eines Interaktionskreises mit 1.5 m Radius, dahinter das Suchsegment mit 30° Öffnung bis 5 m und je eine Pylone an den äusseren Ecken. Boden und Knochen sind dem realen Spielfeld nachgebildet, damit die Objekterkennung auf den gerenderten Bildern realistisch arbeitet. Der Boden ist eine Textur, die aus Fotos des Linoleumbodens erstellt wurde. Der Knochen ist ein 3D-Scan des echten Knochens, auf die Wettbewerbsgrösse von 21 cm skaliert.
+
+Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Radius 20 mm) sind angetrieben, hinten stützen reibungsfreie Kugeln. Kamera (20° nach unten geneigt), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript erzeugt die Beine aus den Lochpositionen der CAD-Teile, sodass eine Änderung der Mechanik mit einem Befehl übernommen werden kann.
+
+// TODO: Rumpf, Kopf, Schwanz, Massen und Federrate sind noch Annahmen aus der Skizze (Gesamtmasse
+//       im Modell 2.8 kg bei angenommener PLA-Dichte 1250 kg/m³). Nach Freigabe des CAD-Modells nachführen.
+
+=== Bedienung und Visualisierung <kap-simulator-viewer>
+
+@fig-simulator-viewer zeigt den Viewer. Er macht sichtbar, was der Roboter erkennt, in welchem Zustand er ist und warum er entscheidet:
+
+- *Laufuhr:* Sie startet mit dem Befehl «Such» und zeigt für jede Phase (Befehle, Suche, Gefunden, Rückkehr) eine Zwischenzeit. Überschreitet die Suche die zwei Minuten der Aufgabenstellung, wird sie rot.
+- *Szene und Hundekamera:* die 3D-Welt mit den wahren Positionen und daneben das Bild, das die Objekterkennung von dog-core erhält. Gestrichelt ist die wahre Lage der Objekte eingezeichnet, grün die von YOLO erkannten Boxen mit Konfidenz.
+- *Webcam:* das Bild, das die Gestenerkennung sieht.
+- *Protokoll:* jede Logzeile von dog-core, Sim-Host und UART, filter- und durchsuchbar.
+- *Bedienung:* Sprach-Buttons für die Befehle (Such, Hier, Sitz, Platz, Auf, Brav), Knochen und Person per Klick platzieren oder den Knochen zufällig im Suchsegment ablegen, Licht verändern, Haltungen und Pico-Befehle direkt auslösen, Not-Aus und Reset.
+
+Befehle und Knochenposition sind damit frei einstellbar (Anforderung 6.04).
+
+#figure(
+  image("../assets/simulator-viewer.jpg", width: 100%),
+  caption: [Browser-Viewer des Simulators: Laufuhr, 3D-Szene, Hundekamera mit Erkennungen, Bedienung und Protokoll],
+) <fig-simulator-viewer>
+// TODO(grafik-stil): Screenshot aus der Simulator-Doku (800 × 500 px) übernommen. Für die Abgabe einen
+//       Screenshot in höherer Auflösung während einer Suche (grüne Box um den Knochen) erstellen.
+
+=== Entwicklung seit Meilenstein 2 <kap-simulator-entwicklung>
+
+Im Oktober war ein 2D-Simulator in Python geplant, ein Prototyp mit Pygame wurde erstellt. Am 06.11.2026 entschied das Team, den Simulator als 3D-Webanwendung umzusetzen, weil nur eine 3D-Szene zeigt, was die Kamera des Roboters sieht. Am 19.11.2026 kam die Physik-Engine MuJoCo dazu: Das Team wollte sehen, wie sich Servolasten, Federn und Kippen verhalten, was ein einfaches Bewegungsmodell nicht zeigt. Weil dog-core bereits über das UART-Protokoll mit dem Pico spricht, wurde der Simulator hinter dieses Protokoll gesetzt. Physiksimulatoren für Robotik-Lernen wie ManiSkill wurden verworfen, da sie keinen Browser unterstützen und auf GPUs ausgelegt sind. Die Entscheide sind im Anhang aufgeführt (@tab-simulator-entscheide).
 
 === Nutzen des Simulators <kap-simulator-nutzen>
 
 // Entwurf (Claude), zum Prüfen.
 Der Simulator macht die Erkennung testbar, bevor die Hardware existiert. Ein Beispiel ist die Knochenerkennung: Im Simulator zeigte sich, dass das vorgesehene Modell YOLOE-26n den Knochen auf dem Spielfeld kaum erkennt. Daraufhin wurde ein eigenes Modell trainiert, teilweise mit Bildern aus dem Simulator. Ein Prüfstand im Simulator vergleicht Modellversionen auf denselben 1000 Bildern. Die Trefferquote stieg dort von 2 % auf 97 % (@kap-test-knochenerkennung).
-// TODO: Unter «Simulationsumgebung» ist überholt: «Kamerabild des Roboters wird nicht simuliert» und
-//       «Knochenerkennung über eine aus Tests ermittelte Erkennungsrate nachgebildet» – der
-//       MuJoCo-Simulator rendert inzwischen das Kamerabild.
+
+Weitere Erkenntnisse, die ohne Hardware gewonnen wurden:
+
+- *Ablauflogik:* Der Zustand «Suchen» hält den Roboter dauerhaft an, wenn der Knochen in einem Bild nicht erkannt wird, nachdem er schon einmal gesehen wurde. Bei einer flackernden Erkennung bricht die Suche damit ab. Die Suche muss einzelne Fehlbilder tolerieren.
+- *Schnittstelle:* Das vorgeschlagene Messpaket mit rund 350 Byte JSON bei 50 Hz braucht 17.5 kB/s. Bei 115200 Baud überträgt die UART-Verbindung nur rund 11.5 kB/s (@kap-schnittstellen). Ausserdem hat der Test des echten UART-Codes von dog-core einen Fehler im seriellen Port des Simulators aufgedeckt.
+- *Sensorik:* Der Ultraschallsensor auf der Brust sieht den Knochen nicht, sein Strahl geht darüber hinweg. Mit gesenkten Vorderbeinen liegt die Schnauze noch 226 mm über dem Boden, der Roboter fährt also über den Knochen. Das Berühren des Knochens braucht eine andere Lösung (Kopfneigung, Taster oder Kamera).
+- *Mechanik:* Ohne Federn hält jeder vordere Servo im Stand 0.61 Nm, rund die Hälfte seines Haltemoments. Eine Zugfeder senkt dies im Modell auf 0.35 Nm. Springt ein Servo ungebremst um einen grossen Winkel, kann das Viergelenk durchschlagen. Der Emulator fährt die Servos deshalb mit Rampe, und die Räder rollen frei, solange sich die Beine bewegen.
+
+// TODO: Die Zahlen zu Servolast und Federwirkung beruhen auf geschätzten Massen und einer angenommenen
+//       Federrate (600 N/m). Mit der Mechanikgruppe prüfen, ob sie im Bericht stehen sollen.
+
+Damit unterstützt der Simulator die drei Ziele der Aufgabenstellung: Risiken werden früh erkannt (Erkennung, Schnittstelle, Knochenberührung), Material und Kosten werden gespart, weil Fehler vor dem Bau gefunden werden, und Abläufe wie die Suche lassen sich wiederholt unter gleichen Bedingungen prüfen.
+
+=== Grenzen und Ausblick <kap-simulator-grenzen>
+
+Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen.
+#vor-risiko(
+  ([Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Echte Erkennungsmodelle laufen auf gerenderten Bildern, Webcam und Mikrofon], [Physik zeigt Servolasten, Federn und Kippen], [Mechanikänderungen aus dem CAD mit einem Befehl übernehmbar], [Befehle und Knochenposition frei einstellbar]),
+  ([Gerenderte Bilder unterscheiden sich von echten Kamerabildern; Ergebnisse der Objekterkennung im Simulator gelten nur mit Prüfung auf echten Bildern (@kap-test-knochenerkennung)], [Robotermodell teils mit geschätzten Werten, muss mit der Mechanik nachgeführt werden], [Virtueller Port hat keine Bandbreitengrenze, Engpässe der echten UART-Verbindung zeigen sich nicht], [Aufzeichnung und Wiedergabe von Läufen erst in PREN2]),
+)

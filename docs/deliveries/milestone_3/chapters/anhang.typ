@@ -165,6 +165,128 @@ Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klass
   caption: [Konfusionsmatrix, absolut (links) und normiert pro tatsächlicher Klasse (rechts); Zeilen: Vorhersage, Spalten: tatsächliche Klasse],
 ) <fig-training-konfusion>
 
+== Softwarearchitektur Simulator <kap-anhang-simulator>
+
+// ┌ Entwurf (Claude, 04.12.2026), übersetzt und gekürzt aus der Simulator-Dokumentation in
+// │ pren-software (Branch «develop»): docs/concepts/architecture.md, docs/simulator/index.md,
+// │ pico-emulator.md, robot-model.md, core-integration.md, viewer.md, docs/adr/0001–0003.
+// └ Die vollständige Dokumentation (MkDocs) liegt im Repository und gehört in den elektronischen Anhang.
+
+Dieser Anhang beschreibt die Softwarearchitektur des Simulators. Die Übersicht steht im Lösungskonzept (@kap-simulator).
+
+=== Ziele und Randbedingungen
+
+- *Ein Gehirn, zwei Körper:* Ablauflogik und Erkennung werden einmal entwickelt und laufen im Simulator und auf dem Roboter. Was auf dem echten Roboter gilt, gehört in dog-core. Was Physik, Hardware oder Spielfeld ersetzt, gehört in den Simulator.
+- *Nur Sensordaten:* dog-core erhält nur, was ein echter Sensor melden würde. Die Welt selbst, z. B. die wahre Position des Knochens, gelangt nie zu dog-core.
+- *Testfunktionen nur im Simulator:* Reset, Platzieren von Objekten und Licht gibt es nur auf der Simulatorseite, damit der echte Roboter nicht von aussen steuerbar ist.
+- *Randbedingungen:* ein bis zwei Entwickelnde, Python für dog-core und Sim-Host, Code und Bezeichner auf Englisch, Lauffähigkeit auf einem Laptop ohne GPU, erste Version auf Meilenstein 3.
+
+=== Bausteine
+
+@tab-anhang-sim-bausteine zeigt die Bausteine im Repository pren-software.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, auto, 1fr),
+      align: left,
+      table.header([Baustein], [Ort im Repository], [Aufgabe]),
+      [dog-core], [`apps/robot`], [Ablauflogik (Zustandsautomat mit python-statemachine @statemachine), Objekt-, Gesten- und Spracherkennung, UART-Kommunikation, Odometrie. Läuft auf dem Raspberry Pi und im Simulator.],
+      [Sim-Host], [`apps/sim-host`], [MuJoCo-Welt, Pico-Emulator, virtueller serieller Port, gerenderte Kamera (SimCamera), Start von dog-core, WebSocket-Server, Werkzeuge für Trainingsdaten und Prüfstand],
+      [Viewer], [`apps/dog-simulator`], [Darstellung im Browser (three.js, Vite, JavaScript mit JSDoc-Typen), Bedienung],
+      [Protokoll], [`packages/dog-protocol`], [Definition der WebSocket-Nachrichten zwischen Sim-Host und Viewer],
+    )
+  },
+  caption: [Bausteine des Simulators],
+) <tab-anhang-sim-bausteine>
+
+Der Sim-Host lädt dog-core aus einer eigenen Python-Umgebung, die ein Skript aus einem Git-Stand von dog-core erstellt. So bleibt dog-core unverändert, und der Sim-Host hängt nicht von den Bibliotheken der Erkennung ab.
+
+=== Datenfluss
+
+- *dog-core ↔ Pico-Emulator:* JSON-Zeilen über den virtuellen seriellen Port (115200 Baud 8N1 wie auf dem Roboter). Der Emulator sendet Messwerte (Encoder, IMU, Ultraschall, Not-Aus). Fahrbefehle verfallen nach 0.5 s, wenn sie nicht erneuert werden, damit der Roboter anhält, wenn dog-core nicht mehr antwortet.
+- *MuJoCo ↔ Pico-Emulator:* Der Emulator setzt Servo- und Radsollwerte im Modell und liest Encoder und IMU aus.
+- *MuJoCo → SimCamera → dog-core:* Die Hundekamera wird mit 640 × 480 Pixeln und 30 Bildern pro Sekunde gerendert. Die Gestenerkennung von dog-core erhält stattdessen das Bild der Laptop-Webcam, da die gerenderte Welt keine Hände enthält.
+- *Sim-Host ↔ Viewer:* WebSocket. Beim Verbinden sendet der Sim-Host die Szene (Form, Grösse und Farbe jedes Körpers, Dreiecke der CAD-Teile). Danach folgen rund 30-mal pro Sekunde die Posen, Gelenke, Sensorwerte, der Zustand von dog-core und die Erkennungen, dazu die neuen Logzeilen. Das Kamerabild von dog-core (15 Bilder/s) und das Webcam-Bild (10 Bilder/s) werden als JPEG übertragen. Der Viewer sendet Bedienbefehle zurück (Pico-Befehle, Platzieren, Not-Aus, Reset).
+
+=== UART-Protokoll im Pico-Emulator
+
+Der Emulator spricht zwei Protokolle auf demselben Port: das bisherige Protokoll, das dog-core verwendet, und einen Vorschlag nach der Schnittstellendefinition des Teams vom 13.11.2026. Damit kann dog-core schrittweise umgestellt werden. Fehlerhafte Nachrichten werden protokolliert und ignoriert. @tab-anhang-sim-uart zeigt die Unterschiede.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr, 1fr),
+      align: left,
+      table.header([Thema], [Bisher (dog-core)], [Schnittstellendefinition (Vorschlag)]),
+      [Fahren], [`drive` mit Geschwindigkeit in m/s und Lenkwinkel], [Sollgeschwindigkeit links und rechts in mm/s],
+      [Drehen], [`rotate` um einen Winkel, der Pico regelt über die IMU], [der Raspberry Pi steuert über die beiden Radgeschwindigkeiten],
+      [Haltung], [`auf`, `sitz`, `platz`, `vorderbeine_runter`], [`pose` mit STEHEN, SITZ, PLATZ, VORDERBEINE_RUNTER],
+      [Messwerte], [Odometrie alle 50 ms: Wegstrecke links/rechts, Richtung], [Messpaket alle 20 ms: Encoder, Beschleunigung, Drehrate, Ultraschall, Servowinkel, Not-Aus],
+    )
+  },
+  caption: [UART-Protokolle im Pico-Emulator],
+) <tab-anhang-sim-uart>
+
+Das vorgeschlagene Messpaket passt bei 115200 Baud nicht auf die Leitung (rund 350 Byte bei 50 Hz, also 17.5 kB/s gegenüber 11.5 kB/s). Abhilfe sind eine höhere Baudrate, ein binäres Format, kürzere Schlüssel oder eine tiefere Rate.
+
+=== Robotermodell
+
+Das Robotermodell ist im MJCF-Format von MuJoCo beschrieben (Achsen: x vorwärts, y links, z oben; Einheiten m, kg, rad). Die Beine stammen aus den CAD-Teilen des Beinprüfstands. Jedes Bein ist ein nahezu paralleles Viergelenk: Das Bein bleibt aufrecht, während der Servo den Rumpf hebt oder senkt (@fig-anhang-sim-bein). Zwischen «Auf» und «Platz» bewegt sich der Rumpf um 75 mm. Die Massen der CAD-Teile sind aus ihrem Volumen bei 1250 kg/m³ (3D-Druck, PLA angenommen) berechnet.
+
+#figure(
+  image("../assets/simulator-bein.png", width: 70%),
+  caption: [Vorderes linkes Bein im Robotermodell in der Haltung «Auf» (links) und «Platz» (rechts)],
+) <fig-anhang-sim-bein>
+// TODO(grafik-stil): Grafik aus der Simulator-Doku 1:1 übernommen.
+
+Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und Massen von Rumpf, Kopf und Schwanz, die Lage der Servowelle, die Zuordnung der Koppeln zu den Bohrungen, die Federaufhängung und -rate (600 N/m) sowie die hinteren Räder (im Modell reibungsfreie Kugeln).
+
+=== Architekturentscheide
+
+@tab-simulator-entscheide listet die Entscheide zum Simulator.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr, 1.3fr),
+      align: left,
+      table.header([Datum], [Entscheid], [Begründung]),
+      [02.10.2026], [2D-Simulator in Python mit Webcam und Mikrofon des Laptops], [Wenig Aufwand, schnell lauffähig],
+      [06.11.2026], [3D-Webanwendung statt 2D-Simulator; dog-core läuft als eigener Prozess], [Nur eine 3D-Szene zeigt, was die Kamera sieht; später als Live-Ansicht des Roboters nutzbar],
+      [06.11.2026], [ManiSkill und ähnliche Lernsimulatoren verworfen], [Kein Browser, auf GPUs ausgelegt, decken wenig vom Bedarf ab],
+      [19.11.2026], [MuJoCo im Sim-Host, Pico-Emulator hinter dem UART-Protokoll, Viewer mit three.js ohne React], [Servolasten, Federn, Kippen und Schlupf sichtbar; dog-core läuft unverändert; der Viewer zeichnet nur, React bringt dort keinen Mehrwert],
+      [19.11.2026], [Dokumentation mit MkDocs im Software-Repository], [Dokumentation nahe am Code, Python-API automatisch generiert],
+    )
+  },
+  caption: [Architekturentscheide zum Simulator],
+) <tab-simulator-entscheide>
+
+=== Bekannte Schwachstellen
+
+- dog-core erstellt Kamera und seriellen Port selbst. Der Simulator ersetzt sie deshalb, indem er Namen im Startmodul von dog-core austauscht. Sauberer wäre, wenn dog-core seine Geräte von aussen erhält, mit der echten Hardware als Standard.
+- Die gerenderte Kamera und die Webcam werden anhand des Thread-Namens der Gestenerkennung verteilt. Ändert dog-core diesen Namen, sieht die Gestenerkennung das gerenderte Bild.
+- Ein Reset startet den ganzen Sim-Host neu (rund 5 s), da die Zustände von dog-core in eigenen Threads laufen und sich nicht von aussen zurücksetzen lassen.
+- Der virtuelle Port hat keine Bandbreitengrenze und zeigt Engpässe der echten UART-Verbindung nicht.
+
+=== Inbetriebnahme
+
+Voraussetzungen sind uv (Python 3.12) und Node.js. Aus dem Hauptverzeichnis des Repositorys:
+
+```sh
+apps/sim-host/scripts/core-env.sh          # einmalig: Umgebung mit dog-core erstellen
+.venv-core/bin/dog-sim --core              # Sim-Host mit dog-core starten
+npm --prefix apps/dog-simulator install    # einmalig
+npm --prefix apps/dog-simulator run dev    # Viewer starten, dann http://localhost:5173
+```
+
+Ohne `--core` startet der Simulator ohne dog-core und lässt sich mit den Tasten W, A, S, D und den Haltungs-Buttons von Hand steuern. Unter macOS braucht das startende Programm die Berechtigung für Kamera und Mikrofon.
+
+// TODO: Abgegebene Version festhalten: Commit-Hash bzw. Tag von pren-software (Branch «develop»).
+
 == Testprotokolle <kap-anhang-testprotokolle>
 
 // TODO: Testprotokolle (z. B. Versuchsbericht Beinprüfstand, Jan Grisiger, 26.11.2026 – im
