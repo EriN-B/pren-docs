@@ -124,6 +124,27 @@ Mit CHF 147.70 bleiben in PREN1 CHF 52.30 Reserve. Die geplanten Gesamtkosten vo
 - *Kunststück:* Kunststück festlegen und umsetzen (Anforderung 2.09).
 - *Software:* Störfälle ausserhalb des Normalablaufs behandeln (z. B. dauerhafter Verlust des Knochens) und Aufzeichnung und Wiedergabe von Läufen umsetzen (Anforderung 6.03).
 
+#thema[Bekannte Probleme im Simulator]
+// Known Issues aus den Simulator-Durchläufen (Erin, 04.12.2026), siehe wiki/tasks.md Abschnitt J.
+Die Durchläufe im Simulator haben drei bekannte Probleme gezeigt, die in PREN2 zu beheben sind (@tab-known-issues). Der Befehl «Hier» ist dabei eine bewusste Priorisierung: Der Fokus von Meilenstein 3 lag auf «Such».
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false, leading: 0.55em)
+    set table.cell(breakable: false)
+    table(
+      columns: (1fr, 1fr, 1.3fr),
+      align: left + top,
+      table.header([Problem], [Auswirkung], [Plan für PREN2]),
+      [*Fundgeste:* Die Geste nach dem Fund des Knochens («Suchen gefunden») ist im Simulator noch falsch.], [Der Fund wird nicht wie vorgesehen angezeigt.], [Geste umsetzen: mit dem Schwanz wedeln, abhocken, wieder aufstehen und danach ins Startfeld zurückkehren.],
+      [*Rückkehr:* Beim Zurückgehen prallt der Roboter auf den Knochen, weil er sich nicht zuerst vom Knochen entfernt, z. B. durch Rückwärtsfahren.], [Der Roboter stösst den Knochen an.], [Vor der Rückkehr zuerst rückwärts fahren. Wie sich das Rückwärtsfahren mit den Rädern verhält, wurde noch nie getestet; dafür braucht es in PREN2 gründliche Tests.],
+      [*«Hier»:* Der Befehl funktioniert im aktuellen Stand noch nicht.], [«Hier» kann im Simulator noch nicht vorgeführt werden.], [Der Fokus lag bewusst auf «Such». Der Rahmen für «Hier» ist durch das gemeinsame Modell mit den Klassen «Person» und «Schuh» (@kap-basis-erkennung) und die Tests im Simulator gegeben.],
+    )
+  },
+  caption: [Bekannte Probleme im Simulator (Stand Meilenstein 3)],
+) <tab-known-issues>
+
 #thema[Risiken]
 Die höchsten Risiken für PREN2 sind das Gewicht (R03, R = 16) und das Drehmoment im Beinmechanismus (R23, R = 16), gefolgt von zu hohem Gewicht für die Antriebe (R24), der CPU-Auslastung (R19) und dem Budget (R20) mit je R = 12 (@tab-risikoanalyse). Der Beinprüfstand hat gezeigt, dass die Servos nahe am Haltemoment arbeiten. Gewicht und Beinantrieb hängen deshalb eng zusammen und sollten in PREN2 zuerst am aufgebauten Roboter geprüft werden. Als Massnahmen stehen kürzere Beine, eine Untersetzung oder eine Feder bereit (@kap-test-bein-fazit).
 

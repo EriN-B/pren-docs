@@ -165,6 +165,13 @@ Simulator (PR 19)
 - [ ] **Fehlt:** Viewer-Screenshot (800 × 500) durch schärferen ersetzen, aufgenommen während einer Suche
 - [ ] **Prüfen:** Annahmen im Robotermodell mit der Mechanik prüfen (Rumpf/Kopf, 2.8 kg, PLA-Dichte, Federrate 600 N/m, Servowelle). Klären, ob die Servolast 0.61 → 0.35 Nm im Bericht bleibt
 
+Known Issues Simulator (Erin, 04.12.2026)
+- [x] **Fehlt:** Bekannte Probleme in den Bericht aufnehmen *(Tabelle @tab-known-issues in @kap-offene-punkte, je ein Satz in @kap-simulator-grenzen und @kap-test-simulator)*:
+  - Fundgeste «Suchen gefunden» im Simulator noch falsch. Gewünscht: Schwanz wedeln, abhocken, aufstehen, zurück
+  - Roboter prallt beim Zurückgehen auf den Knochen, weil er nicht zuerst rückwärts fährt. Rückwärtsfahren mit den Rädern in PREN2 gründlich testen (noch nie getestet)
+  - «Hier» funktioniert noch nicht (bewusste Priorisierung auf «Such»; Rahmen durch Modell und Simulator-Tests gegeben)
+- [ ] **Prüfen:** Falls einer der drei Punkte vor der Abgabe behoben wird, @tab-known-issues und die Sätze in @kap-simulator-grenzen / @kap-test-simulator nachführen
+
 ### 3.6 Testnachweis
 - [x] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden) *(Entwurf PR 25, 04.12.: bitte prüfen)*
 - [ ] **Fehlt:** Weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
