@@ -142,7 +142,9 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors, der IMU
 === Erkennung von Objekten, Gesten und Sprache <kap-basis-erkennung>
 
 #thema[Objekterkennung]
-Für die Erkennung des Knochens kommt das KI-Modell YOLOE-26n @ultralytics-yoloe zum Einsatz. Dieses wird im NCNN-Format auf dem Raspberry Pi ausgeführt und verarbeitet die Bilder der RGB-Kamera. Das Modell benötigt kein zusätzliches Training und erkennt den Knochen anhand vordefinierter Objektbeschreibungen. Die erkannten Objekte werden durch Bounding Boxes im Kamerabild lokalisiert.
+Für die Erkennung des Knochens kommt das KI-Modell YOLOE-26n @ultralytics-yoloe zum Einsatz. Dieses wird im NCNN-Format auf dem Raspberry Pi ausgeführt und verarbeitet die Bilder der RGB-Kamera. Das Modell benötigt kein zusätzliches Training und erkennt den Knochen anhand vordefinierter Objektbeschreibungen.
+// TODO: Überholt – YOLOE-26n wird durch ein nachtrainiertes YOLO26n ersetzt (@kap-test-knochenerkennung).
+//       Absatz und Vorteile/Risiken anpassen (Training nötig; Erkennung im Simulator und auf realen Bildern geprüft). Die erkannten Objekte werden durch Bounding Boxes im Kamerabild lokalisiert.
 
 Bei bisherigen Tests auf dem Raspberry Pi 4 konnte das Modell durchschnittlich 4.2 Bilder pro Sekunde verarbeiten und alle fünf Testbilder korrekt auswerten (@kap-test-objekterkennung).
 #vor-risiko(
@@ -221,3 +223,11 @@ Gegenüber Webots, CoppeliaSim oder Gazebo mit ROS 2 braucht die Eigenentwicklun
   ([Volle Kontrolle über Darstellung und Bedienung], [Leichtgewichtig und bis Meilenstein 3 lauffähig umsetzbar], [Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Testszenarien mit Befehlen und Knochenposition frei einstellbar]),
   ([Keine echte Physik: Schlupf, Trägheit und Ungenauigkeit der Odometrie werden nur vereinfacht abgebildet], [Kamerabild des Roboters wird nicht simuliert; die simulierte Knochenerkennung ist nur so gut wie die gemessenen Erkennungsraten], [Aufwand für Darstellung und Bedienelemente liegt vollständig beim Team]),
 )
+
+=== Nutzen des Simulators <kap-simulator-nutzen>
+
+// Entwurf (Claude), zum Prüfen.
+Der Simulator macht die Erkennung testbar, bevor die Hardware existiert. Ein Beispiel ist die Knochenerkennung: Im Simulator zeigte sich, dass das vorgesehene Modell YOLOE-26n den Knochen auf dem Spielfeld kaum erkennt. Daraufhin wurde ein eigenes Modell trainiert, teilweise mit Bildern aus dem Simulator. Ein Prüfstand im Simulator vergleicht Modellversionen auf denselben 1000 Bildern. Die Trefferquote stieg dort von 2 % auf 97 % (@kap-test-knochenerkennung).
+// TODO: Unter «Simulationsumgebung» ist überholt: «Kamerabild des Roboters wird nicht simuliert» und
+//       «Knochenerkennung über eine aus Tests ermittelte Erkennungsrate nachgebildet» – der
+//       MuJoCo-Simulator rendert inzwischen das Kamerabild.
