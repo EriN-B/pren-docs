@@ -222,7 +222,9 @@ npm --prefix apps/dog-simulator run dev    # Viewer starten, dann http://localho
 
 Ohne `--core` startet der Simulator ohne dog-core und lässt sich mit den Tasten W, A, S, D und den Haltungs-Buttons von Hand steuern. Unter macOS braucht das startende Programm die Berechtigung für Kamera und Mikrofon.
 
-// TODO: Abgegebene Version festhalten: Commit-Hash bzw. Tag von pren-software (Branch «develop»).
+// TODO: Kurz vor der Abgabe prüfen, ob «develop» seither neue Commits hat, und Hash nachführen.
+
+Die mit diesem Bericht abgegebene Version entspricht dem Stand von pren-software auf Branch «develop», Commit `8cc93f1` (04.12.2026).
 
 == Training des Knochenerkennungsmodells <kap-anhang-training>
 

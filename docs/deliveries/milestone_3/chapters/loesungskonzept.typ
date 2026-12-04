@@ -140,7 +140,7 @@ Für die Audioerfassung wird ein USB-Mikrofon verwendet, welches direkt am Raspb
 
 === Akustische Ausgabe <kap-basis-ausgabe>
 
-Der Roboter verfügt über einen Lautsprecher mit Verstärker am Raspberry Pi. Ein akustisches Signal ist gemäss Aufgabenstellung zwingend: Die sitzende Endposition im Startfeld muss akustisch unterstützt werden @aufgabe. Der Lautsprecher ist deshalb in allen Lösungsvarianten integriert.
+Der Roboter verfügt über einen USB-Lautsprecher (5 V, 2 × 0.5 W) am Raspberry Pi, der Verstärker ist im Lautsprecher integriert (@tab-komponenten). Ein akustisches Signal ist gemäss Aufgabenstellung zwingend: Die sitzende Endposition im Startfeld muss akustisch unterstützt werden @aufgabe. Der Lautsprecher ist deshalb in allen Lösungsvarianten integriert.
 
 === Pinbelegung und Systemdiagramm <kap-pinbelegung>
 
