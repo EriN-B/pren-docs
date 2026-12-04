@@ -177,6 +177,13 @@ Als Ersatz wurde das Modell YOLO26n @ultralytics-yolo26 auf einem eigenen Datens
 - *Gerenderte Bilder:* Der Simulator erzeugt die Bilder samt Beschriftung automatisch. Die Bounding Box stammt aus dem Segmentierungsbild von MuJoCo und umfasst genau die sichtbaren Pixel des Knochens. Boden, Licht, Lage des Knochens, Kameraposition und Bildfehler (Unschärfe, Rauschen, JPEG-Kompression) werden zufällig gewählt. 15 % der Bilder enthalten keinen Knochen, damit das Modell Klebeband und Pylonen nicht als Knochen erkennt.
 - *Reale Bilder:* Einzelbilder aus Videos des Spielfelds wurden mit dem grossen Modell YOLOE-26L vorbeschriftet und anschliessend in Label Studio von Hand geprüft. Von den 921 Bounding Boxes wurden 817 unverändert übernommen, 12 verschoben und 92 von Hand ergänzt. Die Bilder wurden blockweise in Trainings- und Validierungsdaten aufgeteilt, da benachbarte Videobilder fast identisch sind.
 
+@fig-trainingsbilder-sim zeigt Beispiele aus den gerenderten Trainingsbildern mit der automatisch erzeugten Bounding Box. Gut sichtbar ist die Variation von Boden, Licht, Distanz und Lage des Knochens. Teilweise ist der Knochen am Bildrand abgeschnitten oder nur wenige Pixel gross.
+
+#figure(
+  image("../assets/trainingsbilder-simulator.jpg", width: 100%),
+  caption: [Gerenderte Trainingsbilder aus dem Simulator mit automatisch erzeugter Bounding Box (grün)],
+) <fig-trainingsbilder-sim>
+
 Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. @tab-knochen-training zeigt die Kennzahlen des besten Zwischenstands auf den 76 Validierungsbildern.
 
 #figure(
