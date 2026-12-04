@@ -166,6 +166,49 @@ Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich
   )
 }
 
+
+// Hilfsfunktion: Verlauf der Validierungskennzahlen aus results.csv (Ultralytics) als Liniendiagramm.
+#let trainingsverlauf(datei, breite: 14cm, hoehe: 6cm) = {
+  import "../../../library/diagramme.typ": stil
+  let zeilen = csv(datei, row-type: dictionary)
+  let reihen = (
+    ("metrics/mAP50(B)", "mAP50"),
+    ("metrics/mAP50-95(B)", "mAP50-95"),
+    ("metrics/precision(B)", "Precision"),
+    ("metrics/recall(B)", "Recall"),
+  )
+  let n = zeilen.len()
+  let px(e) = (e - 1) / (n - 1) * breite
+  let py(v) = (1 - v) * hoehe
+  set text(size: 7.5pt, fill: stil.label)
+  let diagramm = box(width: breite, height: hoehe, {
+    for t in (0, 0.2, 0.4, 0.6, 0.8, 1.0) {
+      place(line(start: (0pt, py(t)), end: (breite, py(t)), stroke: 0.4pt + luma(225)))
+      place(dx: -2.2em, dy: py(t) - 0.5em, str(t))
+    }
+    for e in (1, 20, 40, 60, 80, 100) {
+      place(dx: px(e) - 0.6em, dy: hoehe + 0.3em, str(e))
+    }
+    place(line(start: (0pt, hoehe), end: (breite, hoehe), stroke: 0.8pt + stil.linie))
+    place(line(start: (0pt, 0pt), end: (0pt, hoehe), stroke: 0.8pt + stil.linie))
+    for (i, (spalte, _)) in reihen.enumerate() {
+      let punkte = zeilen.map(z => (px(int(z.epoch)), py(float(z.at(spalte)))))
+      place(curve(
+        stroke: 1pt + stil.reihen.at(i),
+        curve.move(punkte.first()),
+        ..punkte.slice(1).map(q => curve.line(q)),
+      ))
+    }
+  })
+  align(center, block({
+    pad(left: 2.4em, bottom: 1.6em, diagramm)
+    v(-0.6em)
+    align(center, [Epoche])
+    v(0.2em)
+    align(center, reihen.enumerate().map(((i, (_, name))) => box[#box(width: 1.2em, height: 0.5pt + 0.6pt, fill: stil.reihen.at(i)) #name]).join(h(1.2em)))
+  }))
+}
+
 === Ausgangslage <kap-test-knochen-ausgangslage>
 
 Für die Knochenerkennung war bisher das vortrainierte Modell YOLOE-26n mit Textbeschreibungen vorgesehen (@kap-test-objekterkennung). Der Test mit fünf Einzelbildern sagte jedoch wenig darüber aus, wie zuverlässig das Modell den Knochen auf dem Spielfeld aus unterschiedlichen Distanzen und Blickwinkeln erkennt. Im Simulator (@kap-simulator) wird das Bild der Roboterkamera gerendert und demselben Erkennungscode übergeben, der auch auf dem Raspberry Pi läuft. Dabei zeigte sich, dass YOLOE-26n den Knochen auf dem gerenderten Spielfeld fast nie fand. Ein Test mit realen Aufnahmen des Spielfelds bestätigte die Schwäche: Das Modell erkannte den Knochen nur in 29 von 73 Bildern (@tab-knochen-real).
@@ -184,7 +227,14 @@ Als Ersatz wurde das Modell YOLO26n @ultralytics-yolo26 auf einem eigenen Datens
   caption: [Gerenderte Trainingsbilder aus dem Simulator mit automatisch erzeugter Bounding Box (grün)],
 ) <fig-trainingsbilder-sim>
 
-Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. @tab-knochen-training zeigt die Kennzahlen des besten Zwischenstands auf den 76 Validierungsbildern.
+Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Validiert wurde nach jeder Epoche auf 76 realen Bildern, die nicht im Training verwendet wurden (@fig-trainingsverlauf).
+
+#figure(
+  trainingsverlauf("../assets/training-sim-real-2.csv"),
+  caption: [Verlauf der Kennzahlen auf den Validierungsbildern während des Trainings (alle Klassen)],
+) <fig-trainingsverlauf>
+
+Bereits nach der ersten Epoche liegt mAP50 bei rund 0.75, da das Modell von vortrainierten Gewichten ausgeht. Die strengere Kennzahl mAP50-95 steigt in den ersten rund 40 Epochen von 0.51 auf etwa 0.60 und bleibt danach bei rund 0.63. Der beste Zwischenstand nach mAP50-95 wurde in Epoche 81 erreicht und als Modell übernommen. @tab-knochen-training zeigt dessen Kennzahlen pro Klasse.
 
 #figure(
   {
@@ -205,11 +255,10 @@ Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100
 Für den Knochen erreicht das Modell eine Precision und einen Recall von je rund 98 %. Personen und Schuhe werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
 
 Das Modell wird wie bisher im NCNN-Format mit einer Eingabeauflösung von 384 × 512 Pixeln exportiert und mit unveränderten Schwellwerten im Erkennungscode des Roboters ausgeführt.
-// TODO: Kennzahlen stammen aus dem Trainingslauf «sim-real-2» (best.pt, Terminal-Screenshots
-//       assets/model_training*.png). Im Prüfstand lief «sim-real-final». Ist das derselbe Lauf
-//       (nur exportiert)? Sonst Kennzahlen von sim-real-final eintragen. Bildzahlen 315 real /
-//       909 gerendert für diesen Lauf bestätigen. Kurven (results.png, BoxPR_curve.png) aus dem
-//       Trainingsordner wären als Abbildung besser geeignet als die Terminal-Screenshots.
+// TODO: Kennzahlen und Verlauf stammen aus dem Trainingslauf «sim-real-2» (args.yaml: yolo26n.pt,
+//       imgsz 512, batch 16, epochs 100, patience 20). Im Prüfstand lief «sim-real-final».
+//       Bestätigen, dass das der exportierte best.pt von sim-real-2 ist. 909 gerenderte Bilder =
+//       datasets/sim-1000 (Train-Split), bestätigt.
 
 === Prüfung auf realen Bildern <kap-test-knochen-real>
 
@@ -229,6 +278,15 @@ Beide Modelle wurden auf 76 realen Bildern geprüft, die nicht im Training verwe
   },
   caption: [Erkennungsrate auf 76 realen Bildern des Spielfelds],
 ) <tab-knochen-real>
+
+@fig-val-real zeigt Erkennungen des nachtrainierten Modells auf einem Teil der realen Validierungsbilder. Der Knochen wird auch in grosser Distanz und neben Pylonen, Personen und Schuhen erkannt.
+
+// TODO(grafik-stil): Ultralytics-Ausgabe «val_batch0_pred.jpg» 1:1 übernommen (Beschriftungen englisch,
+//   Zahl = Konfidenz). Bei Bedarf auf 4–6 Bilder zuschneiden.
+#figure(
+  image("../assets/val-real-vorhersage.jpg", width: 100%),
+  caption: [Erkennungen des nachtrainierten Modells auf realen Validierungsbildern (bone = Knochen, shoe = Schuh, Zahl = Konfidenz)],
+) <fig-val-real>
 // TODO: Werte stammen vom ersten nachtrainierten Modell (28.11.2026). Mit «sim-real-final»
 //       nochmals messen: evaluate_detector.py datasets/real/images/val --model <sim-real-final>
 
