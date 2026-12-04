@@ -303,3 +303,39 @@ Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klass
   caption: [Zustandsdiagramm der Ablaufsteuerung als UML (Ereignisnamen aus dem Code, Happy Path)],
 ) <fig-zustandsdiagramm-uml>
 ]
+
+== Glossar und Abkürzungen <kap-anhang-glossar>
+
+@tab-glossar erläutert die im Bericht verwendeten Fachbegriffe und Abkürzungen.
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    set par(justify: false, leading: 0.5em)
+    table(
+      columns: (auto, 1fr),
+      align: left + top,
+      table.header([Begriff / Abkürzung], [Erklärung]),
+      [*ADC*], [Analog-Digital-Wandler (Analog-to-Digital Converter) zum Einlesen analoger Spannungen am Mikrocontroller.],
+      [*BMS*], [Batteriemanagementsystem; schützt Akkuzellen vor Überstrom, Kurzschluss, Über- und Unterspannung.],
+      [*FOV*], [Sichtfeld (Field of View) einer Kamera, angegeben als diagonaler oder horizontaler Öffnungswinkel in Grad.],
+      [*I²C*], [Serieller Zweidraht-Datenbus (Inter-Integrated Circuit) für Sensoren und Peripherie über kurze Distanzen.],
+      [*IMU*], [Inertiale Messeinheit (Inertial Measurement Unit); erfasst Beschleunigung und Drehrate.],
+      [*IoU*], [Intersection over Union; Mass für die Überlappung von vorhergesagter und tatsächlicher Bounding Box (0 bis 1).],
+      [*LiFePO4 / LiPo*], [Lithium-Eisenphosphat- bzw. Lithium-Polymer-Akku; LiFePO4 ist eigensicherer und spannungsstabiler, aber schwerer.],
+      [*mAP50 / mAP50–95*], [Mean Average Precision; Standardkennzahl der Objekterkennung bei IoU ≥ 0.50 bzw. gemittelt über 0.50 bis 0.95.],
+      [*MediaPipe*], [Framework von Google zur Echtzeit-Erkennung von Hand-Landmarks (21 Schlüsselpunkte pro Hand) @mediapipe.],
+      [*MuJoCo*], [Multi-Joint dynamics with Contact; Physik-Engine zur realistischen Simulation von Gelenken, Kontakten und Kräften @mujoco.],
+      [*NCNN*], [Leichtgewichtiges Inferenz-Framework von Tencent, optimiert für neuronale Netze auf mobilen ARM-CPUs ohne GPU @tencent-ncnn.],
+      [*Precision / Recall / F1*], [Precision = Anteil korrekter Erkennungen an allen Meldungen; Recall = Anteil gefundener Objekte an allen vorhandenen; F1 = harmonisches Mittel beider Werte.],
+      [*PWM*], [Pulsweitenmodulation; zeitliches Tastverhältnis zur Ansteuerung von Servos und DC-Motoren.],
+      [*Rerun*], [Open-Source-Werkzeug zur zeitlich synchronisierten Aufzeichnung und Wiedergabe multimodaler Datenströme (Kamera, Sensoren, Zustände) @rerun.],
+      [*SLAM / V-SLAM*], [Simultaneous Localization and Mapping @slam-durrant-whyte; gleichzeitige Kartierung und Selbstlokalisierung, bei V-SLAM (Visual SLAM) ausschliesslich über Kamerabilder @vslam-taketomi.],
+      [*UART*], [Universal Asynchronous Receiver/Transmitter; asynchrone serielle Schnittstelle zwischen Raspberry Pi und Pico.],
+      [*UVC*], [USB Video Class; standardisiertes USB-Protokoll für treiberlosen Plug-and-Play-Betrieb von USB-Kameras.],
+      [*Vosk*], [Offline-Spracherkennungsbibliothek für lokale Sprache-zu-Text-Umwandlung ohne Cloud-Verbindung @vosk.],
+      [*YOLO / YOLOE*], [You Only Look Once; Familie schneller Objekterkennungsmodelle (YOLO26n @ultralytics-yolo26, Open-Vocabulary-Variante YOLOE-26n @ultralytics-yoloe).],
+    )
+  },
+  caption: [Glossar und Abkürzungsverzeichnis],
+) <tab-glossar>

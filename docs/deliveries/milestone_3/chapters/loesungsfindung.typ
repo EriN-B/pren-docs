@@ -141,7 +141,7 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
         [#chip(farbe-spass, 3) Spass],
       ),
       table.cell(colspan: 4, fill: luma(235))[*Mechanik*],
-      [Beindesign], [Knickbeine (Skizze C)], [Teleskopbeine (Skizze A)], [Knickbeine (Skizze C)],
+      [Beindesign], [Knickbeine (@fig-skizze-schnell)], [Teleskopbeine (@fig-skizze-stabil)], [Knickbeine (@fig-skizze-spass)],
       [Antrieb Beine], [DC-Motor mit Endlagenschaltern], [Linearaktuator], [Servomotor],
       [Antrieb Räder], [DC-Motor ohne Encoder], [DC-Motor mit Encoder], [DC-Motor mit Encoder],
       table.cell(colspan: 4, fill: luma(235))[*Elektronik*],
@@ -156,6 +156,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   },
   caption: [Unterschiede der drei Lösungsvarianten],
 ) <tab-varianten-uebersicht>
+
+@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt (@fig-morph-unterschiede). Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
 // TODO: Akkuüberwachung «Stabiles System» im Word nicht beschrieben – ergänzen oder Zeile anpassen.
 
 // Querformat, damit die Grafik lesbar bleibt
@@ -191,10 +193,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-schnell dargestellt.
 ==== Mechanik <kap-schnell-mechanik>
 
 #thema[Design]
-Die Beingeometrie entspricht Design C (Knickbeine, Skizze C). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
+Die Beingeometrie entspricht Design C (Knickbeine, siehe @fig-skizze-schnell). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
 
 #thema[Antrieb]
 Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorgesehen, die sowohl die Beine als auch die Räder antreiben. Damit der Roboter erkennt, wann die Beine komplett ein- oder ausgefahren sind, werden zusätzlich Endlagenschalter verbaut. Diese Lösung ist etwas günstiger als die anderen Varianten. Sie hat aber den Nachteil, dass die Beine nicht exakt angesteuert werden können, was mögliche Kunststücke einschränkt, und dass die gefahrene Distanz nur abgeschätzt werden kann, was die Navigation erschwert.
+#vor-risiko(
+  ([Geringes Gewicht und tiefe Kosten durch einfache DC-Motoren], [Schnelles Verstellen der Beinpositionen]),
+  ([Keine exakte Winkelsteuerung der Beine (schränkt Kunststücke ein)], [Fehlende Rad-Encoder erschweren die Odometrie und Rückkehr ins Startfeld]),
+)
 // TODO: Navigation (Gemeinsame Basis) setzt Rad-Encoder voraus – für «Schnell» klären,
 //       wie die Odometrie ohne Encoder umgesetzt wird.
 
@@ -249,10 +255,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-stabil dargestellt.
 ==== Mechanik <kap-stabil-mechanik>
 
 #thema[Design]
-Die Beine sind als gerade Teleskopbeine ausgeführt (Skizze A). Jedes Bein besteht aus einem Führungsrohr am Rumpf und einem darin gleitenden Innenteil, an dessen Ende das Rad sitzt. Ein Linearantrieb im Bein fährt das Innenteil ein und aus und verändert so die Beinlänge. Werden nur die Hinterbeine eingefahren, senkt sich das Heck und der Hund sitzt («Sitz»); werden alle Beine eingefahren, liegt er («Platz»). Da sich das Rad senkrecht unter der Hüfte bewegt, bleibt die Standfläche in jeder Stellung gleich und der Roboter steht stabil.
+Die Beine sind als gerade Teleskopbeine ausgeführt (Skizze A, siehe @fig-skizze-stabil). Jedes Bein besteht aus einem Führungsrohr am Rumpf und einem darin gleitenden Innenteil, an dessen Ende das Rad sitzt. Ein Linearantrieb im Bein fährt das Innenteil ein und aus und verändert so die Beinlänge. Werden nur die Hinterbeine eingefahren, senkt sich das Heck und der Hund sitzt («Sitz»); werden alle Beine eingefahren, liegt er («Platz»). Da sich das Rad senkrecht unter der Hüfte bewegt, bleibt die Standfläche in jeder Stellung gleich und der Roboter steht stabil.
 
 #thema[Antrieb]
 Für den Antrieb der Räder ist ein DC-Motor mit Encoder vorgesehen. Der Encoder meldet zurück, wie weit sich die Räder gedreht haben, und erleichtert damit die Navigation. Da die Beine linear bewegt werden, kommen Linearaktuatoren zum Einsatz. Die Umwandlung der Drehbewegung in eine Translation findet bereits im Aktuator statt und muss daher nicht mit einem selbst konstruierten Mechanismus gelöst werden. Der Mechanismus im Aktuator ist zudem deutlich kompakter als eine selbst entwickelte Alternative, da das Team in der Fertigung und der Materialwahl eingeschränkt ist.
+#vor-risiko(
+  ([Konstante Standfläche und hohe Standsicherheit in allen Positionen], [Fertige Linearaktuatoren sparen eigene Kinematik-Entwicklung], [Rad-Encoder ermöglichen zuverlässige Odometrie]),
+  ([Linearaktuatoren sind vergleichsweise schwer, langsam und teuer], [Geringere Bewegungsfreiheit für ausdrucksstarke Kunststücke]),
+)
 
 ==== Elektronik <kap-stabil-elektronik>
 
@@ -305,10 +315,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-spass dargestellt.
 ==== Mechanik <kap-spass-mechanik>
 
 #thema[Design]
-Die Beingeometrie entspricht Design C (Knickbeine, Skizze C). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
+Die Beingeometrie entspricht Design C (Knickbeine, siehe @fig-skizze-spass). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
 
 #thema[Antrieb]
 Die Räder werden wie bei Variante 2 mit DC-Motoren mit Encoder angetrieben. Bei den Beinen werden jedoch Servomotoren eingesetzt. Der Vorteil gegenüber den DC-Motoren aus Variante 1 besteht darin, dass der Winkel der Beine genau angesteuert werden kann. Das ermöglicht flüssigere Bewegungen und dadurch mehr Möglichkeiten bei der Wahl des Kunststücks.
+#vor-risiko(
+  ([Exakte Winkelsteuerung der Beine über Servos für flüssige Bewegungen und Kunststücke], [Rad-Encoder ermöglichen präzise Odometrie], [Leichter, kompakter Aufbau]),
+  ([Hohe Drehmomentanforderung an die Beinservos beim Aufstehen (@kap-test-beinpruefstand)], [Eigenkonstruktion der Viergelenk-Kinematik erfordert sorgfältige Fertigung und Prüfung]),
+)
 
 ==== Elektronik <kap-spass-elektronik>
 

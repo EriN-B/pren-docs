@@ -47,9 +47,10 @@ Die Rückmeldungen der Betreuung zu Meilenstein 1 wurden im Team besprochen (Sit
       [1], [Rechenplattform], [Raspberry Pi 4 war vor einigen Jahren ein Top-Gerät], [Leistungstests auf dem Raspberry Pi 4 durchgeführt; Raspberry Pi 4 für das Konzept bestätigt, Raspberry Pi 5 als Rückfalloption im Risikomanagement (@kap-test-cpu)],
       [1], [Navigation], [SLAM und V-SLAM getrennt betrachten], [SLAM und V-SLAM im Navigationskonzept getrennt betrachtet und begründet (@kap-basis-navigation)],
       [1], [Risikoanalyse], [Massnahmen nach Verhinderung und Schadensbegrenzung trennen; Skala sehr grob], [Massnahmen aufgeteilt, Skala auf 1–4 erweitert (@kap-risiken)],
-      [2], [Lösungsvarianten], [Übersichtstabelle (Kap. 4.1) herausnehmen], [_offen_],
-      [2], [Navigation], [IMU eher als Backup beschreiben], [Navigation basiert primär auf Rad-Odometrie; IMU als optionale Erweiterung/Backup beschrieben (@kap-basis-navigation)],
-      [2], [Gesamter Bericht], [Kapitel besser untereinander verlinken], [_offen_],
+      [2], [Lösungsvarianten], [Übersichtstabelle (Kap. 4.1): Aussage/Schlussfolgerung und Links zu Skizzen ergänzen], [Skizzen direkt verlinkt und Schlussfolgerung unter @tab-varianten-uebersicht ergänzt],
+      [2], [Lösungsvarianten], [Fehlende Vorteile/Risiken in einzelnen Unterkapiteln (Mechanik)], [Vorteile und Risiken in allen Mechanik-Unterkapiteln ergänzt (@kap-loesungsvarianten)],
+      [2], [Navigation], [IMU eher als Backup beschreiben; Verweise und Begründung bei SLAM/V-SLAM], [Rad-Odometrie primär, IMU als Backup; SLAM/V-SLAM mit Quellen und CPU-Bezug belegt (@kap-basis-navigation)],
+      [2], [Gesamter Bericht], [Fachbegriffe (YOLO, NCNN etc.) erklären und belegen; Kapitel besser verlinken], [Glossar und Abkürzungsverzeichnis ergänzt (@kap-anhang-glossar), Querverweise ausgebaut],
     )
   },
   caption: [Umsetzung der Rückmeldungen zu den Meilensteinen 1 und 2],

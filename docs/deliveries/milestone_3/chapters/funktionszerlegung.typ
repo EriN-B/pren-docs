@@ -303,7 +303,7 @@ Die Bewertungen spiegeln den aktuellen Wissensstand nach der Recherche wider. Di
 #tech-tabelle(
   [Technologievarianten Navigation],
   (
-    name: [SLAM / V-SLAM],
+    name: [SLAM / V-SLAM], quelle: [@slam-durrant-whyte @vslam-taketomi],
     text: [Simultane Lokalisierung und Kartierung anhand von Umgebungsmerkmalen; bei V-SLAM über die Kamera],
     pro: ([Sehr flexibel gegenüber der Umgebung],),
     contra: ([Wahrscheinlich überdimensioniert], [Schwierig umsetzbar und rechenintensiv], [V-SLAM ist beleuchtungsempfindlich]),
