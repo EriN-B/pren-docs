@@ -20,11 +20,11 @@
   // ── Raspberry Pi 4 ──
   block-at(cx, 0, bc, 2.3, art: "rechner", [Raspberry Pi 4#text(weight: "regular")[:]],
     untertitel: [Objekt-, Gesten-, Spracherkennung, Audio-Ausgabe, LED-Matrix, Ablauflogik])
-  block-at(sx, 0.15, bs, hb, [Kamera-Modul])
+  block-at(sx, 0.15, bs, hb, [USB-Kamera (OV4689)])
   block-at(sx, 1.35, bs, hb, [USB-Mikrofon])
   block-at(ax, 0.15, bs, hb, art: "aktor", [USB-Lautsprecher])
   block-at(ax, 1.35, bs, hb, art: "aktor", [LED-Matrix])
-  pfeil-h(sx + bs, cx, 0.15 + hb / 2, label: [CSI (Flachbandkabel)])
+  pfeil-h(sx + bs, cx, 0.15 + hb / 2, label: [USB])
   pfeil-h(sx + bs, cx, 1.35 + hb / 2, label: [USB])
   pfeil-h(cx + bc, ax, 0.15 + hb / 2, label: [USB])
   pfeil-h(cx + bc, ax, 1.35 + hb / 2, label: [I2C])

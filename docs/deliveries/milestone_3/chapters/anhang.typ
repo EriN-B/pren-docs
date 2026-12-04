@@ -99,8 +99,7 @@ Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden g
 
 - *UART0 (GPIO14 TX, Pin 8 / GPIO15 RX, Pin 10):* Verbindung zum Pico (UART1, GP4 / GP5), TX und RX gekreuzt, GND gemeinsam.
 - *LED-Matrix (I2C1, GPIO2 SDA, Pin 3 / GPIO3 SCL, Pin 5)*
-- *USB:* Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen.
-- *Kamera:* über CSI-Flachbandkabel (kein Header-Pin).
+- *USB:* Kamera (Waveshare OV4689 4MP USB-Kamera @waveshare-ov4689), Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen (3 von 4 USB-Ports belegt).
 
 == Softwarearchitektur Simulator <kap-anhang-simulator>
 
@@ -275,10 +274,7 @@ Die Precision-Recall-Kurve (@fig-training-pr) zeigt für jede Klasse, wie sich d
 
 === Konfusionsmatrix
 
-Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klasse (Spalte) als welche Klasse erkannt wurde (Zeile). Werte auf der Diagonalen sind richtige Erkennungen. Die Zeile «background» enthält übersehene Objekte, die Spalte «background» Boxen, zu denen kein Objekt gehört. Von den 74 Knochen wurden 73 erkannt und einer übersehen. Kein Knochen wurde als Person oder Schuh erkannt und umgekehrt. Die rechte Matrix zeigt dieselben Werte als Anteil pro tatsächlicher Klasse.
-// TODO: Spalte «background» prüfen (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt). Die Matrix
-//   wird vermutlich mit einer tieferen Konfidenzschwelle als 0.30 erstellt und widerspricht sonst der
-//   Precision von 0.983 für den Knochen. Klären, bevor die Werte im Text erwähnt werden.
+Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klasse (Spalte) als welche Klasse erkannt wurde (Zeile). Werte auf der Diagonalen sind richtige Erkennungen. Die Zeile «background» enthält übersehene Objekte, die Spalte «background» Boxen, zu denen kein Objekt gehört. Von den 74 Knochen wurden 73 erkannt und einer übersehen. Kein Knochen wurde als Person oder Schuh erkannt und umgekehrt. Die Einträge in der Spalte «background» entstehen, weil Ultralytics die Konfusionsmatrix standardmässig bei einer tiefen Konfidenzschwelle von 0.25 auswertet, während die in @kap-test-knochen-training angegebene Precision von 0.983 am F1-optimalen Schwellwert bestimmt wird. Die rechte Matrix zeigt dieselben Werte als Anteil pro tatsächlicher Klasse.
 
 #figure(
   grid(

@@ -83,7 +83,7 @@ Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte un
 Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = überholt durch neueren Stand · **Fehlt** = Inhalt noch nicht geschrieben · **Prüfen** = von Verfassenden bestätigen lassen
 
 ### Entscheide im Team
-- [ ] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung)
+- [x] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung) *(Entscheid 04.12.: Raspberry Pi 4 ist fix; Pi 5 nur als Rückfalloption im Risikomanagement)*
 - [ ] **Hauptschalter:** ADC oder Hilfskontakt (Pinbelegung, Energieversorgung)
 - [ ] **Akkuüberwachung:** Stromsensor INA228 oder nur Spannungsmessung (beide Varianten im Energie-Text, Stromsensor in der Pinbelegung optional)
 - [ ] **Bedeutung der Risikostufen 1–4** definieren (`projektmanagement.typ`, @tab-risiko-skala)
@@ -153,10 +153,10 @@ Simulator (PR 19)
 - [ ] **Prüfen:** Spracherkennung «Unterscheidung eigenständiger Befehle muss verbessert werden» – mit Software.docx (Reaktion auf exaktes Zwischenergebnis) noch aktuell?
 - [ ] **Veraltet:** Rechenauslastung (@kap-test-cpu) rechnet mit YOLOE-26n; nachtrainiertes Modell auf dem Pi 4 messen (Inferenzzeit, CPU) (PR 18)
 - [ ] **Prüfen (PR 18):** Bestätigen, dass «sim-real-final» (Prüfstand Lauf 4) der exportierte best.pt aus «sim-real-2» ist
-- [ ] **Widerspruch (PR 18):** Konfusionsmatrix, Spalte «background» (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt) passt nicht zur Precision 0.983 (vermutlich tiefere Konfidenzschwelle bei Ultralytics). Klären, bevor sie im Text erwähnt wird
+- [x] **Widerspruch (PR 18):** Konfusionsmatrix, Spalte «background» (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt) passt nicht zur Precision 0.983 (vermutlich tiefere Konfidenzschwelle bei Ultralytics). Klären, bevor sie im Text erwähnt wird *(geklärt & in `anhang.typ` erklärt: Ultralytics nutzt conf=0.25 für die Matrix vs. F1-optimaler Schwellwert für Precision)*
 - [ ] **Veraltet (PR 18):** Messung auf realen Bildern (Tabelle «Erkennungsrate auf 76 realen Bildern») mit sim-real-final wiederholen
 - [ ] **Prüfen (PR 18):** Anzahl Bilder pro Feld im Prüfstand-Farbfeld prüfen (Randfelder evtl. nur wenige Bilder)
-- [ ] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP
+- [x] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP *(getestet und bestanden, am 04.12. eingetragen)*
 - [ ] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
 - [ ] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang
 

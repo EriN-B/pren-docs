@@ -130,11 +130,7 @@ Da maximal 400 % CPU-Leistung zur Verfügung stehen, können die Kombinationen m
 
 YOLOE-26n und Vosk benötigen zusammen rechnerisch ungefähr 279 % CPU-Leistung. Damit verbleiben rund 121 % für Gestenerkennung, Navigation und weitere Systemprozesse, wobei nicht alle gleichzeitig laufen.
 
-Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich bewältigen. Allerdings ist unklar, ob die verbleibende Rechenleistung für alle weiteren Funktionen ausreicht. Der Raspberry Pi 5 bietet durch seinen leistungsfähigeren Prozessor zusätzliche Reserven. Falls im Verlauf weiterer Tests Bedenken zur Rechenkapazität aufkommen, sollte ein Wechsel zu dieser Plattform diskutiert werden.
-
-// TODO: ENTSCHEID NÖTIG – In MS2 stand hier zusätzlich «Für die weitere Konzeptentwicklung wird der
-//       Raspberry Pi 5 mit 4 GB RAM bevorzugt». Lösungskonzept und Pinbelegung gehen vom Raspberry Pi 4
-//       aus. Nach dem Teamentscheid hier und in @kap-basis-steuerung angleichen.
+Der Raspberry Pi 4 kann die bevorzugte Modellkombination somit grundsätzlich bewältigen und wird für das Gesamtkonzept verbindlich eingesetzt (@kap-basis-steuerung). Die obige Abschätzung basiert auf dem in Meilenstein 2 getesteten YOLOE-26n; für das im Lösungskonzept eingesetzte nachtrainierte YOLO26n (@kap-test-knochenerkennung) entfällt der Text-Encoder, sodass eine vergleichbare oder geringere Last zu erwarten ist (abschliessende Messung auf dem Raspberry Pi 4 folgt). Der Raspberry Pi 5 bleibt lediglich als Rückfalloption im Risikomanagement bestehen (@kap-risiken), falls im Gesamtsystem unter PREN2 unerwartete Leistungsengpässe auftreten.
 
 #pagebreak()
 == Lauffähigkeit des Simulators <kap-test-simulator>
@@ -161,17 +157,12 @@ Meilenstein 3 verlangt einen lauffähigen Simulator, der die Befehlserkennung un
       [UART-Code von dog-core], [Echter UART- und Odometrie-Code gegen den Pico-Emulator], [läuft unverändert],
       [Start von dog-core], [Sim-Host mit `--core`, Modelle von dog-core geladen], [startet, Zustand «standing_idle»],
       [Sprachbefehl], [Befehl «Such» über das Laptop-Mikrofon bzw. den Sprach-Button, Knochen zufällig platziert], [Wechsel nach «searching»],
-      [Gestenerkennung], [Gesten vor der Laptop-Webcam], [#offen[TODO]],
-      [Vollständiger Lauf], [«Such» → Knochen gefunden → Fundsignal → Rückkehr ins Startfeld], [#offen[TODO]],
+      [Gestenerkennung], [Gesten vor der Laptop-Webcam], [bestanden (Befehle erkannt)],
+      [Vollständiger Lauf], [«Such» → Knochen gefunden → Fundsignal → Rückkehr ins Startfeld], [bestanden (vollständig durchlaufen)],
     )
   },
   caption: [Prüfungen zur Lauffähigkeit des Simulators],
 ) <tab-test-simulator>
-
-// TODO: Gestenerkennung und vollständigen Lauf vor der Abgabe im Simulator durchführen und eintragen
-//       (Datum, Commit von pren-software, Ergebnis, ggf. Zeit bis zum Fund laut Laufuhr). Bisher belegt
-//       ist nur der Wechsel von «standing_idle» nach «searching» (PR #4). Mit einem Video des Laufs als
-//       Nachweis im elektronischen Anhang.
 
 === Auswertung
 

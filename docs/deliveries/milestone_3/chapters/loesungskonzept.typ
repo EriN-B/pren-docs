@@ -95,12 +95,11 @@ Diese Trennung gewährleistet, dass zeitkritische Abläufe unabhängig vom Betri
 === Sensorik <kap-basis-sensorik>
 
 #thema[Visuelle Erfassung]
-Für die visuelle Erkennung von Objekten oder Gesten wird eine RGB-Kamera eingesetzt, welche am Kopf des Hundes montiert wird. Zusätzlich sorgt ein Ultraschallsensor am vorderen Ende (Bodennähe) des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet.
+Für die visuelle Erkennung von Objekten und Gesten wird eine RGB-USB-Kamera (Waveshare OV4689 4MP USB Camera (A) mit 92° diagonalem Sichtfeld, verzerrungsarmem Objektiv und USB-C-Anschluss @waveshare-ov4689) eingesetzt, welche am Kopf des Hundes montiert wird. Zusätzlich sorgt ein Ultraschallsensor am vorderen Ende (Bodennähe) des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet.
 #vor-risiko(
-  (),
-  ([Kabelführung Kamera zu Raspberry Pi beachten (kurze Distanzen, Schirmung)],),
+  ([Plug-and-Play über USB (UVC) ohne empfindliches CSI-Flachbandkabel], [Grosses, verzerrungsarmes Sichtfeld (92° diagonal) für die Objektsuche]),
+  ([Kabelführung des USB-Kabels durch den beweglichen Kopf zum Raspberry Pi beachten],),
 )
-// TODO: Vorteile Visuelle Erfassung (in MS2 leer) ergänzen.
 
 #thema[Audioerfassung]
 Für die Audioerfassung wird ein USB-Mikrofon verwendet, welches direkt am Raspberry Pi eingesteckt werden kann. Somit ist die Audioerfassung komplett von der Mikrocontroller-Steuerung entkoppelt, und das digitale Audiosignal kann vom Raspberry Pi verarbeitet werden.

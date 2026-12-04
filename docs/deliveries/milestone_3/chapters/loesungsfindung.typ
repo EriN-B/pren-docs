@@ -125,9 +125,6 @@ Aus dem morphologischen Kasten (@fig-morph-kasten) wurden drei Lösungsvarianten
 
 Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht und @fig-morph-unterschiede fassen diese Unterschiede zusammen.
 
-// TODO: Rechenplattform: Texte nennen den Raspberry Pi 4, der Testnachweis (@kap-test-cpu) erwähnt
-//       den Raspberry Pi 5 als Alternative – nach Teamentscheid angleichen.
-
 === Übersicht <kap-varianten-uebersicht>
 
 #figure(
