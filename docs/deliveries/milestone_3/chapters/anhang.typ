@@ -21,11 +21,10 @@ Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden g
 
 === Pico 2 – Pinout allgemein
 
-// TODO(grafik-stil): Pinout-Grafik 1:1 übernommen (Fremdgrafik). Quelle angeben
-//   (vermutlich Pico-2-Datenblatt, Raspberry Pi Ltd) oder im einheitlichen Stil nachzeichnen.
+// TODO(grafik-stil): Pinout-Grafik 1:1 übernommen (Fremdgrafik). Am Ende ggf. im einheitlichen Stil nachzeichnen.
 #figure(
   image("../assets/pinout-pico2-allgemein.png", width: 70%),
-  caption: [Pinout des Raspberry Pi Pico 2 (Draufsicht, USB oben). Pin-Nummern = physische Pins 1–40.],
+  caption: [Pinout des Raspberry Pi Pico 2 (Draufsicht, USB oben; Pin-Nummern = physische Pins 1–40) @rpi-pico2-docs],
 ) <fig-pinout-pico2>
 
 - *Logikpegel 3.3 V* an allen GPIO-Pins.

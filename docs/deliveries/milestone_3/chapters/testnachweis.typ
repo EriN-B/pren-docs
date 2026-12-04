@@ -510,7 +510,7 @@ Ein Schlitten auf einer senkrechten Linearführung ersetzt den Rumpf und trägt 
 
 === Erwartung aus der NX-Simulation <kap-test-bein-erwartung>
 
-NX liefert für 7.4 N pro Bein ein maximales Moment von rund 862 N·mm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @hebu-servo-946r.
+NX liefert für 7.4 N pro Bein ein maximales Moment von rund 862 N·mm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @towerpro-mg946r.
 
 // TODO(grafik-stil): NX-Export 1:1 übernommen (Farbverlauf, NX-Schrift). Am Ende als eigener
 //   Graph im einheitlichen Stil neu zeichnen (NX-Daten als CSV, Farbe stil.reihen.at(0)).

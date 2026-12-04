@@ -63,7 +63,7 @@ MS3 ist der letzte Meilenstein für die Zulassung zum Kompetenznachweis. Danach 
 
 ## H. Offenes Team-Feedback (Notiz 13.11.)
 - [ ] 4.1: Tabelle rausnehmen
-- [ ] IMU als Backup beschreiben
+- [x] IMU als Backup beschreiben
 - [ ] Kapitel besser untereinander verlinken
 ## I. Einheitlicher Grafikstil
 Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte und Hilfsfunktionen: `docs/library/diagramme.typ` (Schrift Inter, Linien 0.8 pt #374151, Rechner #1f2937, Sensor blau, Aktor orange, Legende). Referenzbeispiel: Systemdiagramm (`milestone_3/assets/systemdiagramm.typ`). Im Code markiert mit `TODO(grafik-stil)` → `grep -rn "TODO(grafik-stil)" docs/`.
@@ -112,7 +112,7 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 - [ ] **Widerspruch:** Navigation der gemeinsamen Basis setzt Rad-Encoder voraus – für Variante «Schnell» klären
 - [ ] **Fehlt:** Akkuüberwachung «Stabiles System» im Word nicht beschrieben
 - [ ] **Prüfen:** Gewichtung Reaktion/Emotion (1.3 %), Bewertung «Stabiles System» mit Piezo-Buzzer (Word nachführen)
-- [ ] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-basis-ablauflogik im Lösungskonzept)
+- [x] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-zustandsablauf im Lösungskonzept)
 - [ ] **Fehlt:** Kriterien Kosten/Budget und Gewicht fehlen in der Nutzwertanalyse (Risiken R03, R20)
 - [ ] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren
 
@@ -123,19 +123,19 @@ Allgemein
 - [ ] **Fehlt:** Verbindungstext zum Systemdiagramm, Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» (in MS2 leer)
 
 Elektronik und Energieversorgung
-- [ ] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
+- [x] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
 - [ ] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen
 - [ ] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung)
 - [ ] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19)
-- [ ] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
-- [ ] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
+- [x] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
+- [x] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
 - [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
 - [ ] **Prüfen:** Gewichtsabschätzung (Akku 630 g, 6 Servos 298 g) mit gewählten Komponenten abgleichen
 
 Software
-- [ ] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
-- [ ] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
-- [ ] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2
+- [x] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
+- [x] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
+- [x] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2 *(geprüft: bis 6 fehlende Frames werden überbrückt, bei anhaltendem Verlust hält «searching» weiterhin an → als Risiko in @kap-zustandsablauf festgehalten)*
 
 Schnittstellen und Berechnungen
 - [ ] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx`
@@ -169,8 +169,8 @@ Simulator (PR 19)
 - [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
 
 ### 5/6 Quellen und Anhang
-- [ ] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
-- [ ] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
+- [x] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
+- [x] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
 - [ ] **Fehlt:** Inhalt des elektronischen Anhangs (ZIP): Testprotokolle (Versuchsbericht Beinprüfstand 02.12., Testbericht Motorenansteuerung), Sitzungsprotokolle, Berechnungen, MkDocs-Doku von pren-software (PR 19)
 - [ ] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang)
 

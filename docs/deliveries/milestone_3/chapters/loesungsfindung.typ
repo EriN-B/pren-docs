@@ -342,7 +342,7 @@ Für weiteres emotionales Feedback sorgen ein wedelnder Schwanz, welcher von ein
 
 ==== Simulation und Visualisierung <kap-spass-simulation>
 
-Zusätzlich zur gemeinsamen Basis (@kap-basis-simulation) wird Rerun für die Visualisierung und die Wiedergabe von Läufen eingesetzt. Rerun zeichnet das Kamerabild mit den erkannten Bounding Boxes und Hand-Landmarks, die erkannten Sprachbefehle, die Zustände, die Position und die Fahrbefehle auf einer gemeinsamen Zeitachse auf. Ein Lauf kann so im Nachhinein Schritt für Schritt zurückgespult und analysiert werden. Da Simulator und Roboter dieselben Daten aufzeichnen, können auch Läufe des echten Roboters im selben Viewer angeschaut werden. Die Aufzeichnung erfolgt auf dem Raspberry Pi, die Auswertung auf dem Laptop.
+Zusätzlich zur gemeinsamen Basis (@kap-basis-simulation) sieht die Variante «Spass» Rerun für die nachträgliche Visualisierung und Wiedergabe von Läufen vor. Rerun kann das Kamerabild mit den erkannten Bounding Boxes und Hand-Landmarks, die erkannten Sprachbefehle, die Zustände, die Position und die Fahrbefehle auf einer gemeinsamen Zeitachse aufzeichnen, sodass ein Lauf im Nachhinein Schritt für Schritt analysiert werden kann. Da Simulator und Roboter dieselben Daten aufzeichnen, lassen sich auch Läufe des echten Roboters im selben Viewer anschauen (Aufzeichnung auf dem Raspberry Pi, Auswertung auf dem Laptop). Im Rahmen von Meilenstein 3 erfolgt die Live-Visualisierung direkt im Simulator (@kap-simulator); die Aufzeichnung und Wiedergabe mit Rerun wird erst in PREN2 umgesetzt.
 #vor-risiko(
   ([Läufe von Roboter und Simulator inkl. Kamerabild abspielbar und analysierbar (Anforderung 6.03)],),
   ([Aufzeichnung (insbesondere des Kamerabilds) belastet den Raspberry Pi 4 zusätzlich], [Zusätzliche Abhängigkeit und Einarbeitung in Rerun], [Rerun dient nur zur Anzeige, Bedienelemente müssen im eigenen Simulator umgesetzt werden], [Aufzeichnungen enthalten Bild und Ton von Personen (Datenschutz)]),
@@ -432,12 +432,11 @@ Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig e
   caption: [Nutzwertanalyse der Lösungsvarianten],
 ) <tab-nutzwertanalyse>
 
-Bei den meisten Kriterien wählen alle Varianten dieselbe Ausprägung und werden gleich bewertet. Unterschiede entstehen vor allem bei drei Kriterien: Beim Antrieb erhält «Schnell» nur eine 5, da die DC-Motoren ohne Encoder keine Rückmeldung liefern; «Stabiles System» und «Spass» erhalten eine 8. Bei der Energie überzeugt der LiFePO4-Akku von «Spass» durch Sicherheit und stabile Spannung (9), während LiPo («Schnell») und Akku mit USV («Stabiles System») je eine 8 erhalten. Bei Reaktion / Emotion erreicht «Spass» eine 10, weil LED-Matrix, Lautsprecher und Bewegung eine deutliche Quittierung ermöglichen.
+Bei den meisten Kriterien wählen alle Varianten dieselbe Ausprägung und werden gleich bewertet. Unterschiede entstehen vor allem bei drei Kriterien: Beim Antrieb erhält «Schnell» nur eine 5, da die DC-Motoren ohne Encoder keine Rückmeldung liefern; «Stabiles System» und «Spass» erhalten eine 8. Bei der Energie überzeugt der LiFePO4-Akku von «Spass» durch Sicherheit und stabile Spannung (9), während LiPo («Schnell») und Akku mit USV («Stabiles System») je eine 8 erhalten. Bei Reaktion / Emotion erreicht «Spass» eine 10, weil LED-Matrix, Lautsprecher und Bewegung eine deutliche Quittierung ermöglichen. Beim Simulator erhielt «Spass» in der Bewertung einen Punkt mehr (10 statt 9), da zusätzlich die Lauf-Wiedergabe mit Rerun vorgesehen ist (Umsetzung auf PREN2 verschoben).
 
 // TODO: Bewertung Reaktion/Emotion neu prüfen: «Stabiles System» (3) wurde mit Piezo-Buzzer bewertet,
-//       seit dem Teamentscheid vom 29.10.2026 haben alle Varianten einen Lautsprecher.
-// TODO: Weitere Abweichungen begründen: Simulator (Spass 10 vs. 9, wegen Rerun?) und
-//       Reaktion/Emotion Schnell 4 vs. Stabil 3.
+//       seit dem Teamentscheid vom 29.10.2026 haben alle Varianten einen Lautsprecher;
+//       Abweichung Reaktion/Emotion Schnell 4 vs. Stabil 3 begründen.
 // TODO: Kriterien Kosten/Budget und Gewicht fehlen in der NWA, obwohl Risiken R03 (Gewicht, R = 16) und
 //       R20 (Budget, R = 12) hoch bewertet sind. Ergänzen oder im Text begründen.
 

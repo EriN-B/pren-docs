@@ -124,7 +124,7 @@ Der Roboter verfügt über einen Lautsprecher mit Verstärker am Raspberry Pi. E
 
 Für eine erste Einschätzung zur Pinbelegung am Raspberry Pi Pico und zur Aufteilung der Aktoren und Sensoren auf den Pico sowie den Pi wurde eine vorläufige Pinbelegung erstellt. Dabei wurde auf den Raspberry Pi nur jene Hardware ausgelagert, die als emotionales Feedback dient oder für die Bild- und Spracherkennung nötig ist.
 
-Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der IMU, Encoderwerte sowie Taster- und Schalterstellungen ein und steuert die Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des Raspberry Pi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU und der Stromsensor sind im Pinout als optional markiert, da diese Sensoren nicht zwingend verbaut werden. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
+Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der IMU, Encoderwerte sowie Taster- und Schalterstellungen ein und steuert die Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des Raspberry Pi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU (als optionales Backup zur Rad-Odometrie, @kap-basis-navigation) und der Stromsensor sind im Pinout als optional markiert, da diese Sensoren nicht zwingend verbaut werden. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
 
 // Grafik: «Systemdiagramm_v3.png» – Beschriftungen 1:1, nur im einheitlichen Stil neu gezeichnet.
 // Bildunterschrift neu (im Original keine vorhanden).
@@ -136,7 +136,6 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der 
 
 // TODO: Verbindungstext zum Systemdiagramm (@fig-systemdiagramm) durch Verfassende ergänzen.
 // TODO: Komponentenliste ergänzen.
-// TODO: Gemäss Team-Feedback (13.11.) die IMU als Backup beschreiben.
 
 === Energieversorgung <kap-energieversorgung>
 
@@ -197,7 +196,7 @@ Die Kenndaten des Akkus sind in @tab-akku zusammengefasst.
     table(
       columns: (auto, 1fr),
       table.header([Parameter], [Wert]),
-      [*Modell*], [EREMIT 12V 4Ah F2x4 LiFePO4-Akku mit BMS, XT-60-Stecker @akkuking-eremit],
+      [*Modell*], [EREMIT 12V 4Ah F2x4 LiFePO4-Akku mit BMS, XT-60-Stecker @eremit-12v-4ah],
       [*Typ*], [LiFePO4, 4S (nominal 12.8 V), mit integriertem BMS und Balancer],
       [*Kapazität*], [4 Ah],
       [*Strom*], [12 A dauernd, 20 A max., 40 A Puls],
@@ -215,7 +214,7 @@ Die Laufzeit des Akkus ist unter @kap-ber-laufzeit berechnet. Für die Auslegung
 
 - Alle Wandler müssen im gesamten Bereich von ca. 10 bis 14.6 V arbeiten.
 - Die Spannungskurve von LiFePO4-Akkus ist sehr flach. Der Ladezustand wird deshalb über die Ladungsmessung des INA228 bestimmt. Alternativ wird beim Unterschreiten einer in PREN2 durch Tests ermittelten Akkuspannung die Abschaltsequenz eingeleitet.
-- Der Akku liefert 12 A dauernd und 20 A maximal @akkuking-eremit. Löst das BMS bei Überstrom aus, fällt alles gleichzeitig aus. Der Gesamtstrom wird daher durch zeitversetztes Anfahren der Servos und Stromgrenzen in der Software unter dem Dauerstrom von 12 A gehalten.
+- Der Akku liefert 12 A dauernd und 20 A maximal @eremit-12v-4ah. Löst das BMS bei Überstrom aus, fällt alles gleichzeitig aus. Der Gesamtstrom wird daher durch zeitversetztes Anfahren der Servos und Stromgrenzen in der Software unter dem Dauerstrom von 12 A gehalten.
 
 ==== Eingangspfad und Überwachung <kap-energie-eingang>
 
@@ -229,9 +228,7 @@ Bei der Stromsensor-Variante wird direkt hinter der Sicherung ein Shunt mit INA2
 
 Der INA228 misst eine Shuntspannung von ±163.84 mV oder ±40.96 mV @ti-ina228. Ein Shunt von 2 mΩ wird eingesetzt: Bei 20 A (Maximalstrom des Akkus) fallen 40 mV ab, bei 40 A (Puls) 80 mV. Der Messbereich von ±163.84 mV wird also nicht überschritten. Die Verlustleistung beträgt bei 12 A ca. 0.3 W und bei 20 A ca. 0.8 W.
 
-// TODO(inhalt): Der Raspberry Pi 4 hat keinen ADC. Gemäss Pinbelegung (@kap-anhang-pinbelegung) wird
-//   die Akkuspannung am ADC des Pico (GP26/GP27) gemessen – mit Verfassenden klären und angleichen.
-Die kostengünstigere Alternative benötigt keinen zusätzlichen Sensor. Mittels ADC des Raspberry Pi wird die Spannung des Akkus gemessen. Beim Unterschreiten einer Schwellspannung wird der Raspberry Pi heruntergefahren. Diese Schwellspannung muss aber im Betrieb mit Tests ermittelt und dann in der Software eingestellt werden.
+Die kostengünstigere Alternative benötigt keinen zusätzlichen Sensor. Über einen Spannungsteiler misst der Pico die Akkuspannung an seinem ADC (GP26/GP27, @kap-anhang-pinbelegung). Beim Unterschreiten einer Schwellspannung leitet der Pico das geordnete Herunterfahren des Raspberry Pi ein. Diese Schwellspannung muss im Betrieb durch Tests ermittelt und in der Software eingestellt werden.
 
 #thema[Hauptschalter]
 Der Hauptschalter trennt nur die Peripherie (Servos und Antriebe). Sein Zustand wird vom Pico über einen ADC oder einen Hilfskontakt gelesen. Der Schalter muss die auftretenden Ströme und den Einschaltstrom beim Laden der Wandlerkondensatoren aushalten. Dafür kommt ein Lastschalter infrage, der für 20 A Gleichstrom ausgelegt ist.
@@ -247,7 +244,7 @@ Dieselbe Sequenz soll bei Akku-Unterspannung ausgelöst werden, bevor das BMS ha
 
 ==== Servoschiene 7.2 V <kap-energie-servos>
 
-*Beinservos (4×) und Kopfservo (1×):* Alle fünf sind derselbe Typ, «Digital Servo 946R MG» @hebu-servo-946r. Im Betrieb wurden unter Last Einschaltspitzenströme bis ca. 2.5 A gemessen (@kap-test-motoren). Der Blockierstrom wurde etwas höher gemessen. Den Strombedarf zeigt @tab-strom-servos.
+*Beinservos (4×) und Kopfservo (1×):* Alle fünf sind derselbe Typ, «Digital Servo 946R MG» @towerpro-mg946r. Im Betrieb wurden unter Last Einschaltspitzenströme bis ca. 2.5 A gemessen (@kap-test-motoren). Der Blockierstrom wurde etwas höher gemessen. Den Strombedarf zeigt @tab-strom-servos.
 
 #figure(
   {
@@ -270,7 +267,7 @@ Ein Buck-Wandler wird vorläufig selbst als PCB gefertigt, um Kosten zu sparen u
 ==== Radantrieb <kap-energie-radantrieb>
 
 #thema[Motoren]
-Eingesetzt werden zwei Waveshare-Motoren DCGM-3865-12V-EN-240RPM mit Metallgetriebe und Hall-Encoder @bastelgarage-dcgm @waveshare-dcgm (@tab-radmotor). Die Encoder werden mit 3.3 V direkt vom Pico mit Spannung versorgt.
+Eingesetzt werden zwei Waveshare-Motoren DCGM-3865-12V-EN-240RPM mit Metallgetriebe und Hall-Encoder @waveshare-dcgm (@tab-radmotor). Die Encoder werden mit 3.3 V direkt vom Pico mit Spannung versorgt.
 
 #figure(
   {
@@ -288,7 +285,7 @@ Eingesetzt werden zwei Waveshare-Motoren DCGM-3865-12V-EN-240RPM mit Metallgetri
 ) <tab-radmotor>
 
 #thema[H-Brücke]
-Die H-Brücke steuert beide Motoren. Gemäss den Datenblatt-Angaben des Shops ist sie für Motorspannungen von 4.8 bis 46 V und Logikspannungen VD von 6 bis 12 V ausgelegt. Ausserdem sind Schutzdioden gegen die Rückspannung der Motoren eingebaut @bastelgarage-l298n.
+Die H-Brücke steuert beide Motoren. Gemäss dem Datenblatt des Treibers L298 ist sie für Motorspannungen bis 46 V und 2 A pro Kanal ausgelegt @st-l298 (Logikversorgung VD des Moduls 6 bis 12 V). Ausserdem sind Schutzdioden gegen die Rückspannung der Motoren auf dem Modul eingebaut.
 
 Die Motoren ziehen blockiert bis 3.5 A, der Treiber ist für 2 A ausgelegt und hat keine eigene Strombegrenzung. Blockierte Räder werden daher in der Software über den Encoder erkannt: Kein Encoder-Signal trotz PWM führt zur Abschaltung.
 
@@ -309,7 +306,7 @@ Der 5-V-Wandler ist auf 5 A ausgelegt. Der grösste Verbraucher im 5-V-Pfad ist 
       table.header([Verbraucher], [Strom]),
       [*Raspberry Pi 4*], [bis 3 A],
       [*Lautsprecher*], [ca. 100 mA],
-      [*Schwanzservo SG90* @hebu-sg90], [< 1 A],
+      [*Schwanzservo SG90* @towerpro-sg90], [< 1 A],
       [*Pico*], [klein, nicht gemessen],
       [*LED-Matrix*], [offen, wird gemessen],
       [*Summe Worst Case (ohne Pico und Matrix)*], [< 4 A, Reserve ca. 1 A],
@@ -363,14 +360,12 @@ Der Roboterhund soll auf Sprachbefehle und Handzeichen reagieren und einen Knoch
 === Erkennung von Objekten, Gesten und Sprache <kap-basis-erkennung>
 
 #thema[Objekterkennung]
-Für die Erkennung des Knochens kommt das KI-Modell YOLOE-26n @ultralytics-yoloe zum Einsatz. Dieses wird im NCNN-Format auf dem Raspberry Pi ausgeführt und verarbeitet die Bilder der RGB-Kamera. Das Modell benötigt kein zusätzliches Training und erkennt den Knochen anhand vordefinierter Objektbeschreibungen.
-// TODO: Überholt – YOLOE-26n wird durch ein nachtrainiertes YOLO26n ersetzt (@kap-test-knochenerkennung).
-//       Absatz und Vorteile/Risiken anpassen (Training nötig; Erkennung im Simulator und auf realen Bildern geprüft). Die erkannten Objekte werden durch Bounding Boxes im Kamerabild lokalisiert.
+Für die Erkennung von Knochen, Personen und Schuhen kommt ein nachtrainiertes YOLO26n-Modell @ultralytics-yolo26 zum Einsatz (2.4 Mio. Parameter). Es ersetzt das ursprünglich getestete vortrainierte Modell YOLOE-26n @ultralytics-yoloe, da dieses den Knochen im Simulator und auf realen Spielfeldbildern nicht zuverlässig erkannte (@kap-test-knochenerkennung). Das neue Modell wurde auf 315 realen und 909 gerenderten Simulatorbildern trainiert und wird im NCNN-Format auf dem Raspberry Pi ausgeführt. Die erkannten Objekte werden durch Bounding Boxes und Konfidenzwerte im Kamerabild lokalisiert.
 
-Bei bisherigen Tests auf dem Raspberry Pi 4 konnte das Modell durchschnittlich 4.2 Bilder pro Sekunde verarbeiten und alle fünf Testbilder korrekt auswerten (@kap-test-objekterkennung).
+Auf 76 realen Validierungsbildern erreicht das nachtrainierte Modell für die Klasse «Knochen» eine Precision von 0.983 und einen Recall von 0.986 (@kap-test-knochenerkennung).
 #vor-risiko(
-  ([Kein zusätzliches Training des Modells erforderlich], [Gute Erkennungsresultate bei bisherigen Tests], [Deutlich schnellere Verarbeitung als YOLO-World]),
-  ([Hohe CPU-Auslastung bei der Bilderkennung], [Erkennung noch nicht mit der endgültigen Kamera getestet], [Zuverlässigkeit bei unterschiedlichen Lichtverhältnissen und Knochenpositionen noch unklar]),
+  ([Hohe Erkennungsrate für den Knochen im Simulator und auf realen Spielfeldbildern (@kap-test-knochenerkennung)], [Kompaktes Modell (2.4 Mio. Parameter) für lokale Ausführung im NCNN-Format auf dem Raspberry Pi], [Erkennt Knochen, Personen und Schuhe in einem gemeinsamen Modell]),
+  ([Zusätzlicher Aufwand für Datenerfassung, Beschriftung und Nachtraining bei veränderten Bedingungen], [Inferenzzeit und CPU-Auslastung des nachtrainierten Modells auf dem Raspberry Pi 4 noch nicht abschliessend gemessen], [Geringere Erkennungsrate für Personen und Schuhe als für den Knochen]),
 )
 
 #thema[Gestenerkennung]
@@ -399,10 +394,7 @@ Bei bisherigen Tests auf dem Raspberry Pi 4 konnte Vosk eine Audioaufnahme von 1
 Während der Roboter auf einen Befehl wartet, laufen beide Erkennungsverfahren parallel. Der Zustandsautomat übernimmt den ersten Befehl, der im aktuellen Zustand zulässig ist (@kap-ablaeufe). Ein gesprochenes «Sitz» löst damit denselben Zustandsübergang aus wie das entsprechende Handzeichen.
 
 #thema[Objekterkennung bei «Such» und «Hier»]
-// ┌ Aus «Software.docx», Abschnitt «Objekterkennung», nur Rechtschreibung und Grammatik korrigiert.
-// │ TODO: Modell an @kap-test-knochenerkennung angleichen, sobald der Testnachweis zum
-// └       nachtrainierten Modell gemergt ist (dort ersetzt ein eigenes YOLO26n das YOLOE-26n).
-Für «Such» und «Hier» ist ein gemeinsames YOLOE-26n-Modell vorgesehen. Die Zielklassen für Knochen, Personen und Schuhe werden anhand von Textbeschreibungen festgelegt und in das NCNN-Modell für den Raspberry Pi übernommen. Für jedes erkannte Objekt liefert der Detektor einen Begrenzungsrahmen im Kamerabild und einen Konfidenzwert.
+Für «Such» und «Hier» ist das gemeinsame, nachtrainierte YOLO26n-Modell vorgesehen (@kap-test-knochenerkennung). Es erkennt die drei trainierten Zielklassen «Knochen», «Person» und «Schuh» und wird im NCNN-Format auf dem Raspberry Pi ausgeführt. Für jedes erkannte Objekt liefert der Detektor einen Begrenzungsrahmen im Kamerabild und einen Konfidenzwert.
 
 Bei «Such» wählt die Steuerung die Knochenerkennung mit dem höchsten Konfidenzwert. Aus der horizontalen Lage der Bounding Box ergibt sich die Lenkkorrektur. Wird der Rahmen bei der Annäherung breiter, reduziert die Steuerung die Fahrgeschwindigkeit. Für «Hier» ist eine langsame Geradeausfahrt mit gesenktem Kopf vorgesehen. Der Befehl endet, wenn Schuhe ganz nahe detektiert werden oder nach einem festen Timeout.
 
@@ -410,15 +402,13 @@ Die Zustandsübergänge sind im Abschnitt «Abläufe und Zustände» (@kap-ablae
 
 === Navigation <kap-basis-navigation>
 
-Die Navigation des Roboters wird über eine Positionsschätzung durch Odometrie aus den Daten der Encoder und der IMU realisiert, da dies für den kleinen Such- und Aufenthaltsbereich der Aufgabenstellung als ausreichend erachtet wird. Dabei werden die Rückmeldungen des Mikrocontrollers (zurückgelegte Strecken links und rechts) und der IMU (Beschleunigung → Geschwindigkeit, Winkel) miteinander verglichen und die Position im Raum mit einem geeigneten Mittelungsverfahren approximiert. Diese wird mit dem geschätzten Zielort des Knochens bzw. der Person verglichen und daraus ein zielführender Weg berechnet.
+Die Navigation des Roboters basiert primär auf einer Positionsschätzung durch Rad-Odometrie. Der Mikrocontroller erfasst dazu die Hall-Encoder der beiden Antriebsmotoren (zurückgelegte Strecken links und rechts) und übermittelt die Odometriedaten an den Raspberry Pi. Für den kleinen Such- und Aufenthaltsbereich der Aufgabenstellung genügt dieses Verfahren, um den zurückgelegten Weg aufzuzeichnen und nach dem Knochenfund ins Startfeld zurückzukehren. Die im Pinout optional vorgesehene IMU (Beschleunigung und Drehrate) dient als Backup: Sollte Radschlupf die reine Rad-Odometrie zu stark verfälschen, kann sie in PREN2 zur Plausibilisierung und Stabilisierung der Richtungs- und Positionsschätzung herangezogen werden.
 
-Eine höhere Präzision liesse sich durch ein Umgebungsmapping über Kamera oder LiDAR erreichen (SLAM- bzw. VSLAM-Algorithmus). Dies erweist sich jedoch als zu rechenintensiv und ist mit der dafür nötigen Hardware im Rahmen des Budgets nicht umsetzbar.
+Als Alternativen mit höherer Präzision wurden SLAM und V-SLAM getrennt betrachtet. Ein LiDAR-basiertes SLAM erfordert zusätzliche, kostspielige Sensorik und erhöht Gewicht sowie Platzbedarf im Rahmen des begrenzten Budgets zu stark. Ein kamerabasiertes V-SLAM kommt zwar ohne zusätzliche Hardware aus, ist jedoch rechenintensiv und würde die bereits durch Objekt-, Gesten- und Spracherkennung belastete CPU des Raspberry Pi weiter beanspruchen. Beide Verfahren bieten für das kleine, übersichtliche Spielfeld keinen ausreichenden Mehrwert.
 #vor-risiko(
-  ([Kostengünstig], [Einfache Umsetzung]),
-  ([Zu geringe Präzision kann zu langsamer Zielerreichung führen],),
+  ([Kostengünstig und ohne zwingende Zusatzsensorik umsetzbar], [Geringer Rechenaufwand auf dem Raspberry Pi], [Optionale IMU als Backup bei Radschlupf vorgesehen]),
+  ([Drift bei Radschlupf oder unebenem Boden kann die Rückkehrgenauigkeit ins Startfeld beeinträchtigen],),
 )
-// TODO: Rückmeldungen umsetzen: IMU als Backup beschreiben (Encoder primär, MS2-Feedback 13.11.)
-//       und SLAM / V-SLAM getrennt betrachten (MS1-Feedback).
 
 == Abläufe und Zustände <kap-ablaeufe>
 
@@ -437,13 +427,15 @@ Als Alternative wurden Behavior Trees betrachtet. Sie unterstützen die hierarch
 
 === Zustandsbasierter Ablauf <kap-zustandsablauf>
 
-Die Grundidee besteht darin, Befehle abhängig von der aktuellen Situation des Roboters zu beurteilen. Dazu ist jeweils ein Zustand aktiv, der die zulässigen Reaktionen festlegt. Ein Zustandswechsel wird durch ein Ereignis ausgelöst: entweder durch einen Bedienbefehl oder durch den Fortschritt einer laufenden Aufgabe.
+Die Grundidee besteht darin, Befehle abhängig von der aktuellen Situation des Roboters zu beurteilen. Dazu ist jeweils ein Zustand aktiv, der die zulässigen Reaktionen festlegt. Ein Zustandswechsel wird durch ein Ereignis ausgelöst: entweder durch einen Bedienbefehl (Sprache oder Geste), durch eine Kameraerkennung oder durch den Fortschritt einer laufenden Aufgabe.
 
-Der Suchauftrag verdeutlicht dieses Prinzip. Ein stehender Roboter kann nach dem Befehl «Such» direkt mit der Suche beginnen. Im Sitzen oder Liegen muss er zunächst aufstehen. Anschliessend dreht er sich um, sucht den Knochen und fährt ihn an. Nach der Signalisierung des Fundes kehrt er zur Startposition zurück und nimmt die vorgesehene Ausrichtung ein.
+Der Suchauftrag verdeutlicht dieses Prinzip. Ein stehender Roboter kann nach dem Befehl «Such» direkt mit der Suche beginnen. Im Sitzen oder Liegen muss er zunächst aufstehen. Anschliessend dreht er sich um, sucht den Knochen und fährt ihn an. Nach der Signalisierung des Fundes kehrt er ins Startfeld zurück und nimmt die vorgesehene Ausrichtung ein.
 
 Ein angenommener Auftrag wird vollständig bearbeitet, bevor weitere Bedienbefehle zur Ausführung angenommen werden. Die Befehlsannahme ist auf die dafür vorgesehenen Bereitschaftszustände beschränkt. Dadurch bleibt die Reihenfolge der Teilaufgaben erhalten.
 
-Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge im erfolgreichen Normalablauf, dem sogenannten Happy Path. Es dient als gemeinsame Grundlage, um die Vollständigkeit und die fachliche Reihenfolge der Abläufe zu überprüfen. Die UML-Darstellung mit den Ereignisnamen aus dem Code steht im Anhang (@fig-zustandsdiagramm-uml).
+Umgesetzt ist der Zustandsautomat in `dog-core` mit der Python-Bibliothek `python-statemachine`. Die implementierten Zustände sind `startup`, `standing_idle`, `searching`, `found`, `returning`, `sitz`, `platz`, `perform_auf`, `perform_brav` und `perform_hier` sowie die Aufsteh-Übergangszustände `auf_before_such`, `auf_before_brav` und `auf_before_hier`. Zustandswechsel und Erkennungen werden im Programm-Log protokolliert. Aus dem Code lässt sich zudem die UML-Darstellung der Zustandsmaschine erzeugen (@fig-zustandsdiagramm-uml im Anhang). Der aktuelle Zustand wird im Simulator live angezeigt (@kap-simulator); eine nachträgliche Wiedergabe von Läufen über Rerun (@kap-variante-spass) ist noch nicht umgesetzt und für PREN2 vorgesehen.
+
+Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge im erfolgreichen Normalablauf, dem sogenannten Happy Path. Es dient als gemeinsame Grundlage, um die Vollständigkeit und die fachliche Reihenfolge der Abläufe zu überprüfen.
 
 // TODO(grafik-stil): Zustandsdiagramm 1:1 aus dem Word übernommen (eigener Stil, Schrift Inter).
 //   Farben am Ende mit library/diagramme.typ abgleichen.
@@ -452,15 +444,10 @@ Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge i
   caption: [Zustandsdiagramm der Ablaufsteuerung (Happy Path)],
 ) <fig-zustandsdiagramm>
 
-
-=== Ablauflogik <kap-basis-ablauflogik>
-
-Die Ablauflogik wird als Zustandsautomat mit der Bibliothek python-statemachine umgesetzt. Die Zustände bilden den Ablauf gemäss Aufgabenstellung ab, z. B. «Warten auf Befehl», «Befehl quittieren», «Suchen», «Knochen gefunden», «Zurück zur Person» und «Sitz». Übergänge werden durch erkannte Befehle, Erkennungen der Kamera oder Rückmeldungen der Steuerung ausgelöst. Jeder Übergang wird mit Zeitstempel und Grund protokolliert (z. B. «Knochen erkannt, Konfidenz 0.82»). Aus dem Code lässt sich automatisch ein Zustandsdiagramm erstellen, das direkt in die Dokumentation übernommen werden kann. Der aktuelle Zustand wird im Simulator angezeigt (@kap-simulator). Für die Visualisierung und Wiedergabe von Läufen ist bei der Variante «Spass» zusätzlich Rerun vorgesehen (@kap-variante-spass).
 #vor-risiko(
-  ([Zustände und Übergänge übersichtlich und nachvollziehbar], [Zustandsdiagramm für die Dokumentation automatisch generierbar], [Prozessschritte, Befehlserkennung und Suche werden visualisiert (Anforderung 6.01)]),
-  (),
+  ([Zustände und Übergänge übersichtlich und nachvollziehbar], [UML-Zustandsdiagramm für die Dokumentation aus dem Code generierbar], [Prozessschritte, Befehlserkennung und Suche werden im Simulator visualisiert (Anforderung 6.01)]),
+  ([Bei anhaltendem Verlust des Knochens nach dem ersten Sehen verharrt der Zustand «searching» aktuell im Stillstand (kurze Aussetzer bis 6 Bilder werden überbrückt; vollständige Wiederaufnahme für PREN2 offen)], [Fehler- und Ausnahmefälle ausserhalb des Happy Path noch nicht vollständig abgebildet]),
 )
-// TODO: Risiken Ablauflogik (in MS2 leer) ergänzen.
 
 == Schnittstellen <kap-schnittstellen>
 
@@ -526,7 +513,7 @@ Der Simulator besteht aus drei Teilen, die auf einem Laptop laufen (@fig-simulat
   caption: [Aufbau des Simulators: dog-core läuft unverändert, der Sim-Host ersetzt die Hardware.],
 ) <fig-simulator-architektur>
 
-Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwischen Raspberry Pi und Pico (@kap-schnittstellen). dog-core sendet dieselben JSON-Befehle und erhält dieselben Messwerte wie auf dem Roboter. Kamera und Mikrofon öffnet dog-core über dieselben Aufrufe. @tab-simulator-ersatz zeigt, was der Simulator jeweils ersetzt. Die Ablauflogik (@kap-basis-ablauflogik) bleibt damit unverändert, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). Auch Mischformen sind möglich, z. B. echte Webcam und echtes Mikrofon mit simuliertem Antrieb und gerenderter Hundekamera.
+Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwischen Raspberry Pi und Pico (@kap-schnittstellen). dog-core sendet dieselben JSON-Befehle und erhält dieselben Messwerte wie auf dem Roboter. Kamera und Mikrofon öffnet dog-core über dieselben Aufrufe. @tab-simulator-ersatz zeigt, was der Simulator jeweils ersetzt. Die Ablauflogik (@kap-zustandsablauf) bleibt damit unverändert, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). Auch Mischformen sind möglich, z. B. echte Webcam und echtes Mikrofon mit simuliertem Antrieb und gerenderter Hundekamera.
 
 #figure(
   {
