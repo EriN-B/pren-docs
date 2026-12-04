@@ -143,7 +143,6 @@ Schnittstellen und Berechnungen
 - [ ] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht)
 
 Simulator (PR 19)
-- [ ] **Veraltet:** «Simulationsumgebung» (MS2-Text): 2D/Webcam, «Kamerabild nicht simuliert», «Erkennungsrate nachgebildet». Der MuJoCo-Simulator rendert das Kamerabild (PR 19 ersetzt)
 - [ ] **Fehlt:** Viewer-Screenshot (800 × 500) durch schärferen ersetzen, aufgenommen während einer Suche
 - [ ] **Prüfen:** Annahmen im Robotermodell mit der Mechanik prüfen (Rumpf/Kopf, 2.8 kg, PLA-Dichte, Federrate 600 N/m, Servowelle). Klären, ob die Servolast 0.61 → 0.35 Nm im Bericht bleibt
 
@@ -183,4 +182,6 @@ Simulator (PR 19)
 - [x] Versuchsbericht: Strom beim Aufstehen und Messmittel geklärt, 36 % / 1.64 Nm korrigiert (Fassung vom 02.12., PR 20)
 - [x] Übernommene Texte: Wortlaut beibehalten, Rechtschreib- und Grammatikfehler korrigiert (PR 20)
 - [x] Datenschutz-Kapitel gefüllt (PR 20)
+- [x] «Simulationsumgebung» (MS2-Text) durch Kapitel Simulator (@kap-simulator) ersetzt (PR 19)
+- [x] Doppelter Anhang «Softwarearchitektur Simulator» nach dem Zusammenführen von PR 19 und PR 21 entfernt (PR 22)
 - [x] Trainingsparameter (args.yaml) und 909 gerenderte Bilder (= datasets/sim-1000) bestätigt (PR 18)
