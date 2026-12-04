@@ -1,0 +1,40 @@
+// ─────────────────────────────────────────────────────────────
+//  Kapitel: Einleitung und Zielsetzung
+//  Wird in «doc.typ» per #include eingebunden.
+//  (Input 10: ca. 3 Seiten, 4 %)
+// ─────────────────────────────────────────────────────────────
+
+= Einleitung <kap-einleitung>
+
+// Neu geschrieben (Claude, 04.12.2026) auf Basis der Aufgabenstellung und des Aufbaus nach Input 10.
+
+== Ausgangslage <kap-ausgangslage>
+
+Das Modul PREN behandelt dieses Jahr das Thema «interaktive Roboter». Solche Roboter nutzen Sensoren, Kameras und künstliche Intelligenz, um auf menschliche Anweisungen zu reagieren, und zeigen Reaktionen wie Töne, Signale oder Körperbewegungen @aufgabe. Die Aufgabe ist, mit den verfügbaren Mitteln einen kompakten Roboter zu entwickeln, der autonom auf Sprach- und Gestenbefehle reagiert und die Eigenschaften eines Hundes zeigt. Der Roboter muss sich selbstständig bewegen, mit einer fremden Person interagieren, die Befehle eindeutig quittieren und einen «Knochen» suchen und finden @aufgabe.
+
+Die Funktion wird am Ende von PREN2 in einem Wettbewerb geprüft. Der Roboter reagiert im Interaktionsbereich auf die Befehle «Sitz», «Platz», «Auf», «Hier» und «Brav», sucht nach dem Befehl «Such» den Knochen im Suchfeld, meldet den Fund und kehrt innerhalb von 2 min ins Startfeld zurück, wo er sich mit einem akustischen Signal hinsetzt. Zusätzlich führt er ein Kunststück vor (@fig-aufgabenskizze).
+
+== Zielsetzung <kap-zielsetzung>
+
+In PREN1 erarbeitet das Team das Lösungskonzept, das in PREN2 als Funktionsmuster gebaut wird @aufgabe. Meilenstein 3 ist die Freigabe dieses Gesamtkonzepts: Es soll ersichtlich sein, wie das Funktionsmuster realisiert wird, alle Teilfunktionen sollen im Detail festgelegt und die kritischen Punkte mit Teilfunktionsmustern oder Berechnungen verifiziert sein. Dazu gehört eine erste lauffähige Version des Simulators, der die Befehlserkennung und die Objektsuche visualisiert. Die Dokumentation soll zu 80 % fertig sein und folgt bereits der Struktur des Schlussberichts.
+
+== Aufbau des Berichts <kap-aufbau>
+
+@kap-projektmanagement beschreibt Ziele, Organisation, Planung mit Soll-Ist-Vergleich und Risiken. @kap-anforderungen enthält die Anforderungsliste. @kap-funktionszerlegung gliedert das System in Funktionsbereiche und fasst die Technologierecherche zusammen. In @kap-loesungsfindung werden daraus mit dem morphologischen Kasten drei Lösungsvarianten gebildet und mit einer Nutzwertanalyse bewertet. @kap-loesungskonzept beschreibt das gewählte Lösungskonzept mit Mechanik, Elektronik, Software, Schnittstellen, Berechnungen und Simulator. @kap-testnachweis weist die kritischen Funktionen mit Tests und Teilfunktionsmustern nach. @kap-datenschutz behandelt Datenschutz, Datensicherheit sowie gesellschaftliche und ethische Aspekte, und @kap-schlussdiskussion schliesst mit Nachhaltigkeit, Kosten, offenen Punkten und der Reflexion ab.
+
+// Übernommen aus Meilenstein 1, Kapitel «Aufgabenskizze».
+// Querformat, damit die Skizze möglichst gross dargestellt wird
+#[
+  #set page(flipped: true)
+
+  == Aufgabenskizze <kap-aufgabenskizze>
+
+  @fig-aufgabenskizze fasst die Aufgabenstellung @aufgabe zusammen: die Befehle im Interaktionsbereich (r = 1.5 m), die Suche im Suchbereich (Kreissegment 30°, r = 5 m) und das Kunststück mit den jeweiligen Zeitvorgaben.
+
+  #align(center + horizon)[
+    #figure(
+      image("../assets/aufgabenskizze.png", height: 12cm),
+      caption: [Aufgabenskizze],
+    ) <fig-aufgabenskizze>
+  ]
+]
