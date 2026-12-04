@@ -161,7 +161,8 @@ Der Emulator spricht zwei Protokolle auf demselben Port: das bisherige Protokoll
       [Fahren], [`drive` mit Geschwindigkeit in m/s und Lenkwinkel], [Sollgeschwindigkeit links und rechts in mm/s],
       [Drehen], [`rotate` um einen Winkel, der Pico regelt über die IMU], [der Raspberry Pi steuert über die beiden Radgeschwindigkeiten],
       [Haltung], [`auf`, `sitz`, `platz`, `vorderbeine_runter`], [`pose` mit STEHEN, SITZ, PLATZ, VORDERBEINE_RUNTER],
-      [Messwerte], [Odometrie alle 50 ms: Wegstrecke links/rechts, Richtung], [Messpaket alle 20 ms: Encoder, Beschleunigung, Drehrate, Ultraschall, Servowinkel, Not-Aus],
+      [Kopfneigung], [`head_tilt` mit Neigungswinkel `deg` (positiv nach unten)], [noch nicht in der Schnittstellendefinition festgelegt],
+      [Messwerte], [Odometrie alle 50 ms: Wegstrecke links/rechts, Richtung], [Messpaket alle 20 ms: Encoder, Beschleunigung, Drehrate, Ultraschall, Servowinkel (inkl. `neck_tilt`), Not-Aus],
     )
   },
   caption: [UART-Protokolle im Pico-Emulator],
@@ -179,7 +180,7 @@ Das Robotermodell ist im MJCF-Format von MuJoCo beschrieben (Achsen: x vorwärts
 ) <fig-anhang-sim-bein>
 // TODO(grafik-stil): Grafik aus der Simulator-Doku 1:1 übernommen.
 
-Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und Massen von Rumpf, Kopf und Schwanz, die Lage der Servowelle, die Zuordnung der Koppeln zu den Bohrungen, die Federaufhängung und -rate (600 N/m) sowie die hinteren Räder (im Modell reibungsfreie Kugeln).
+Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und Massen von Rumpf, Kopf und Schwanz, die Lage der Servowelle, die Zuordnung der Koppeln zu den Bohrungen, die Federaufhängung und -rate (600 N/m) sowie die genauen Masse der hinteren Omni-Wheels (im Modell 24 Rollen mit 8 mm Radius und ca. 16 mm Radbreite).
 
 === Architekturentscheide
 
@@ -214,7 +215,7 @@ Noch angenommen und mit der Mechanikgruppe zu bestätigen sind: Abmessungen und 
 Voraussetzungen sind uv (Python 3.12) und Node.js. Aus dem Hauptverzeichnis des Repositorys:
 
 ```sh
-apps/sim-host/scripts/core-env.sh          # einmalig: Umgebung mit dog-core erstellen
+apps/sim-host/scripts/core-env.sh develop  # einmalig: Umgebung mit dog-core erstellen
 .venv-core/bin/dog-sim --core              # Sim-Host mit dog-core starten
 npm --prefix apps/dog-simulator install    # einmalig
 npm --prefix apps/dog-simulator run dev    # Viewer starten, dann http://localhost:5173

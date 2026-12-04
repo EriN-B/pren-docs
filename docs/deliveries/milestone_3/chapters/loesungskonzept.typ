@@ -360,7 +360,7 @@ Der Roboterhund soll auf Sprachbefehle und Handzeichen reagieren und einen Knoch
 === Erkennung von Objekten, Gesten und Sprache <kap-basis-erkennung>
 
 #thema[Objekterkennung]
-Für die Erkennung von Knochen, Personen und Schuhen kommt ein nachtrainiertes YOLO26n-Modell @ultralytics-yolo26 zum Einsatz (2.4 Mio. Parameter). Es ersetzt das ursprünglich getestete vortrainierte Modell YOLOE-26n @ultralytics-yoloe, da dieses den Knochen im Simulator und auf realen Spielfeldbildern nicht zuverlässig erkannte (@kap-test-knochenerkennung). Das neue Modell wurde auf 315 realen und 909 gerenderten Simulatorbildern trainiert und wird im NCNN-Format auf dem Raspberry Pi ausgeführt. Die erkannten Objekte werden durch Bounding Boxes und Konfidenzwerte im Kamerabild lokalisiert.
+Für die Erkennung von Knochen, Personen und Schuhen kommt ein nachtrainiertes YOLO26n-Modell @ultralytics-yolo26 zum Einsatz (2.4 Mio. Parameter). Es ersetzt das ursprünglich getestete vortrainierte Modell YOLOE-26n @ultralytics-yoloe, da dieses den Knochen im Simulator und auf realen Spielfeldbildern nicht zuverlässig erkannte (@kap-test-knochenerkennung). Das neue Modell wurde auf 315 realen und 909 gerenderten Simulatorbildern trainiert; es wird im Simulator standardmässig geladen und für den Einsatz auf dem Raspberry Pi im NCNN-Format vorgesehen. Die erkannten Objekte werden durch Bounding Boxes und Konfidenzwerte im Kamerabild lokalisiert.
 
 Auf 76 realen Validierungsbildern erreicht das nachtrainierte Modell für die Klasse «Knochen» eine Precision von 0.983 und einen Recall von 0.986 (@kap-test-knochenerkennung).
 #vor-risiko(
@@ -396,7 +396,7 @@ Während der Roboter auf einen Befehl wartet, laufen beide Erkennungsverfahren p
 #thema[Objekterkennung bei «Such» und «Hier»]
 Für «Such» und «Hier» ist das gemeinsame, nachtrainierte YOLO26n-Modell vorgesehen (@kap-test-knochenerkennung). Es erkennt die drei trainierten Zielklassen «Knochen», «Person» und «Schuh» und wird im NCNN-Format auf dem Raspberry Pi ausgeführt. Für jedes erkannte Objekt liefert der Detektor einen Begrenzungsrahmen im Kamerabild und einen Konfidenzwert.
 
-Bei «Such» wählt die Steuerung die Knochenerkennung mit dem höchsten Konfidenzwert. Aus der horizontalen Lage der Bounding Box ergibt sich die Lenkkorrektur. Wird der Rahmen bei der Annäherung breiter, reduziert die Steuerung die Fahrgeschwindigkeit. Für «Hier» ist eine langsame Geradeausfahrt mit gesenktem Kopf vorgesehen. Der Befehl endet, wenn Schuhe ganz nahe detektiert werden oder nach einem festen Timeout.
+Bei «Such» wählt die Steuerung die Knochenerkennung mit dem höchsten Konfidenzwert. Aus der horizontalen Lage der Bounding Box ergibt sich die Lenkkorrektur, und über eine aktive Kopfneigung (`head_tilt`, −20° bis +45°) bleibt der Knochen bei der Annäherung vertikal im Blickfeld. Wird der Rahmen breiter, reduziert die Steuerung die Fahrgeschwindigkeit; die unmittelbare Nähe wird über die vertikale Bildlage sowie einen Neigungswinkel ab 32° erkannt. Kurze Aussetzer der Erkennung (bis 6 Bilder) werden überbrückt; geht der Knochen länger verloren, startet eine aktive Wiederaufnahme (kurzes Zurücksetzen, Schwenks in Richtung der letzten bekannten Position und langsames Vorwärtsfahren, Timeout 15 s). Für «Hier» ist eine langsame Geradeausfahrt mit gesenktem Kopf vorgesehen. Der Befehl endet, wenn Schuhe ganz nahe detektiert werden oder nach einem festen Timeout.
 
 Die Zustandsübergänge sind im Abschnitt «Abläufe und Zustände» (@kap-ablaeufe) beschrieben. Der Abschnitt «Simulator» (@kap-simulator) erläutert, wie sich die Befehlsannahme und die Knochensuche visualisieren und testen lassen.
 
@@ -446,7 +446,7 @@ Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge i
 
 #vor-risiko(
   ([Zustände und Übergänge übersichtlich und nachvollziehbar], [UML-Zustandsdiagramm für die Dokumentation aus dem Code generierbar], [Prozessschritte, Befehlserkennung und Suche werden im Simulator visualisiert (Anforderung 6.01)]),
-  ([Bei anhaltendem Verlust des Knochens nach dem ersten Sehen verharrt der Zustand «searching» aktuell im Stillstand (kurze Aussetzer bis 6 Bilder werden überbrückt; vollständige Wiederaufnahme für PREN2 offen)], [Fehler- und Ausnahmefälle ausserhalb des Happy Path noch nicht vollständig abgebildet]),
+  ([Fehler- und Ausnahmefälle ausserhalb des Happy Path noch nicht vollständig abgebildet (Wiederaufnahme bei Knochenverlust in «searching» ist umgesetzt, übrige Störfälle für PREN2 offen)],),
 )
 
 == Schnittstellen <kap-schnittstellen>
@@ -537,7 +537,7 @@ Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwi
 
 Das Spielfeld entspricht der Skizze der Aufgabenstellung @aufgabe: Startfeld von 20 × 50 cm in der Mitte eines Interaktionskreises mit 1.5 m Radius, dahinter das Suchsegment mit 30° Öffnung bis 5 m und je eine Pylone an den äusseren Ecken. Boden und Knochen sind dem realen Spielfeld nachgebildet, damit die Objekterkennung auf den gerenderten Bildern realistisch arbeitet. Der Boden ist eine Textur, die aus Fotos des Linoleumbodens erstellt wurde. Der Knochen ist ein 3D-Scan des echten Knochens, auf die Wettbewerbsgrösse von 21 cm skaliert.
 
-Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Radius 20 mm) sind angetrieben, hinten stützen reibungsfreie Kugeln. Kamera (20° nach unten geneigt), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript erzeugt die Beine aus den Lochpositionen der CAD-Teile, sodass eine Änderung der Mechanik mit einem Befehl übernommen werden kann.
+Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Durchmesser 80 mm, Radius 40 mm) sind angetrieben, hinten stützen passive Omni-Wheels mit je 24 freien Rollen. Kamera (20° nach unten geneigt, über das Kopfneigegelenk `neck_tilt` zusätzlich schwenkbar), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript erzeugt die Beine aus den Lochpositionen der CAD-Teile, sodass eine Änderung der Mechanik mit einem Befehl übernommen werden kann.
 
 // TODO: Rumpf, Kopf, Schwanz, Massen und Federrate sind noch Annahmen aus der Skizze (Gesamtmasse
 //       im Modell 2.8 kg bei angenommener PLA-Dichte 1250 kg/m³). Nach Freigabe des CAD-Modells nachführen.
@@ -572,7 +572,7 @@ Der Simulator macht die Erkennung testbar, bevor die Hardware existiert. Ein Bei
 
 Weitere Erkenntnisse, die ohne Hardware gewonnen wurden:
 
-- *Ablauflogik:* Der Zustand «Suchen» hält den Roboter dauerhaft an, wenn der Knochen in einem Bild nicht erkannt wird, nachdem er schon einmal gesehen wurde. Bei einer flackernden Erkennung bricht die Suche damit ab. Die Suche muss einzelne Fehlbilder tolerieren.
+- *Ablauflogik:* Im Simulator zeigte sich, dass der Zustand «Suchen» den Roboter ursprünglich dauerhaft anhielt, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte. Daraufhin wurden eine Aussetzer-Überbrückung (6 Bilder), eine aktive Kopfneigung (`head_tilt`) zur Verfolgung im Nahbereich sowie eine 15-s-Wiederaufnahmesequenz implementiert.
 - *Schnittstelle:* Das vorgeschlagene Messpaket mit rund 350 Byte JSON bei 50 Hz braucht 17.5 kB/s. Bei 115200 Baud überträgt die UART-Verbindung nur rund 11.5 kB/s (@kap-schnittstellen). Ausserdem hat der Test des echten UART-Codes von dog-core einen Fehler im seriellen Port des Simulators aufgedeckt.
 - *Sensorik:* Der Ultraschallsensor auf der Brust sieht den Knochen nicht, sein Strahl geht darüber hinweg. Mit gesenkten Vorderbeinen liegt die Schnauze noch 226 mm über dem Boden, der Roboter fährt also über den Knochen. Das Berühren des Knochens braucht eine andere Lösung (Kopfneigung, Taster oder Kamera).
 - *Mechanik:* Ohne Federn hält jeder vordere Servo im Stand 0.61 Nm, rund die Hälfte seines Haltemoments. Eine Zugfeder senkt dies im Modell auf 0.35 Nm. Springt ein Servo ungebremst um einen grossen Winkel, kann das Viergelenk durchschlagen. Der Emulator fährt die Servos deshalb mit Rampe, und die Räder rollen frei, solange sich die Beine bewegen.
