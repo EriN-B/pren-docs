@@ -428,7 +428,7 @@ Der Hunderoboter muss «Sitz» und «Platz» einnehmen und darf laut Anforderung
       columns: (auto, 1fr, 1.3fr),
       align: left + top,
       table.header([Quelle], [Inhalt], [Folge für den Versuch]),
-      [Anforderung 1.11 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
+      [Anforderung 1.09 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
       [Anforderung 1.02 (M)], [Gewicht höchstens 7 kg], [Obere Grenze der Last],
       [Risiko 23 (4 × 4 = 16)], [Beinmechanismus braucht zu viel Drehmoment], [Moment am Servo messen, nicht nur rechnen],
       [Risiko 24 (3 × 4 = 12)], [Gewicht über der Auslegungslast der Antriebe], [Last aus der Gewichtsabschätzung ableiten],
