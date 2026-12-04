@@ -133,7 +133,7 @@ Allgemein
 Elektronik und Energieversorgung
 - [x] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
 - [ ] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen
-- [ ] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung)
+- [x] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung) *(PR 26: USB-Lautsprecher vereinheitlicht)*
 - [ ] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19)
 - [x] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
 - [x] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
@@ -183,14 +183,14 @@ Simulator (PR 19)
 - [ ] **Widerspruch:** `PREN-Budget.xlsx` vs. Komponentenwahl: gekaufte «Räder und Lenkrolle» (gewählt: gedruckte Räder), «RGB-Kamera» CHF 20.78 (gewählt: OV4689)
 - [ ] **Fehlt:** Kunststück festlegen (Anforderung 2.09; im Konzept nicht beschrieben)
 - [x] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19) *(in @kap-offene-punkte, PR 25)*
-- [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
+- [x] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen *(PR 26: Spalte nachgeführt, MS2-Zeilen ergänzt)*
 
 ### 5/6 Quellen und Anhang
 - [x] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
 - [x] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
 - [ ] **Fehlt:** Inhalt des elektronischen Anhangs (ZIP): Testprotokolle (Versuchsbericht Beinprüfstand 02.12., Testbericht Motorenansteuerung), Sitzungsprotokolle, Berechnungen, MkDocs-Doku von pren-software (PR 19)
 - [ ] **Fehlt:** Sitzungsprotokolle: im Teams-Ordner nur SW2–SW4, Traktanden bis 27.11. (Eric/Samuel)
-- [ ] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang)
+- [x] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang) *(PR 26: develop 8cc93f1 eingetragen, vor Abgabe prüfen)*
 
 ### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)
 - [ ] Neu aus PR 20: Blockschaltbild Energie, Zustandsdiagramm (Übersicht und UML), Kinematik-Skizze, Federwaage- und Oszilloskop-Foto, Handskizzen Testaufbau Servo und DC-Motor (in der DC-Motor-Skizze ist GP16 doppelt beschriftet)
