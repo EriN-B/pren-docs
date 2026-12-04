@@ -77,11 +77,18 @@ Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte un
 - [ ] Grafiken aus MS1/MS2 beim Übernehmen in den Schlussbericht prüfen
 
 ## J. Offene Punkte aus den übernommenen Kapiteln (27.11.)
-- [ ] Versuchsbericht: Strom beim Aufstehen («3.5 A prüfen») und Messmittel («Netzteil oder Multimeter») klären (Jan)
-- [ ] Versuchsbericht: 36 % → 35 %, 1.64 Nm → 1.63 Nm prüfen (Jan)
-- [ ] Texte wurden 1:1 übernommen (keine Korrekturen). Verfassende prüfen Schreibweisen selbst, z. B. «RaspberryPi», «Raspberry Pico», «Taster/Schalter Stellungen», «Bild/Spracherkennung» (Erin: Pinbelegung)
+- [x] Versuchsbericht: Strom beim Aufstehen («3.5 A prüfen») und Messmittel («Netzteil oder Multimeter») klären (Jan) – erledigt mit Fassung vom 02.12.
+- [x] Versuchsbericht: 36 % → 35 %, 1.64 Nm → 1.63 Nm prüfen (Jan) – erledigt mit Fassung vom 02.12.
+- [x] Texte wurden 1:1 übernommen (keine Korrekturen). Seit 04.12. gilt: Wortlaut übernehmen, Rechtschreib- und Grammatikfehler aber korrigieren – in allen übernommenen Texten umgesetzt.
 - [ ] Verbindungstexte fehlen noch: Systemdiagramm im Lösungskonzept, Schnittstellen und Berechnungen (Material dafür liegt 1:1 im Anhang bzw. im Testnachweis)
 - [ ] Servo-Quelle: Shop-Link durch Datenblatt ersetzen (`quellen.bib`, `hebu-servo-946r`)
 - [ ] Systemdiagramm: «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi klären, «PMW» → «PWM»
 - [ ] Hauptschalter: Entscheid ADC oder Hilfskontakt
 - [ ] Schnittstellen: UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx` ergänzen
+
+## K. Integration Schlussdokumentation (04.12.)
+- [ ] Energieversorgung: «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC, mit Verfassenden klären (`loesungskonzept.typ`)
+- [ ] Objekterkennung «Such»/«Hier» (Software.docx) nennt YOLOE-26n; an nachtrainiertes Modell (PR 18) angleichen
+- [ ] Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
+- [ ] Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang aufnehmen
+- [ ] Neue Grafiken (Blockschaltbild Energie, Zustandsdiagramme, Handskizzen Testaufbau, Oszilloskop) im einheitlichen Stil prüfen (`TODO(grafik-stil)`)

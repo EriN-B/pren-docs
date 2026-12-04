@@ -115,13 +115,16 @@ Der Roboter verfügt über einen Lautsprecher mit Verstärker am Raspberry Pi. E
 
 === Pinbelegung und Systemdiagramm <kap-pinbelegung>
 
-// ┌ Text 1:1 aus «Pinbelegung_Pico_RP.docx» (OneDrive Abgaben/Schlussdokumentation,
-// │ Stand 25.11.2026), Einleitung vor Abschnitt 1. Wortlaut nicht verändert.
-// └ Abschnitte 1–4 des Dokuments stehen unverändert im Anhang (@kap-anhang-pinbelegung).
+// ┌ Text aus «Pinbelegung_Pico_RP.docx» (OneDrive Abgaben/Schlussdokumentation,
+// │ Stand 25.11.2026), Einleitung vor Abschnitt 1. Wortlaut übernommen, nur Rechtschreibung
+// │ und Grammatik korrigiert. In «Pinbelegung_Pico_RP_V2.docx» fehlt dieser Absatz; er
+// │ beschreibt aber das Systemdiagramm und bleibt deshalb hier stehen (Stromsensor gemäss V2
+// │ als optional ergänzt). Abschnitte 1–4 von V2 stehen im Anhang (@kap-anhang-pinbelegung).
+// └
 
-Für eine erste Einschätzung zur Pinbelegung am Raspberry Pico und zur Aufteilung der Aktoren, Sensoren auf den Pico sowie Pi wurde eine vorläufige Pinbelegung erstellt. Dabei wurde auf den RaspberryPi nur jene Hardware ausgelagert die als emotionales Feedback dient oder für die Bild/Spracherkennung nötig ist.
+Für eine erste Einschätzung zur Pinbelegung am Raspberry Pi Pico und zur Aufteilung der Aktoren und Sensoren auf den Pico sowie den Pi wurde eine vorläufige Pinbelegung erstellt. Dabei wurde auf den Raspberry Pi nur jene Hardware ausgelagert, die als emotionales Feedback dient oder für die Bild- und Spracherkennung nötig ist.
 
-Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors, der IMU, Encoderwerte und Taster/Schalter Stellungen ein und steuert Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des RaspberryPi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU ist im Pinout als optional markiert, da dieser Sensor nicht zwingend verbaut wird.
+Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der IMU, Encoderwerte sowie Taster- und Schalterstellungen ein und steuert die Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des Raspberry Pi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU und der Stromsensor sind im Pinout als optional markiert, da diese Sensoren nicht zwingend verbaut werden. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
 
 // Grafik: «Systemdiagramm_v3.png» – Beschriftungen 1:1, nur im einheitlichen Stil neu gezeichnet.
 // Bildunterschrift neu (im Original keine vorhanden).
@@ -132,12 +135,230 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors, der IMU
 ) <fig-systemdiagramm>
 
 // TODO: Verbindungstext zum Systemdiagramm (@fig-systemdiagramm) durch Verfassende ergänzen.
-// TODO: Komponentenliste, Energieversorgung (Akku, Spannungsregler, Leistungsbedarf) ergänzen.
+// TODO: Komponentenliste ergänzen.
 // TODO: Gemäss Team-Feedback (13.11.) die IMU als Backup beschreiben.
+
+=== Energieversorgung <kap-energieversorgung>
+
+// ┌ Text aus «Energieversorgung_V2.docx» (OneDrive Abgaben/Schlussdokumentation).
+// │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert. Technisch angepasst:
+// │   – Kapitelverweise («Kapitel 4», «Kapitel Akku») als Typst-Verweise
+// │   – Quellen (APA) im IEEE-Stil der Vorlage (quellen.bib, Abschnitt Energieversorgung)
+// │   – Abschnitte 3.2 «Laufzeit» und 8 «Strombilanz» stehen unter @kap-berechnungen
+// └ Bild- und Tabellenunterschriften aus dem Original bzw. aus den Zwischentiteln.
+
+Auf Grundlage der ausgewählten Komponenten und der Systemarchitektur wurde ein Blockschaltbild zur Energieversorgung des Roboterhundes erstellt (@fig-energieversorgung). Mit diesem Blockschaltbild konnten überschlagsmässige Leistungs- und Stromberechnungen erstellt werden, um den Akku, die DC-DC-Wandler und den Motortreiber zu dimensionieren. Das Blockschaltbild und die Berechnungen sollen als Grundlage für das Erstellen eines Schemas dienen. Komponentenspezifische Daten stammen aus Datenblättern und Webshop-Angaben oder wurden in eigenen Messungen ermittelt bzw. angenommen und sind als solche gekennzeichnet. Für die Berechnungen wurden alle Komponenten miteinbezogen, die geplant oder optional sind. Über den Einbau der optionalen Komponenten wird in PREN2 definitiv entschieden.
+
+==== Systemübersicht <kap-energie-uebersicht>
+
+Ein LiFePO4-Akku speist über Sicherung und Strommessung (Shunt + INA228) bzw. alternativ Spannungsmessung zwei Zweige:
+
+- *Lastzweig:* Bein- und Kopfservos über einen 7.2-V-Wandler, die H-Brücke der Antriebsräder direkt vom Akku sowie die Logikversorgung der H-Brücke über einen Spannungsteiler.
+- *Steuerzweig:* Raspberry Pi, Raspberry Pi Pico, LED-Matrix, Schwanzservo und die angeschlossenen Geräte und Sensoren, versorgt über einen 5-V-Wandler.
+
+Steuerung und Lasten haben getrennte Wandler. Dadurch soll das Störpotenzial der Servos und Motoren nicht direkt auf die Rechnerschiene wirken. Der Pico überwacht den Hauptschalter und liest dessen Zustand über ADC oder GPIO. Die Akkukapazität wird mittels Stromsensor am Pico gemessen. Alternativ wird direkt die Akkuspannung gemessen, mehr dazu in @kap-energie-eingang. Über den Load-Switch kann der Pico die Versorgung von Pi und Pico geordnet abschalten.
+
+// TODO(grafik-stil): draw.io-Blockschaltbild 1:1 übernommen. Am Ende im einheitlichen Stil
+//   (library/diagramme.typ) neu zeichnen; Farben der Spannungsebenen als Legende beibehalten.
+#figure(
+  image("../assets/blockschaltbild-energieversorgung.png", width: 95%),
+  caption: [Blockschaltbild der Energieverteilung],
+) <fig-energieversorgung>
+
+==== Spannungsebenen <kap-energie-spannungsebenen>
+
+@tab-spannungsebenen zeigt die Spannungsschienen mit ihrer Erzeugung und ihren Verbrauchern.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr, 1fr, 1fr),
+      align: left + top,
+      table.header([Schiene], [Erzeugung], [Verbraucher], [Bemerkung]),
+      [*12.8 V (Akku)*], [LiFePO4 4S, ca. 10 bis 14.6 V je nach Ladezustand], [Eingang aller Wandler; H-Brücke der Antriebsmotoren direkt], [Spannung schwankt, daher softwaremässig Drehzahl der Antriebsmotoren begrenzen],
+      [*7.2 V*], [Buck-Wandler 12 V auf 7.2 V, > 12 A (eigenes PCB)], [4 Beinservos; Kopfservo], [Beinservos und Kopfservo sind derselbe Typ],
+      [*5 V*], [Buck-Wandler 12 V auf 5 V, 5 A], [Raspberry Pi, Pico, USB-Geräte, Kamera, LED-Matrix, Schwanzservo], [Schwanzservo (Micro-Servo) wird softwaremässig begrenzt],
+      [*6 bis 12 V (Logik)*], [Spannungsteiler aus der Akkuspannung], [Logikversorgung (VD) der H-Brücke], [Teiler muss über den ganzen Akkubereich 6 bis 12 V liefern],
+      [*3.3 V*], [3V3-Ausgang des Pico], [(INA228), (IMU), Ultraschallsensor, Encoder], [Kleine Ströme, direkt gespeist],
+    )
+  },
+  caption: [Spannungsebenen],
+) <tab-spannungsebenen>
+
+==== Akku <kap-energie-akku>
+
+Die Kenndaten des Akkus sind in @tab-akku zusammengefasst.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr),
+      table.header([Parameter], [Wert]),
+      [*Modell*], [EREMIT 12V 4Ah F2x4 LiFePO4-Akku mit BMS, XT-60-Stecker @akkuking-eremit],
+      [*Typ*], [LiFePO4, 4S (nominal 12.8 V), mit integriertem BMS und Balancer],
+      [*Kapazität*], [4 Ah],
+      [*Strom*], [12 A dauernd, 20 A max., 40 A Puls],
+      [*Ladestrom*], [max. 4 A (2 A empfohlen)],
+      [*Energie*], [4 Ah × 12.8 V = 51.2 Wh],
+      [*Spannungsbereich*], [ca. 10 bis 14.6 V (Annahme)],
+      [*Schutz*], [Kurzschluss, Überladung, Tiefentladung, Überlast],
+      [*Masse*], [ca. 80 × 74 × 38 mm],
+    )
+  },
+  caption: [Kenndaten des Akkus],
+) <tab-akku>
+
+Die Laufzeit des Akkus ist unter @kap-ber-laufzeit berechnet. Für die Auslegung folgt aus den Kenndaten:
+
+- Alle Wandler müssen im gesamten Bereich von ca. 10 bis 14.6 V arbeiten.
+- Die Spannungskurve von LiFePO4-Akkus ist sehr flach. Der Ladezustand wird deshalb über die Ladungsmessung des INA228 bestimmt. Alternativ wird beim Unterschreiten einer in PREN2 durch Tests ermittelten Akkuspannung die Abschaltsequenz eingeleitet.
+- Der Akku liefert 12 A dauernd und 20 A maximal @akkuking-eremit. Löst das BMS bei Überstrom aus, fällt alles gleichzeitig aus. Der Gesamtstrom wird daher durch zeitversetztes Anfahren der Servos und Stromgrenzen in der Software unter dem Dauerstrom von 12 A gehalten.
+
+==== Eingangspfad und Überwachung <kap-energie-eingang>
+
+#thema[Sicherung und Schutz am Eingang]
+Das BMS schaltet bei Überlast ab und hat einen selbstheilenden Kurzschlussschutz. Daher wird voraussichtlich eine träge Hauptsicherung unterhalb der BMS-Grenze von 20 A eingesetzt (z. B. 15 A), um bei Kurzschluss oder Leitungsfehlern die Versorgung zu unterbrechen. Zusätzlichen Schutz bieten ein Verpolschutz mit Diode oder MOSFET und eine TVS-Diode am Akkueingang gegen Überspannung beim Einstecken und bei Rückspeisung der Motoren.
+
+#thema[Ladezustand Akku]
+Wie bereits im Abschnitt Akku (@kap-energie-akku) erwähnt, ist die Spannungskurve von LiFePO4-Akkus sehr flach. Daher wurden zwei Varianten ausgearbeitet, um den Ladezustand zu ermitteln. Da für die exaktere Methode mit dem Stromsensor zusätzliche Hardware (Sensor) benötigt wird, ist dieser in der grafischen Übersicht aufgeführt.
+
+Bei der Stromsensor-Variante wird direkt hinter der Sicherung ein Shunt mit INA228 eingebaut, der den Gesamtstrom sowie die entnommene Ladung misst. Der INA228 hängt am I²C-Bus des Pico (3.3 V). Er dient der Akkuüberwachung und der Laufzeitprognose, damit bei kritischem Akkuzustand der Raspberry Pi heruntergefahren werden kann.
+
+Der INA228 misst eine Shuntspannung von ±163.84 mV oder ±40.96 mV @ti-ina228. Ein Shunt von 2 mΩ wird eingesetzt: Bei 20 A (Maximalstrom des Akkus) fallen 40 mV ab, bei 40 A (Puls) 80 mV. Der Messbereich von ±163.84 mV wird also nicht überschritten. Die Verlustleistung beträgt bei 12 A ca. 0.3 W und bei 20 A ca. 0.8 W.
+
+// TODO(inhalt): Der Raspberry Pi 4 hat keinen ADC. Gemäss Pinbelegung (@kap-anhang-pinbelegung) wird
+//   die Akkuspannung am ADC des Pico (GP26/GP27) gemessen – mit Verfassenden klären und angleichen.
+Die kostengünstigere Alternative benötigt keinen zusätzlichen Sensor. Mittels ADC des Raspberry Pi wird die Spannung des Akkus gemessen. Beim Unterschreiten einer Schwellspannung wird der Raspberry Pi heruntergefahren. Diese Schwellspannung muss aber im Betrieb mit Tests ermittelt und dann in der Software eingestellt werden.
+
+#thema[Hauptschalter]
+Der Hauptschalter trennt nur die Peripherie (Servos und Antriebe). Sein Zustand wird vom Pico über einen ADC oder einen Hilfskontakt gelesen. Der Schalter muss die auftretenden Ströme und den Einschaltstrom beim Laden der Wandlerkondensatoren aushalten. Dafür kommt ein Lastschalter infrage, der für 20 A Gleichstrom ausgelegt ist.
+
+#thema[Load-Switch und kontrolliertes Herunterfahren]
+Der Load-Switch liegt zwischen Akku und dem 5-V-Wandler von Pi und Pico. Er ist beim Einschalten standardmässig EIN. Die vorgesehene Abschaltsequenz wird folgendermassen implementiert:
+
++ Der Hauptschalter wird ausgeschaltet. Der Pico erkennt das über den ADC oder GPIO. Servos und Antriebe sind sofort stromlos.
++ Der Pico sendet per UART den Befehl zum Herunterfahren an den Raspberry Pi.
++ Nach einer festgelegten Wartezeit öffnet der Pico den Load-Switch. Pi und Pico sind damit stromlos.
+
+Dieselbe Sequenz soll bei Akku-Unterspannung ausgelöst werden, bevor das BMS hart abschaltet. Die Wartezeit und die Schwelle werden im Test am fertigen Roboter ermittelt.
+
+==== Servoschiene 7.2 V <kap-energie-servos>
+
+*Beinservos (4×) und Kopfservo (1×):* Alle fünf sind derselbe Typ, «Digital Servo 946R MG» @hebu-servo-946r. Im Betrieb wurden unter Last Einschaltspitzenströme bis ca. 2.5 A gemessen (@kap-test-motoren). Der Blockierstrom wurde etwas höher gemessen. Den Strombedarf zeigt @tab-strom-servos.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr, 1fr),
+      align: left + top,
+      table.header([Verbraucher], [Spitzenstrom], [Quelle]),
+      [*4 Beinservos*], [4 × 2.5 A = 10 A (im Betrieb ca. 4 × 2 A)], [Eigene Messung unter Last],
+      [*Kopfservo*], [2.5 A (im Betrieb < 2 A)], [Eigene Messung unter Last],
+      [*Summe Worst Case*], [ca. 12.5 A, Wandler wird auf < 12 A ausgelegt], [Alle Servos blockiert, unrealistisch],
+    )
+  },
+  caption: [Strombedarf der Servoschiene],
+) <tab-strom-servos>
+
+Ein Buck-Wandler wird vorläufig selbst als PCB gefertigt, um Kosten zu sparen und die Dimensionierung zu vereinfachen. Funktioniert der Eigenbau nicht rechtzeitig, wird ein fertiger Wandler zugekauft. Geplant sind zwei PCBs mit je einem DC-DC-Wandler-IC, ausgelegt für eine maximale Belastung von 8 A.
+
+==== Radantrieb <kap-energie-radantrieb>
+
+#thema[Motoren]
+Eingesetzt werden zwei Waveshare-Motoren DCGM-3865-12V-EN-240RPM mit Metallgetriebe und Hall-Encoder @bastelgarage-dcgm @waveshare-dcgm (@tab-radmotor). Die Encoder werden mit 3.3 V direkt vom Pico mit Spannung versorgt.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr),
+      table.header([Parameter], [Wert]),
+      [*Nennspannung*], [12 V],
+      [*Leerlaufstrom*], [max. 0.15 A],
+      [*Nennstrom*], [max. 1.0 A (Nennleistung 5.2 W, entspricht ca. 0.43 A)],
+      [*Blockierstrom*], [bis 3.5 A (Blockiermoment mind. 8.5 kg·cm)],
+    )
+  },
+  caption: [Kenndaten der Radmotoren],
+) <tab-radmotor>
+
+#thema[H-Brücke]
+Die H-Brücke steuert beide Motoren. Gemäss den Datenblatt-Angaben des Shops ist sie für Motorspannungen von 4.8 bis 46 V und Logikspannungen VD von 6 bis 12 V ausgelegt. Ausserdem sind Schutzdioden gegen die Rückspannung der Motoren eingebaut @bastelgarage-l298n.
+
+Die Motoren ziehen blockiert bis 3.5 A, der Treiber ist für 2 A ausgelegt und hat keine eigene Strombegrenzung. Blockierte Räder werden daher in der Software über den Encoder erkannt: Kein Encoder-Signal trotz PWM führt zur Abschaltung.
+
+Die Logikversorgung der H-Brücke erfolgt direkt über die Akkuspannung, die mittels Spannungsteiler auf eine tiefere Spannung zwischen 6 und 12 V gebracht wird. Der Teiler muss folgende Bedingung erfüllen: Die Spannung VD darf über den ganzen Akkubereich nicht unter 6 V (bei ca. 10 V Akkuspannung) und nicht über 12 V (bei 14.6 V Akkuspannung) liegen. Das Teilerverhältnis muss also bei etwa 0.6 bis 0.8 liegen.
+
+#thema[Begrenzung auf 12 V]
+Die H-Brücke hängt direkt am Akku. Bei einer Spannung von dauerhaft über 12 V würden die Antriebsmotoren eine höhere Drehzahl erreichen, mehr Strom ziehen und beschädigt werden. Eine softwareseitige Höchstdrehzahl verhindert eine Beschädigung.
+
+==== Rechnerschiene 5 V und Sensoren 3.3 V <kap-energie-rechner>
+
+Der 5-V-Wandler ist auf 5 A ausgelegt. Der grösste Verbraucher im 5-V-Pfad ist neben dem Raspberry Pi die LED-Matrix (@tab-strom-5v).
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto),
+      table.header([Verbraucher], [Strom]),
+      [*Raspberry Pi 4*], [bis 3 A],
+      [*Lautsprecher*], [ca. 100 mA],
+      [*Schwanzservo SG90* @hebu-sg90], [< 1 A],
+      [*Pico*], [klein, nicht gemessen],
+      [*LED-Matrix*], [offen, wird gemessen],
+      [*Summe Worst Case (ohne Pico und Matrix)*], [< 4 A, Reserve ca. 1 A],
+    )
+  },
+  caption: [Strombedarf der 5-V-Schiene],
+) <tab-strom-5v>
+
+Die LED-Matrix wird laut Adafruit-Dokumentation direkt vom Pi gespeist. Ein maximaler Strom ist nicht angegeben. In einer Messung soll der genaue Wert ermittelt werden. Zusätzlich soll die Helligkeit per Software begrenzt werden, was den Strom begrenzen sollte.
+
+Der Pi 4 drosselt sich bei einer Versorgung unter ca. 4.63 V @okdo-pi4. Beim Schwanzservo sorgen die softwaremässige Begrenzung und ein Stützkondensator am Servo dafür, dass Stromspitzen die Rechnerschiene nicht stören. Die Sensoren an 3.3 V haben kleine Ströme und werden direkt vom Pico gespeist.
+
+==== Schutz- und Sicherheitskonzept <kap-energie-schutz>
+
+Die Massnahmen zum Schutz der Energieversorgung sind in @tab-energie-schutz zusammengefasst.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (1fr, 1fr),
+      align: left + top,
+      table.header([Massnahme], [Zweck]),
+      [*Hauptsicherung (träge) unterhalb der BMS-Grenze von 20 A, ca. 15 A*], [Schutz von Leitungen und BMS],
+      [*Verpolschutz und TVS am Akkueingang*], [Überspannung beim Einstecken, Rückspeisung],
+      [*Elkos an Servoausgang und H-Brücke*], [Stromspitzen, Rückspeisung],
+      [*Software-Stromgrenzen (und INA228)*], [Überstrom, Blockade, Laufzeitprognose],
+      [*Hauptschalter, Load-Switch, geordnetes Herunterfahren*], [Dateisystem des Pi schützen, Last sofort trennen],
+      [*Herunterfahren bei Akku-Unterspannung*], [Vor BMS-Abschaltung sauber beenden],
+      [*Zeitversetztes Anfahren der Servos*], [Spitzenstrom auf der 7.2-V-Schiene senken],
+    )
+  },
+  caption: [Schutz- und Sicherheitskonzept der Energieversorgung],
+) <tab-energie-schutz>
+
 
 == Software <kap-software>
 
-// TODO: Softwaresubsysteme (Übersicht, Architekturdiagramm mit Legende).
+=== Softwarekonzept <kap-softwarekonzept>
+
+// ┌ Text aus «Software.docx» (OneDrive Abgaben/Schlussdokumentation), Abschnitt «Softwarekonzept».
+// │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert. Die Abschnitte
+// │ «Sprach- und Gestenerkennung» und «Objekterkennung» des Dokuments stehen unter
+// └ @kap-basis-erkennung.
+// TODO: Softwaresubsysteme als Architekturdiagramm mit Legende ergänzen.
+
+Der Roboterhund soll auf Sprachbefehle und Handzeichen reagieren und einen Knochen im Suchfeld selbstständig finden. Dazu übernimmt der Raspberry Pi 4 die lokale Verarbeitung der Mikrofon- und Kameradaten sowie die Ablaufsteuerung. Die Ansteuerung der Motoren und Aktoren liegt beim Raspberry Pi Pico 2. Die beiden Rechner tauschen ihre Daten über UART aus (@kap-schnittstellen). Der Raspberry Pi übermittelt die Fahr- und Aktorbefehle und empfängt die Odometrie-Daten, mit denen er den zurückgelegten Weg für die Rückfahrt ins Startfeld aufzeichnet.
+
 
 === Erkennung von Objekten, Gesten und Sprache <kap-basis-erkennung>
 
@@ -151,7 +372,8 @@ Bei bisherigen Tests auf dem Raspberry Pi 4 konnte das Modell durchschnittlich 4
 )
 
 #thema[Gestenerkennung]
-Für die Erkennung der drei Handgesten «Sitz», «Platz» und «Auf» wird MediaPipe Hand Landmarker @mediapipe verwendet. Das Modell erkennt die Gelenkpunkte der Hand und liefert deren Koordinaten. Anhand dieser Positionen werden die einzelnen Gesten durch einen k-Nearest-Neighbors-Klassifikator unterschieden und den entsprechenden Roboterbefehlen zugeordnet.
+// Erster Absatz aus «Software.docx» (ersetzt den MS2-Text), nur Rechtschreibung und Grammatik korrigiert.
+Die Gestenerkennung nutzt den MediaPipe Hand Landmarker @mediapipe, um 21 charakteristische Punkte einer Hand im Kamerabild zu bestimmen. Die Software setzt deren Koordinaten zur Position des Handgelenks und zur Grösse der Handfläche ins Verhältnis. Dadurch hat es weniger Einfluss auf die Zuordnung, wo die Hand im Bild erscheint und wie gross sie dort abgebildet ist. Dieser Prozess kann als Normalisierung der Daten gesehen werden. Ein mit eigenen Beispielen trainierter k-Nearest-Neighbors-Klassifikator unterscheidet anhand dieser Merkmale zwischen «Sitz», «Platz», «Auf» und sonstigen Handhaltungen. Gegen kurzzeitige Fehlzuordnungen dient ein Prüffenster von 0.75 Sekunden, in dem mindestens drei weitere Bilder dieselbe Geste bestätigen müssen.
 
 MediaPipe wurde bereits auf einem Laptop getestet und aufgrund des geringen Rechenaufwands und der Qualität gegenüber MobileCLIP2-S2 @mobileclip bevorzugt.
 #vor-risiko(
@@ -160,13 +382,29 @@ MediaPipe wurde bereits auf einem Laptop getestet und aufgrund des geringen Rech
 )
 
 #thema[Spracherkennung]
-Für die Spracherkennung wird die Software Vosk @vosk auf dem Raspberry Pi eingesetzt. Die über das USB-Mikrofon aufgenommenen Sprachsignale werden lokal verarbeitet und auf die vier definierten Befehle «Hier», «Brav», «Sitz» und «Such» überprüft. Erkannte Befehle werden anschliessend an die Steuerungslogik weitergegeben.
+// Erster Absatz aus «Software.docx» (ersetzt den MS2-Text mit nur vier Befehlen), nur Rechtschreibung
+// und Grammatik korrigiert.
+Für die Spracheingabe ist das deutsche Vosk-Modell vosk-model-small-de-0.15 @vosk vorgesehen. Es wandelt das Signal des USB-Mikrofons fortlaufend in Text um, den die Software nach den geforderten Befehlswörtern «Hier», «Brav», «Sitz», «Platz», «Auf» und «Such» durchsucht. Entspricht ein Zwischenergebnis genau einem Befehlswort, kann die Software bereits vor Abschluss der Transkription darauf reagieren. In Tests erkannte Vosk die Befehle bei geringerer CPU-Auslastung als Whisper und Whistle. Das ist für den Raspberry Pi relevant, weil er gleichzeitig Kamerabilder für die Gestenerkennung verarbeitet.
 
 Bei bisherigen Tests auf dem Raspberry Pi 4 konnte Vosk eine Audioaufnahme von 12.14 Sekunden innerhalb von 2.76 Sekunden verarbeiten. Dabei wurde durchschnittlich ungefähr ein CPU-Kern ausgelastet. Im Vergleich zu Whisper und Whistle benötigt Vosk somit deutlich weniger Rechenleistung (@kap-test-spracherkennung).
 #vor-risiko(
   ([Geringer Rechenaufwand im Vergleich zu Whisper und Whistle], [Erfolgreiche Erkennung aller bisherigen Testwörter]),
   ([Erkennung über das Mikrofon im Livebetrieb noch nicht getestet], [Gleichzeitige Ausführung mit anderen Modellen könnte die CPU überlasten (@kap-test-cpu)]),
 )
+
+#thema[Zusammenspiel von Sprach- und Gestenerkennung]
+// Aus «Software.docx», Abschnitt «Sprach- und Gestenerkennung», letzter Absatz.
+Während der Roboter auf einen Befehl wartet, laufen beide Erkennungsverfahren parallel. Der Zustandsautomat übernimmt den ersten Befehl, der im aktuellen Zustand zulässig ist (@kap-ablaeufe). Ein gesprochenes «Sitz» löst damit denselben Zustandsübergang aus wie das entsprechende Handzeichen.
+
+#thema[Objekterkennung bei «Such» und «Hier»]
+// ┌ Aus «Software.docx», Abschnitt «Objekterkennung», nur Rechtschreibung und Grammatik korrigiert.
+// │ TODO: Modell an @kap-test-knochenerkennung angleichen, sobald der Testnachweis zum
+// └       nachtrainierten Modell gemergt ist (dort ersetzt ein eigenes YOLO26n das YOLOE-26n).
+Für «Such» und «Hier» ist ein gemeinsames YOLOE-26n-Modell vorgesehen. Die Zielklassen für Knochen, Personen und Schuhe werden anhand von Textbeschreibungen festgelegt und in das NCNN-Modell für den Raspberry Pi übernommen. Für jedes erkannte Objekt liefert der Detektor einen Begrenzungsrahmen im Kamerabild und einen Konfidenzwert.
+
+Bei «Such» wählt die Steuerung die Knochenerkennung mit dem höchsten Konfidenzwert. Aus der horizontalen Lage der Bounding Box ergibt sich die Lenkkorrektur. Wird der Rahmen bei der Annäherung breiter, reduziert die Steuerung die Fahrgeschwindigkeit. Für «Hier» ist eine langsame Geradeausfahrt mit gesenktem Kopf vorgesehen. Der Befehl endet, wenn Schuhe ganz nahe detektiert werden oder nach einem festen Timeout.
+
+Die Zustandsübergänge sind im Abschnitt «Abläufe und Zustände» (@kap-ablaeufe) beschrieben. Der Abschnitt «Simulator» (@kap-simulator) erläutert, wie sich die Befehlsannahme und die Knochensuche visualisieren und testen lassen.
 
 === Navigation <kap-basis-navigation>
 
@@ -182,7 +420,36 @@ Eine höhere Präzision liesse sich durch ein Umgebungsmapping über Kamera oder
 
 == Abläufe und Zustände <kap-ablaeufe>
 
-// TODO: Ablaufdiagramm, Zustandsdiagramm.
+// TODO: Ablaufdiagramm.
+
+// ┌ Texte aus «Core und StateMachine.docx» (OneDrive Abgaben/Schlussdokumentation).
+// │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert.
+// │ Quelle zu Behavior Trees (im Original als Link im Text): @pytrees-intro.
+// └ Grafiken 1:1 übernommen, Bildunterschriften neu (im Original keine).
+
+=== Steuerungskonzept <kap-steuerungskonzept>
+
+Für die Verhaltenssteuerung wurde eine Zustandsmaschine gewählt, da sich die Aufgabenstellung offensichtlich in Zustände und festgelegte Übergänge gliedern lässt. Situationen wie das Warten auf Befehle, die Suche und die Rückkehr bestimmen, welche Handlungen möglich sind. Die Zustandsmaschine bildet diese Zusammenhänge ausdrücklich ab und macht die vorgesehenen Abläufe nachvollziehbar.
+
+Als Alternative wurden Behavior Trees betrachtet. Sie unterstützen die hierarchische Zusammensetzung von Verhaltensweisen und deren flexible Priorisierung @pytrees-intro. Für die vorgegebenen Aufgabenfolgen bietet diese Flexibilität keinen entscheidenden Mehrwert. Zudem verfügt das Team bereits über Erfahrung mit Zustandsmaschinen, während Behavior Trees zusätzliche Einarbeitung erfordert hätten. Die Übereinstimmung mit der Aufgabe und das vorhandene Wissen sprechen deshalb für die gewählte Lösung.
+
+=== Zustandsbasierter Ablauf <kap-zustandsablauf>
+
+Die Grundidee besteht darin, Befehle abhängig von der aktuellen Situation des Roboters zu beurteilen. Dazu ist jeweils ein Zustand aktiv, der die zulässigen Reaktionen festlegt. Ein Zustandswechsel wird durch ein Ereignis ausgelöst: entweder durch einen Bedienbefehl oder durch den Fortschritt einer laufenden Aufgabe.
+
+Der Suchauftrag verdeutlicht dieses Prinzip. Ein stehender Roboter kann nach dem Befehl «Such» direkt mit der Suche beginnen. Im Sitzen oder Liegen muss er zunächst aufstehen. Anschliessend dreht er sich um, sucht den Knochen und fährt ihn an. Nach der Signalisierung des Fundes kehrt er zur Startposition zurück und nimmt die vorgesehene Ausrichtung ein.
+
+Ein angenommener Auftrag wird vollständig bearbeitet, bevor weitere Bedienbefehle zur Ausführung angenommen werden. Die Befehlsannahme ist auf die dafür vorgesehenen Bereitschaftszustände beschränkt. Dadurch bleibt die Reihenfolge der Teilaufgaben erhalten.
+
+Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge im erfolgreichen Normalablauf, dem sogenannten Happy Path. Es dient als gemeinsame Grundlage, um die Vollständigkeit und die fachliche Reihenfolge der Abläufe zu überprüfen. Die UML-Darstellung mit den Ereignisnamen aus dem Code steht im Anhang (@fig-zustandsdiagramm-uml).
+
+// TODO(grafik-stil): Zustandsdiagramm 1:1 aus dem Word übernommen (eigener Stil, Schrift Inter).
+//   Farben am Ende mit library/diagramme.typ abgleichen.
+#figure(
+  image("../assets/zustandsdiagramm-uebersicht.png", width: 100%),
+  caption: [Zustandsdiagramm der Ablaufsteuerung (Happy Path)],
+) <fig-zustandsdiagramm>
+
 
 === Ablauflogik <kap-basis-ablauflogik>
 
@@ -204,6 +471,36 @@ Die Ablauflogik wird als Zustandsautomat mit der Bibliothek python-statemachine 
 // TODO: Wichtige Berechnungen (Resultate). Die Auslegung des Beinantriebs (3 kg, 7.4 N,
 //   862 N·mm aus NX) steht im Versuchsbericht, Abschnitt «Erwartung aus der NX-Simulation»
 //   (@kap-test-bein-erwartung). Hier bei Bedarf durch Verfassende zusammenfassen.
+
+// ┌ Abschnitte «Laufzeit» (3.2) und «Strombilanz» (8) aus «Energieversorgung_V2.docx».
+// └ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert.
+
+=== Laufzeit des Akkus <kap-ber-laufzeit>
+
+Ein gesamter Lauf dauert laut Aufgabenstellung etwa 4 Minuten @aufgabe. Bei 100 W Dauerleistung würde das 6.7 Wh entsprechen, also etwa 13 % der nominalen Energie von 51.2 Wh (@tab-akku). Auch unter Volllast mit allen Verbrauchern im Dauerbetrieb (ca. 10 A × 12.8 V ≈ 128 W) reicht die Energie für etwa 24 Minuten. Für den Wettbewerb ist die Kapazität damit voraussichtlich ausreichend. Massgebend sind eher Tests und Inbetriebnahme mit längeren Betriebszeiten.
+
+=== Strombilanz <kap-ber-strombilanz>
+
+@tab-strombilanz zeigt die akkuseitigen Ströme bei 12.8 V mit einem angenommenen Wandlerwirkungsgrad von 90 %.
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    set par(justify: false)
+    table(
+      columns: (1.4fr, auto, 1fr, 1.2fr, 1fr),
+      align: left + top,
+      table.header([Verbraucher], [Spannung], [Betrieb unter Last], [Worst Case], [Akkustrom (Betrieb / Worst Case)]),
+      [*4 Beinservos und Kopfservo*], [7.2 V], [ca. 10 A (4 × 2 A + < 2 A)], [12.5 A (5 × 2.5 A), Wandler begrenzt auf 12 A], [6.3 A / 7.5 A],
+      [*2 Radmotoren*], [12 V], [< 2 × 1 A = 2 A], [2 × 3.5 A = 7 A (blockiert)], [2 A / 7.0 A],
+      [*5-V-Schiene (Pi, Pico, Lautsprecher, Schwanzservo, LED-Matrix)*], [5 V], [ca. 4 A (Schätzung)], [5 A (Wandlergrenze)], [1.67 A / 2.2 A],
+      [*Summe*], [], [], [], [*ca. 10 A / ca. 16.7 A*],
+    )
+  },
+  caption: [Strombilanz (akkuseitig, Wirkungsgrad der Wandler 90 %)],
+) <tab-strombilanz>
+
+Im Betrieb unter Last liegt der Akkustrom unter 10 A und damit auch unter dem Dauerstrom von 12 A, da nie alle Verbraucher gleichzeitig angesteuert werden. Im Worst Case, bei dem alle Servos und beide Motoren blockieren, steigt er auf ca. 16.7 A. Das liegt über dem Dauerstrom, aber unter den 20 A maximal und weit unter den 40 A Puls des Akkus. Das ist ein theoretischer Grenzfall. Die Software begrenzt den Strom trotzdem, indem sie Beine und Räder nicht gleichzeitig unter Last setzt und blockierte Antriebe abschaltet. Die Mittelwerte für die Laufzeit müssen gemessen werden.
 
 == Simulator <kap-simulator>
 
