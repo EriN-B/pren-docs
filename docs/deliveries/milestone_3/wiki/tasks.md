@@ -139,6 +139,14 @@ Elektronik und Energieversorgung
 - [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
 - [ ] **Prüfen:** Gewichtsabschätzung (Akku 630 g, 6 Servos 298 g) mit gewählten Komponenten abgleichen
 
+Mechanik: Räder (Abgleich mit Teams-Ordner, 04.12.2026)
+- [x] **Fehlt:** Räder im Lösungskonzept beschreiben (@kap-basis-fortbewegung). *(in PR 25 unter «Räder und Antrieb» beschrieben)* Bestätigt (Erin, 04.12.): 2 × Rad Ø80 mm vorne, angetrieben, und 2 × Omni-Rad Ø80 mm hinten, alle selbst gedruckt (Quelle: «Komponentenwahl_provisorisch.xlsx», Stand 29.11.). Der Bericht nennt bisher weder Bauart, Durchmesser noch Antriebsachse
+- [x] **Veraltet:** Simulator-Text (Lösungskonzept «Die vorderen Räder (Radius 20 mm)…», Anhang «Robotermodell» «hinteren Räder (im Modell reibungsfreie Kugeln)» als Annahme): Modell ist auf Radius 40 mm angepasst, hinten Omni-Räder als reibungsfreie Kugeln genähert (pren-software PR 7). Nach dem Merge Text nachführen; Rumpf steht 20 mm höher → erledigt 04.12.
+- [ ] **Prüfen:** Radbreite im Simulator (vorne 5 mm, Omni-Räder ca. 16 mm) wie das Rad des Beinprüfstands (Annahme). Echte Breite der Räder Ø80 mm bei der Mechanik erfragen und im Modell nachführen (pren-software `dog.xml`)
+- [ ] **Widerspruch:** Gewichtsabschätzung (@tab-gewicht, Versuchsbericht Tabelle 2) rechnet mit 2 Fahrmotoren à 360 g (NFP-GW4058 mit Schneckengetriebe, 720 g). Bestellt und im Bericht beschrieben ist der L-förmige DCGM-3865 240 RPM (@tab-radmotor), laut Antrieb-Recherche ca. 177 g pro Stück. Beine damit rund 350 g leichter; Abschätzung mit Mechanik (Jan) nachführen
+- [ ] **Prüfen:** Im CAD-Gesamtmodell ist das Rad noch ein Platzhalter («Rad_Placeholder-et-01.prt», 27.11.). Bild und Masse des finalen Rads nachliefern, sobald es konstruiert ist
+- [ ] **Prüfen:** Pinbelegungstext (@kap-pinbelegung) «Antriebsmotoren der Beine» meint die Radmotoren? Wortlaut bei Verfassenden bestätigen
+
 Software
 - [x] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
 - [x] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
