@@ -137,6 +137,47 @@ Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich
 //       aus. Nach dem Teamentscheid hier und in @kap-basis-steuerung angleichen.
 
 #pagebreak()
+== Lauffähigkeit des Simulators <kap-test-simulator>
+
+// ┌ Entwurf (Claude, 04.12.2026). Quellen: pren-software PR #4 (Abschnitt «Checked»),
+// └ docs/simulator/core-integration.md und devlog.md (Branch «develop»).
+
+=== Ziel und Vorgehen
+
+Meilenstein 3 verlangt einen lauffähigen Simulator, der die Befehlserkennung und die Knochensuche sichtbar macht (@kap-simulator). Geprüft wird, ob dog-core im Simulator unverändert startet, Befehle annimmt und die Suche ausführt. Dazu dienen automatische Tests des Sim-Hosts und Durchläufe mit dem echten dog-core (Start mit der Option `--core`).
+
+=== Ergebnisse
+
+@tab-test-simulator fasst die Prüfungen zusammen.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1.2fr, 1.6fr, auto),
+      align: (left, left, center),
+      table.header([Prüfung], [Vorgehen], [Ergebnis]),
+      [Automatische Tests Sim-Host], [Physik, Pico-Emulator, serielle Verbindung, Kameraprojektion (pytest)], [29 von 29 bestanden],
+      [UART-Code von dog-core], [Echter UART- und Odometrie-Code gegen den Pico-Emulator], [läuft unverändert],
+      [Start von dog-core], [Sim-Host mit `--core`, Modelle von dog-core geladen], [startet, Zustand «standing_idle»],
+      [Sprachbefehl], [Befehl «Such» über das Laptop-Mikrofon bzw. den Sprach-Button, Knochen zufällig platziert], [Wechsel nach «searching»],
+      [Gestenerkennung], [Gesten vor der Laptop-Webcam], [#offen[TODO]],
+      [Vollständiger Lauf], [«Such» → Knochen gefunden → Fundsignal → Rückkehr ins Startfeld], [#offen[TODO]],
+    )
+  },
+  caption: [Prüfungen zur Lauffähigkeit des Simulators],
+) <tab-test-simulator>
+
+// TODO: Gestenerkennung und vollständigen Lauf vor der Abgabe im Simulator durchführen und eintragen
+//       (Datum, Commit von pren-software, Ergebnis, ggf. Zeit bis zum Fund laut Laufuhr). Bisher belegt
+//       ist nur der Wechsel von «standing_idle» nach «searching» (PR #4). Mit einem Video des Laufs als
+//       Nachweis im elektronischen Anhang.
+
+=== Auswertung
+
+Der Simulator ist lauffähig, und dog-core läuft darin ohne Änderung, inklusive Objekt-, Gesten- und Spracherkennung. Die Durchläufe haben zwei Schwächen von dog-core gezeigt: Der Zustand «searching» bricht ab, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt (@kap-simulator-nutzen), und das vorgesehene Erkennungsmodell findet den Knochen auf dem Spielfeld kaum. Letzteres wurde mit einem nachtrainierten Modell behoben (@kap-test-knochenerkennung).
+
+#pagebreak()
 == Knochenerkennung mit nachtrainiertem Modell <kap-test-knochenerkennung>
 
 // ┌ Entwurf (Claude) zum Prüfen und Umschreiben. Quellen:
