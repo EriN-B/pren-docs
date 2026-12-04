@@ -755,7 +755,7 @@ Damit unterstützt der Simulator die drei Ziele der Aufgabenstellung: Risiken we
 
 === Grenzen und Ausblick <kap-simulator-grenzen>
 
-Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen.
+Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen. Bekannte Probleme der ersten Version sind die noch falsche Fundgeste, das Anprallen am Knochen beim Zurückgehen und der Befehl «Hier», der zugunsten von «Such» bewusst zurückgestellt wurde (@tab-known-issues).
 #vor-risiko(
   ([Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Echte Erkennungsmodelle laufen auf gerenderten Bildern, Webcam und Mikrofon], [Physik zeigt Servolasten, Federn und Kippen], [Mechanikänderungen aus dem CAD mit einem Befehl übernehmbar], [Befehle und Knochenposition frei einstellbar]),
   ([Gerenderte Bilder unterscheiden sich von echten Kamerabildern; Ergebnisse der Objekterkennung im Simulator gelten nur mit Prüfung auf echten Bildern (@kap-test-knochenerkennung)], [Robotermodell teils mit geschätzten Werten, muss mit der Mechanik nachgeführt werden], [Virtueller Port hat keine Bandbreitengrenze, Engpässe der echten UART-Verbindung zeigen sich nicht], [Aufzeichnung und Wiedergabe von Läufen erst in PREN2]),

@@ -192,6 +192,8 @@ Meilenstein 3 verlangt einen lauffähigen Simulator, der die Befehlserkennung un
 
 Der Simulator ist lauffähig, und dog-core läuft darin ohne Änderung, inklusive Objekt-, Gesten- und Spracherkennung. Die Durchläufe haben zwei Schwächen von dog-core aufgedeckt, die daraufhin behoben werden konnten: Der Zustand «searching» brach ursprünglich ab, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte (behoben durch Aussetzer-Überbrückung, aktive Kopfneigung und Wiederaufnahmesequenz, @kap-simulator-nutzen), und das vorgesehene Erkennungsmodell fand den Knochen auf dem Spielfeld kaum (behoben mit einem nachtrainierten Modell, @kap-test-knochenerkennung).
 
+Zwei Schwächen sind noch offen: Die Fundgeste entspricht noch nicht dem vorgesehenen Ablauf, und beim Zurückgehen prallt der Roboter auf den Knochen, weil er nicht zuerst rückwärts fährt. Der Befehl «Hier» wurde nicht geprüft, da er im aktuellen Stand noch nicht funktioniert; der Fokus lag bewusst auf «Such» (@tab-known-issues).
+
 #pagebreak()
 == Knochenerkennung mit nachtrainiertem Modell <kap-test-knochenerkennung>
 
