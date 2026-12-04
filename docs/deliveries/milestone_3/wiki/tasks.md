@@ -132,6 +132,13 @@ Elektronik und Energieversorgung
 - [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
 - [ ] **Prüfen:** Gewichtsabschätzung (Akku 630 g, 6 Servos 298 g) mit gewählten Komponenten abgleichen
 
+Mechanik: Räder (Abgleich mit Teams-Ordner, 04.12.2026)
+- [ ] **Fehlt:** Räder im Lösungskonzept beschreiben (@kap-basis-fortbewegung). Laut «Komponentenwahl_provisorisch.xlsx» (Stand 29.11.) sind 2 × Rad Ø80 mm und 2 × Omni-Rad Ø80 mm ausgewählt, beide selbst gedruckt. Der Bericht nennt weder Bauart noch Durchmesser, und welche Achse die zwei Fahrmotoren antreiben, steht nirgends
+- [ ] **Widerspruch:** Simulator (@kap-simulator im Lösungskonzept, Anhang «Robotermodell»): vorne angetriebene Räder mit Radius 20 mm (Rad des Beinprüfstands, Ø40 mm), hinten reibungsfreie Kugeln. Komponentenwahl: Ø80 mm, Omni-Räder statt Kugeln (Kugelrollen sind nicht ausgewählt). Modell anpassen oder im Text als Annahme kennzeichnen
+- [ ] **Widerspruch:** Gewichtsabschätzung (@tab-gewicht, Versuchsbericht Tabelle 2) rechnet mit 2 Fahrmotoren à 360 g (NFP-GW4058 mit Schneckengetriebe, 720 g). Bestellt und im Bericht beschrieben ist der L-förmige DCGM-3865 240 RPM (@tab-radmotor), laut Antrieb-Recherche ca. 177 g pro Stück. Beine damit rund 350 g leichter; Abschätzung mit Mechanik (Jan) nachführen
+- [ ] **Prüfen:** Im CAD-Gesamtmodell ist das Rad noch ein Platzhalter («Rad_Placeholder-et-01.prt», 27.11.). Bild und Masse des finalen Rads nachliefern, sobald es konstruiert ist
+- [ ] **Prüfen:** Pinbelegungstext (@kap-pinbelegung) «Antriebsmotoren der Beine» meint die Radmotoren? Wortlaut bei Verfassenden bestätigen
+
 Software
 - [ ] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
 - [ ] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen

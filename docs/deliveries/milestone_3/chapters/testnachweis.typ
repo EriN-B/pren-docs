@@ -474,6 +474,7 @@ Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@ta
   },
   caption: [Gewichtsabschätzung (Auszug)],
 ) <tab-gewicht>
+// TODO: Fahrmotoren 720 g = 2 × NFP-GW4058 (Schneckengetriebe); gewählt ist der DCGM-3865 (ca. 177 g/Stk.). Mit Jan klären.
 
 Für die Auslegung zählt der Körper aus Torso und Kopf mit rund 1.5 kg, den die Beine heben. Mit Sicherheitsfaktor 2 wurde der Antrieb auf 3 kg ausgelegt. Bei gleichmässiger Verteilung auf vier Beine und ohne Stossfaktor folgt daraus die Kraft, die ein Bein heben muss:
 
