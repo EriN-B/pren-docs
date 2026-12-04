@@ -127,7 +127,8 @@ Allgemein
 - [ ] **Fehlt:** Übersichtszeichnung bzw. Rendering aus dem CAD mit wichtigsten Dimensionen (Mechanik; CAD liegt nur als NX-.prt vor)
 - [ ] **Veraltet:** `Komponentenwahl_provisorisch.xlsx`: Pi Camera Module 3 als bestellt markiert (gewählt ist OV4689), Akku «6Ah» vs. Link 4 Ah
 - [x] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder) *(Entwurf PR 25: Lee/Jan prüfen Masse, Material ABS/PLA, Befestigung Radmotoren)*
-- [ ] **Fehlt:** Verbindungstext zum Systemdiagramm, Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» (in MS2 leer)
+- [x] **Fehlt:** Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» *(Vorteile-/Risiken-Boxen vorhanden, Stand 04.12.)*
+- [ ] **Fehlt:** Verbindungstext zum Systemdiagramm (Verfassende Elektronik)
 
 Elektronik und Energieversorgung
 - [x] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
@@ -181,7 +182,7 @@ Simulator (PR 19)
 - [ ] **Fehlt:** 3D-Druck-Menge ausweisen (Anforderung 5.03) und HSLU-Lagermaterial (50 %) im Budget kennzeichnen
 - [ ] **Widerspruch:** `PREN-Budget.xlsx` vs. Komponentenwahl: gekaufte «Räder und Lenkrolle» (gewählt: gedruckte Räder), «RGB-Kamera» CHF 20.78 (gewählt: OV4689)
 - [ ] **Fehlt:** Kunststück festlegen (Anforderung 2.09; im Konzept nicht beschrieben)
-- [ ] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19)
+- [x] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19) *(in @kap-offene-punkte, PR 25)*
 - [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
 
 ### 5/6 Quellen und Anhang
