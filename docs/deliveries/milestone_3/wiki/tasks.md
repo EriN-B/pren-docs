@@ -153,7 +153,10 @@ Simulator (PR 19)
 - [ ] **Fehlt:** Quelle für Whistle; Begründung, weshalb Picovoice Rhino nicht getestet wurde
 - [ ] **Prüfen:** Spracherkennung «Unterscheidung eigenständiger Befehle muss verbessert werden» – mit Software.docx (Reaktion auf exaktes Zwischenergebnis) noch aktuell?
 - [ ] **Veraltet:** Rechenauslastung (@kap-test-cpu) rechnet mit YOLOE-26n; nachtrainiertes Modell auf dem Pi 4 messen (Inferenzzeit, CPU) (PR 18)
-- [ ] **Prüfen (PR 18):** Kennzahlen stammen aus «sim-real-2», Prüfstand lief «sim-real-final» – derselbe Lauf? Reale Bilder mit sim-real-final nochmals messen; Bilder pro Distanz-/Winkelfeld prüfen
+- [ ] **Prüfen (PR 18):** Bestätigen, dass «sim-real-final» (Prüfstand Lauf 4) der exportierte best.pt aus «sim-real-2» ist
+- [ ] **Widerspruch (PR 18):** Konfusionsmatrix, Spalte «background» (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt) passt nicht zur Precision 0.983 (vermutlich tiefere Konfidenzschwelle bei Ultralytics). Klären, bevor sie im Text erwähnt wird
+- [ ] **Veraltet (PR 18):** Messung auf realen Bildern (Tabelle «Erkennungsrate auf 76 realen Bildern») mit sim-real-final wiederholen
+- [ ] **Prüfen (PR 18):** Anzahl Bilder pro Feld im Prüfstand-Farbfeld prüfen (Randfelder evtl. nur wenige Bilder)
 - [ ] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP
 - [ ] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
 - [ ] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang
@@ -174,9 +177,10 @@ Simulator (PR 19)
 
 ### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)
 - [ ] Neu aus PR 20: Blockschaltbild Energie, Zustandsdiagramm (Übersicht und UML), Kinematik-Skizze, Federwaage- und Oszilloskop-Foto, Handskizzen Testaufbau Servo und DC-Motor (in der DC-Motor-Skizze ist GP16 doppelt beschriftet)
-- [ ] Aus PR 18/19: Ultralytics-Ausgabe «val_batch0_pred.jpg», Simulator-Grafiken
+- [ ] Aus PR 18/19: Ultralytics-Grafiken (training-*.png, «val_batch0_pred.jpg») ggf. im Diagrammstil neu zeichnen, Simulator-Grafiken
 
 ### Erledigt
 - [x] Versuchsbericht: Strom beim Aufstehen und Messmittel geklärt, 36 % / 1.64 Nm korrigiert (Fassung vom 02.12., PR 20)
 - [x] Übernommene Texte: Wortlaut beibehalten, Rechtschreib- und Grammatikfehler korrigiert (PR 20)
 - [x] Datenschutz-Kapitel gefüllt (PR 20)
+- [x] Trainingsparameter (args.yaml) und 909 gerenderte Bilder (= datasets/sim-1000) bestätigt (PR 18)
