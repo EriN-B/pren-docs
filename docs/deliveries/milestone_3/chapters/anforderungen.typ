@@ -11,7 +11,7 @@
 // │ (24.10.2026, dort als 1.12). Nummerierung folgt dem Bericht, nicht dem Word.
 // └ TODO: Anforderungsliste.docx im Teams-Ordner an die Nummerierung des Berichts angleichen.
 
-Die Anforderungsliste wurde in Meilenstein 1 auf Grundlage der Aufgabenstellung @aufgabe erarbeitet und seither nachgeführt. Gegenüber Meilenstein 1 wurden die Rückmeldungen der Betreuung umgesetzt (doppelt erfasste Gesten- und Sprachbefehle entfernt, Zeitvorgaben aufgeteilt, Geschwindigkeit als Mindestanforderung, siehe @tab-rueckmeldungen). Neu aufgenommen wurde das akustische Signal am Ende der Suche (1.13), das die Aufgabenstellung für die sitzende Endposition im Startfeld verlangt.
+Die Anforderungsliste wurde in Meilenstein 1 auf Grundlage der Aufgabenstellung @aufgabe erarbeitet und seither nachgeführt. Gegenüber Meilenstein 1 wurden die Rückmeldungen der Betreuung umgesetzt (doppelt erfasste Gesten- und Sprachbefehle entfernt, Zeitvorgaben aufgeteilt, Geschwindigkeit als Mindestanforderung). Neu aufgenommen wurde das akustische Signal am Ende der Suche (1.13), das die Aufgabenstellung für die sitzende Endposition im Startfeld verlangt.
 
 Die Liste ist in sechs Themengebiete gegliedert: das Gerät selbst, den Wettbewerb, das Budget, Datenschutz und gesellschaftliche Aspekte, Material und Maschinennutzung sowie die Simulation. Jede Anforderung ist einer der folgenden Kategorien zugeordnet:
 
@@ -19,7 +19,7 @@ Die Liste ist in sechs Themengebiete gegliedert: das Gerät selbst, den Wettbewe
 - *M – Mindestanforderung:* muss mindestens im angegebenen Umfang erfüllt werden.
 - *W – Wunsch:* soll nach Möglichkeit berücksichtigt werden.
 
-Zusätzlich ist pro Anforderung festgehalten, welche Fachrichtung für deren Umsetzung verantwortlich ist (M = Maschinentechnik, Et = Elektrotechnik, I = Informatik). Die vollständige Anforderungsliste zeigt @tab-anforderungen. Wie weit das Konzept die Anforderungen erfüllt, ist in @kap-kosten zusammengefasst.
+Zusätzlich ist pro Anforderung festgehalten, welche Fachrichtung für deren Umsetzung verantwortlich ist (M = Maschinentechnik, Et = Elektrotechnik, I = Informatik). Die vollständige Anforderungsliste zeigt @tab-anforderungen.
 
 #[
   // Gruppenzeile über alle Spalten

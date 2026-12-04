@@ -99,7 +99,8 @@ Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden g
 
 - *UART0 (GPIO14 TX, Pin 8 / GPIO15 RX, Pin 10):* Verbindung zum Pico (UART1, GP4 / GP5), TX und RX gekreuzt, GND gemeinsam.
 - *LED-Matrix (I2C1, GPIO2 SDA, Pin 3 / GPIO3 SCL, Pin 5)*
-- *USB:* Kamera (Waveshare OV4689 4MP USB-Kamera @waveshare-ov4689), Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen (3 von 4 USB-Ports belegt).
+- *CSI (Kameraanschluss):* Raspberry Pi Camera Module 3 @rpi-camera-module-3 über CSI-Flachbandkabel.
+- *USB:* Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen (2 von 4 USB-Ports belegt).
 
 == Softwarearchitektur Simulator <kap-anhang-simulator>
 
@@ -288,6 +289,228 @@ Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klass
   caption: [Konfusionsmatrix, absolut (links) und normiert pro tatsächlicher Klasse (rechts); Zeilen: Vorhersage, Spalten: tatsächliche Klasse],
 ) <fig-training-konfusion>
 
+== Projektplan <kap-anhang-projektplan>
+
+// Aus «Planung/Projektplan_v1.xlsx» (Teams-Ordner, Stand 04.12.2026), Feedback MS3: Excel-Tabellen in den Anhang.
+// Wochen mit Eintrag «x» als Balken, Bezeichnungen übernommen (nur Rechtschreibung korrigiert).
+
+@tab-projektplan zeigt den Projektplan von PREN1 über die Semesterwochen (SW) 1 bis 14. Die Sprints und der Soll-Ist-Vergleich sind in @kap-iterationen beschrieben.
+
+#[
+  #set page(flipped: true)
+  #show figure: set block(breakable: true)
+  #let bar = table.cell(fill: rgb("#1f2937").lighten(45%))[]
+  #let ms = table.cell(align: center)[#text(fill: rgb("#b45309"), size: 8pt)[◆]]
+  #figure(
+    {
+      set text(size: 6.8pt)
+      set par(justify: false, leading: 0.4em)
+      set table.cell(breakable: false)
+      table(
+        columns: (auto, 1fr) + (0.62cm,) * 14,
+        inset: (x: 3pt, y: 2.6pt),
+        stroke: (_, y) => if y == 0 { (bottom: 0.8pt + rgb("#1f2937")) } else { (bottom: 0.3pt + luma(225)) },
+        align: (x, _) => if x < 2 { left + horizon } else { center + horizon },
+        table.header([Nr.], [Aufgabe (verantwortlich)], ..range(1, 15).map(i => [#i])),
+      table.cell(colspan: 16, fill: luma(225))[*1 Projektplanung- und Recherchephase*],
+      table.cell(fill: luma(240))[1.1], table.cell(fill: luma(240))[*Sprint 1: Projektplanung*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [1.1.1], [Arbeitsbereiche/Organigramm #text(fill: luma(110))[(Eric)]], bar, bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.1.2], [Skizzierung/Modell der Aufgabenstellung #text(fill: luma(110))[(Samuel)]], [], [], bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.1.3], [Anforderungsliste #text(fill: luma(110))[(Eric)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.1.4], [Funktionszerlegung #text(fill: luma(110))[(Team)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      table.cell(fill: luma(240))[1.2], table.cell(fill: luma(240))[*Sprint 2: Technologierecherche nach Funktionszerlegung*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [1.2.01], [Energie #text(fill: luma(110))[(Eric)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.02], [Rechenplattform #text(fill: luma(110))[(Erin, Cédric)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.03], [Steuerung #text(fill: luma(110))[(Eric, Samuel)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.04], [Fortbewegung #text(fill: luma(110))[(Lee, Erin, Samuel, Jan)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.05], [Simulator #text(fill: luma(110))[(Cédric, Erin)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.06], [Navigation #text(fill: luma(110))[(Cédric, Erin)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.07], [Reaktion/Emotion #text(fill: luma(110))[(Eric, Jan, Lee)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.08], [Sprachsteuerung #text(fill: luma(110))[(Samuel, Cédric)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.09], [Objekterkennung #text(fill: luma(110))[(Cédric, Erin)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.10], [Kommunikationsschnittstelle #text(fill: luma(110))[(Eric, Samuel)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.2.11], [Material/Design #text(fill: luma(110))[(Lee, Jan)]], [], bar, bar, [], [], [], [], [], [], [], [], [], [], [],
+      [1.3], [Abgabe der Datei Meilenstein 1 (18:00 Uhr) #text(fill: luma(110))[(Erin)]], [], [], bar, [], [], [], [], [], [], [], [], [], [], [],
+      table.cell(colspan: 2)[_Meilenstein 1 (02.10.2026): Projektplanung (Risiken, Modell Aufgabenstellung, Anforderungsliste, Tech-Recherche)_], [], [], ms, [], [], [], [], [], [], [], [], [], [], [],
+      table.cell(colspan: 16, fill: luma(225))[*2 Evaluations- und Lösungsfindungsphase*],
+      table.cell(fill: luma(240))[2.1], table.cell(fill: luma(240))[*Sprint 3: Evaluation der Lösungsansätze*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], bar, bar, bar, bar, table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [2.1.01], [Energie #text(fill: luma(110))[(Eric, Samuel)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.02], [Rechenplattform #text(fill: luma(110))[(Cédric, Erin)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.03], [Steuerung #text(fill: luma(110))[(Eric, Samuel)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.04], [Fortbewegung #text(fill: luma(110))[(Jan, Lee)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.05], [Simulator #text(fill: luma(110))[(Cédric, Erin)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.06], [Navigation #text(fill: luma(110))[(Cédric, Erin, Eric, Samuel)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.07], [Reaktion/Emotion #text(fill: luma(110))[(Eric, Samuel)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.08], [Sprachsteuerung #text(fill: luma(110))[(Cédric, Erin)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.09], [Objekterkennung #text(fill: luma(110))[(Cédric, Erin)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.10], [Kommunikationsschnittstelle #text(fill: luma(110))[(Eric, Samuel)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      [2.1.11], [Material/Design #text(fill: luma(110))[(Jan, Lee)]], [], [], bar, bar, bar, bar, [], [], [], [], [], [], [], [],
+      table.cell(fill: luma(240))[2.2], table.cell(fill: luma(240))[*Sprint 4: Auswahl Lösungsvarianten*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [2.2.1], [Morphologischer Kasten #text(fill: luma(110))[(Eric)]], [], [], [], [], bar, bar, bar, [], [], [], [], [], [], [],
+      [2.2.2], [Nutzwertanalyse #text(fill: luma(110))[(offen)]], [], [], [], [], bar, bar, bar, [], [], [], [], [], [], [],
+      [2.2.3], [Risikoanalyse #text(fill: luma(110))[(Team)]], [], [], bar, bar, bar, bar, bar, [], [], [], [], [], [], [],
+      [2.3], [Abgabe der Datei Meilenstein 2 (18:00 Uhr) #text(fill: luma(110))[(Erin)]], [], [], [], [], [], [], bar, [], [], [], [], [], [], [],
+      table.cell(colspan: 2)[_Meilenstein 2 (30.10.2026): Evaluation Lösungsfindung (Anforderungsliste, Lösungsvarianten, Nutzwertanalyse, Risikoanalyse)_], [], [], [], [], [], [], ms, [], [], [], [], [], [], [],
+      table.cell(colspan: 16, fill: luma(225))[*3 Konzeptionierungsphase*],
+      table.cell(fill: luma(240))[3.1], table.cell(fill: luma(240))[*Sprint 5: Komponentenauswahl, Tests, erste Bestellung*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [3.1.1], [Testaufbau Beinkonstruktion mit Servomotor #text(fill: luma(110))[(Jan, Lee)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.2], [Servomotor Bein Auswahl und bestellen #text(fill: luma(110))[(Jan, Lee)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.3], [Ansteuerung Test Servomotor mit Pico testen #text(fill: luma(110))[(Samuel)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.4], [Komponentenauswahl Fortbewegung (Antrieb) #text(fill: luma(110))[(Eric, Samuel)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.5], [Energieversorgung Konzept (Blockschaltbild) #text(fill: luma(110))[(Eric)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.6], [Komponentenauswahl Reaktion/Emotion und Sprachsteuerung #text(fill: luma(110))[(Eric, Samuel)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.7], [Mikrofon, Servo und Motoren bestellen #text(fill: luma(110))[(CFO)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.8], [Simulator Setup #text(fill: luma(110))[(Erin)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.9], [Provisorische Komponentenliste mit Kosten zusammenstellen #text(fill: luma(110))[(Team, CFO)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.10], [Softwarekonzept ausarbeiten #text(fill: luma(110))[(Cédric, Erin, Samuel, Eric)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.11], [Ultraschallsensor testen #text(fill: luma(110))[(Eric)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.12], [Logik Roboter ausarbeiten #text(fill: luma(110))[(Cédric)]], [], [], [], [], [], [], [], bar, bar, [], [], [], [], [],
+      [3.1.13], [Systemdiagramm erstellen #text(fill: luma(110))[(Eric)]], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+      table.cell(fill: luma(240))[3.2], table.cell(fill: luma(240))[*Sprint 6: Hardware Tests, Software tests, Simulation*], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], table.cell(fill: luma(240))[], bar, bar, bar, table.cell(fill: luma(240))[], table.cell(fill: luma(240))[],
+      [3.2.1], [Dokumentation vervollständigen (Ziel: 80 % bis Meilenstein 3) #text(fill: luma(110))[(Team)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.2], [Testaufbau Beinkonstruktion mit Servomotor fertigstellen #text(fill: luma(110))[(Jan, Lee)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.3], [Ansteuerung Radmotoren implementieren #text(fill: luma(110))[(Samuel)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.4], [Stromverbrauch Motoren, Servos messen #text(fill: luma(110))[(Samuel, Eric)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.5], [Akku und Energieversorgung dimensionieren #text(fill: luma(110))[(Eric)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.6], [Design, Aufbau, Material, Komponenten finalisieren #text(fill: luma(110))[(Jan, Lee)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.7], [UART-Protokoll festlegen #text(fill: luma(110))[(Samuel, Cédric)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.8], [Schema zeichnen, PCB Buck-Converter #text(fill: luma(110))[(Eric, Samuel)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.9], [Softwaretest im Simulator: Navigation #text(fill: luma(110))[(Cédric, Erin)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.10], [Softwaretest im Simulator: Objekterkennung, Gestenerkennung #text(fill: luma(110))[(Cédric, Erin)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.11], [Gesamtkonzept für die Freigabe zusammenführen (Simulation, Doku) #text(fill: luma(110))[(Team)]], [], [], [], [], [], [], [], [], [], bar, bar, bar, [], [],
+      [3.2.12], [Abgabe der Datei Meilenstein 3 (18:00 Uhr) #text(fill: luma(110))[(Erin)]], [], [], [], [], [], [], [], [], [], [], [], bar, [], [],
+      table.cell(colspan: 2)[_Meilenstein 3 (04.12.2026): Freigabe Gesamtkonzept (Simulation, Doku 80%)_], [], [], [], [], [], [], [], [], [], [], [], ms, [], [],
+      table.cell(colspan: 16, fill: luma(225))[*4 Schlussphase PREN1*],
+      [4.1.1], [Dokumentation fertigstellen #text(fill: luma(110))[(Erin)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      [4.1.2], [Präsentation vorbereiten #text(fill: luma(110))[(alle)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      [4.1.3], [Weiterarbeit: Schema zeichnen, PCB Buck-Converter #text(fill: luma(110))[(Eric, Samuel)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      [4.1.4], [Weiterarbeit: Software Microcontroller #text(fill: luma(110))[(Eric, Samuel)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      [4.1.5], [Weiterarbeit: CAD-Modell Roboterhund #text(fill: luma(110))[(Jan, Lee)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      [4.1.6], [Weiterarbeit: Software #text(fill: luma(110))[(Erin, Cédric)]], [], [], [], [], [], [], [], [], [], [], [], [], bar, bar,
+      table.cell(colspan: 2)[_Abgabe Schlussbericht (08.01.2027): Dokumentation_], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+      )
+    },
+    caption: [Projektplan PREN1 (Spalten: Semesterwochen 1–14, ◆ Meilenstein)],
+  ) <tab-projektplan>
+]
+
+== Gewichtsabschätzung <kap-anhang-gewicht>
+
+// Aus «Komponenten_datasheets/Abschätzung Gewicht.xlsx» (Teams-Ordner, Stand 04.12.2026), Werte unverändert.
+// TODO: Fahrmotoren: Die Abschätzung zählt noch 2 × NFP-GW4058 (Schneckengetriebe, je 360 g); gewählt ist der
+//       DCGM-3865 (@tab-radmotor). Mit der Mechanik nachführen.
+
+Die Gewichtsabschätzung (@tab-gewicht-anhang) ist die Grundlage für die Auslegung des Beinantriebs (@kap-test-bein-ausgangslage). Die Massen der Komponenten stammen aus Datenblättern und Webshop-Angaben; die gedruckte Struktur ist geschätzt.
+
+#[
+  #show figure: set block(breakable: true)
+  #figure(
+    {
+      set text(size: 8.5pt)
+      set par(justify: false)
+      set table.cell(breakable: false)
+      table(
+        columns: (auto, 1fr, auto, auto, auto),
+        align: (x, _) => if x >= 2 { right + top } else { left + top },
+        table.header([Komponente], [Produkt], [Menge], [Masse (g)], [Total (g)]),
+        table.cell(colspan: 5, fill: luma(235))[*Kopf*],
+        [Kamera-Modul], [Raspberry Pi Camera Module 3, Weitwinkel 120°], [1], [13], [13],
+        [LED-Matrix], [Adafruit Mini 8×8 White LED Matrix with Backpack], [2], [23.4], [46.8],
+        [Ultraschallsensor], [RCWL-1601], [1], [10], [10],
+        [Mikrofon], [Mini USB Microphone], [1], [2.2], [2.2],
+        [Struktur], [3D-Druck (geschätzt)], [1], [100], [100],
+        table.cell(colspan: 4)[*Summe Kopf*], [*172*],
+        table.cell(colspan: 5, fill: luma(235))[*Torso*],
+        [Akku], [LiFePO4-Akku mit BMS], [1], [400], [400],
+        [Akkuüberwachung], [INA228 Stromsensor-Modul], [1], [10], [10],
+        [Shunt-Widerstand], [PSR400ITQFJ2L00], [1], [0.2], [0.2],
+        [Wandler 12 V/5 V], [SBC-Buck02], [1], [17], [17],
+        [Servomotor Beine], [Digital Servo 946R MG], [4], [55], [220],
+        [Servomotor Kopf], [Modelcraft RS 2], [1], [39], [39],
+        [Servomotor Schwanz], [provisorisch], [1], [39], [39],
+        [Mikrocontroller], [Raspberry Pi Pico 2], [1], [4], [4],
+        [Rechenplattform], [Raspberry Pi 4], [1], [64], [64],
+        [IMU], [MPU-6050], [1], [2], [2],
+        [Struktur], [3D-Druck (geschätzt)], [1], [300], [300],
+        table.cell(colspan: 4)[*Summe Torso*], [*1095*],
+        table.cell(colspan: 4)[*Körper (Torso + Kopf)*], [*1267*],
+        table.cell(colspan: 5, fill: luma(235))[*Beine*],
+        [Fahrmotoren], [NFP-GW4058-3162-EN-1280, 12 V, mit Encoder], [2], [360], [720],
+        [Struktur], [3D-Druck (geschätzt)], [4], [50], [200],
+        table.cell(colspan: 4)[*Summe Beine*], [*920*],
+        table.cell(colspan: 4)[*Gesamtmasse*], [*2187*],
+      )
+    },
+    caption: [Gewichtsabschätzung (Stand 04.12.2026)],
+  ) <tab-gewicht-anhang>
+]
+
+== Komponentenwahl <kap-anhang-komponentenwahl>
+
+// Aus «Komponenten_datasheets/Komponentenwahl_provisorisch.xlsx» (Teams-Ordner, Stand 29.11.2026).
+// Stand gemäss Farbmarkierung im Excel (bestellt / erhalten / ausgewählt), ohne Markierung = Alternative.
+// Kamera: Excel markiert Camera Module 3 Standard 75° als bestellt (Feedback MS3, 04.12.2026).
+// TODO: Excel nennt beim Akku «6Ah», der Link führt auf den 4-Ah-Akku (@tab-akku). Motortreiber: Excel L298N,
+//       Testbericht DRI0002 – klären.
+
+@tab-komponentenwahl zeigt die provisorische Komponentenwahl mit Preisen, aus der die Komponentenliste (@tab-komponenten) hervorgeht. Nicht markierte Positionen sind geprüfte Alternativen.
+
+#[
+  #show figure: set block(breakable: true)
+  #figure(
+    {
+      set text(size: 7.8pt)
+      set par(justify: false, leading: 0.45em)
+      set table.cell(breakable: false)
+      table(
+        columns: (auto, 1.5fr, 1fr, auto, auto, auto),
+        inset: (x: 5pt, y: 4pt),
+        align: (x, _) => if x == 3 or x == 4 { right + top } else { left + top },
+        table.header([Funktion], [Komponente], [Daten], [Anz.], [CHF/Stk.], [Stand]),
+        [Akku], [LiFePO4-Akku mit BMS (EREMIT 12 V 4 Ah)], [12.8 V, 4 Ah], [1], [59.90], [ausgewählt],
+        [Akkuüberwachung], [INA228 Stromsensor-Modul], [I2C, 20 bit], [1], [14.95], [ausgewählt],
+        [], [INA228 Stromsensor-IC], [I2C, 20 bit], [1], [4.28], [Alternative],
+        [], [Shunt PSR400ITQFJ2L00], [2 mΩ, 6 W], [1], [2.16], [ausgewählt],
+        [Wandler 12 V/5 V], [Joy-IT SBC-Buck02], [9–35 V auf 5 V], [1], [8.35], [erhalten],
+        [Wandler 12 V/7.2 V], [Eigenes Design mit MP8770], [8–17 V auf 7.2 V, max. 8 A je PCB], [2], [ca. 8.–], [ausgewählt],
+        [Radantrieb], [DC-Motor mit Encoder, Schneckengetriebe NFP-GW4058], [165 min#super[−1], 0.8 Nm, 2 A], [2], [30.00], [Alternative],
+        [], [DC-Motor mit Encoder, L-Getriebe 240 RPM (DCGM-3865)], [230 min#super[−1], 0.4 Nm, 1 A], [2], [15.00], [bestellt],
+        [Motortreiber], [2A Dual Motor Controller (L298N)], [2 A], [1], [14.90], [bestellt],
+        [Räder], [Reely 1:10 Kompletträder (Set à 4)], [Ø 65 mm], [4], [10.95], [Alternative],
+        [], [Mecanum-Räder (Set à 4)], [Ø 60 mm], [4], [9.58], [Alternative],
+        [], [Omni-Rad Aluminium], [Ø 60 mm], [4], [12.79], [Alternative],
+        [], [Reifen 1/14 Flat Track (Set à 4)], [Ø 60 mm], [1], [2.57], [Alternative],
+        [], [Kugelrolle GVSS M5 (Set à 10)], [max. 10 kg], [1], [10.82], [Alternative],
+        [], [Kugelrolle COHEALI CY-25D (Set à 4)], [464 g pro Set], [1], [21.41], [Alternative],
+        [], [Omni-Rad, selbst gedruckt], [Ø 80 mm], [2], [–], [ausgewählt],
+        [], [Rad, selbst gedruckt], [Ø 80 mm], [2], [–], [ausgewählt],
+        [Kamera], [Raspberry Pi Camera Module 3, Standard 75°], [Full HD, Autofokus], [1], [28.00], [bestellt],
+        [], [Raspberry Pi Camera Module 3, Weitwinkel 120°], [Full HD, Autofokus], [1], [36.00], [Alternative],
+        [], [5MP Camera for Raspberry Pi], [5 MP], [1], [5.90], [Alternative],
+        [], [USB-Kamera mit Mikrofon (DFRobot FIT0729)], [8 MP], [1], [33.00], [Alternative],
+        [Mikrofon], [Mini USB Microphone (Adafruit 3367)], [treiberlos], [1], [4.80], [bestellt],
+        [], [USB Mini-Mikrofon (Berrybase)], [treiberlos], [1], [3.00], [Alternative],
+        [], [Mini USB PC Mikrofon], [treiberlos], [1], [8.00], [Alternative],
+        [Lautsprecher], [Externer USB-Mini-Lautsprecher (Berrybase)], [5 V, 2 × 0.5 W], [1], [6.80], [ausgewählt],
+        [], [Mini External USB Stereo Speaker], [5 V, 2 × 0.5 W], [1], [21.90], [Alternative],
+        [], [Mini-USB-Lautsprecher (Kubii)], [5 V, 2 × 0.5 W], [1], [13.00], [ausgewählt],
+        [Beine], [Digital Servo 946R MG], [1.52 Nm, 7.2 V], [4], [9.50], [bestellt],
+        [Kopf], [Digital Servo 946R MG], [1.52 Nm, 7.2 V], [1], [9.50], [ausgewählt],
+        [Schwanz], [Servo Micro SG90], [0.25 Nm, 3–6 V], [1], [5.50], [ausgewählt],
+        [Anzeige], [Adafruit Mini 8×8 White LED Matrix with Backpack], [I2C, 3.3/5 V], [2], [10.87], [bestellt],
+        [Distanz], [Ultraschallsensor RCWL-1601], [3–5 V, 2–450 cm], [1], [3.00], [erhalten],
+        [Mikrocontroller], [Raspberry Pi Pico 2], [RP2350, Cortex-M33], [1], [4.25], [bestellt],
+        [Rechenplattform], [Raspberry Pi 4], [–], [1], [–], [erhalten],
+        [IMU (optional)], [MPU-6050], [I2C, 3.3/5 V], [1], [10.90], [Alternative],
+        [Bedienung], [Taster], [–], [1], [–], [erhalten],
+        [], [Hauptschalter (Kfz-Wippschalter)], [12 V, 20 A], [1], [3.80], [ausgewählt],
+        [], [Not-Aus-Schalter], [3 A, 1 × NC], [1], [7.50], [ausgewählt],
+      )
+    },
+    caption: [Provisorische Komponentenwahl mit Preisen (Stand 29.11.2026)],
+  ) <tab-komponentenwahl>
+]
+
 == Testprotokolle <kap-anhang-testprotokolle>
 
 // TODO: Testprotokolle als Dateien in den elektronischen Anhang (ZIP) legen und hier auflisten:
@@ -320,6 +543,7 @@ Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klass
       table.header([Begriff / Abkürzung], [Erklärung]),
       [*ADC*], [Analog-Digital-Wandler (Analog-to-Digital Converter) zum Einlesen analoger Spannungen am Mikrocontroller.],
       [*BMS*], [Batteriemanagementsystem; schützt Akkuzellen vor Überstrom, Kurzschluss, Über- und Unterspannung.],
+      [*CSI*], [Camera Serial Interface; serielle Kameraschnittstelle des Raspberry Pi, an die das Kameramodul über ein Flachbandkabel angeschlossen wird.],
       [*FOV*], [Sichtfeld (Field of View) einer Kamera, angegeben als diagonaler oder horizontaler Öffnungswinkel in Grad.],
       [*I²C*], [Serieller Zweidraht-Datenbus (Inter-Integrated Circuit) für Sensoren und Peripherie über kurze Distanzen.],
       [*IMU*], [Inertiale Messeinheit (Inertial Measurement Unit); erfasst Beschleunigung und Drehrate.],
@@ -334,7 +558,6 @@ Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche tatsächliche Klass
       [*Rerun*], [Open-Source-Werkzeug zur zeitlich synchronisierten Aufzeichnung und Wiedergabe multimodaler Datenströme (Kamera, Sensoren, Zustände) @rerun.],
       [*SLAM / V-SLAM*], [Simultaneous Localization and Mapping @slam-durrant-whyte; gleichzeitige Kartierung und Selbstlokalisierung, bei V-SLAM (Visual SLAM) ausschliesslich über Kamerabilder @vslam-taketomi.],
       [*UART*], [Universal Asynchronous Receiver/Transmitter; asynchrone serielle Schnittstelle zwischen Raspberry Pi und Pico.],
-      [*UVC*], [USB Video Class; standardisiertes USB-Protokoll für treiberlosen Plug-and-Play-Betrieb von USB-Kameras.],
       [*Vosk*], [Offline-Spracherkennungsbibliothek für lokale Sprache-zu-Text-Umwandlung ohne Cloud-Verbindung @vosk.],
       [*YOLO / YOLOE*], [You Only Look Once; Familie schneller Objekterkennungsmodelle (YOLO26n @ultralytics-yolo26, Open-Vocabulary-Variante YOLOE-26n @ultralytics-yoloe).],
     )
