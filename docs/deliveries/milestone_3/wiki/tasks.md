@@ -84,8 +84,8 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 
 ### Entscheide im Team
 - [x] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung) *(Entscheid 04.12.: Raspberry Pi 4 ist fix; Pi 5 nur als Rückfalloption im Risikomanagement)*
-- [ ] **Hauptschalter:** ADC oder Hilfskontakt (Pinbelegung, Energieversorgung)
-- [ ] **Akkuüberwachung:** Stromsensor INA228 oder nur Spannungsmessung (beide Varianten im Energie-Text, Stromsensor in der Pinbelegung optional)
+- [x] **Hauptschalter:** ADC oder Hilfskontakt (Pinbelegung, Energieversorgung) *(Antwort Team 04.12.: Entscheid ADC oder GPIO in PREN2, Hardware für beides ausgelegt; Text Energieversorgung nachgeführt)*
+- [x] **Akkuüberwachung:** Stromsensor INA228 oder nur Spannungsmessung (beide Varianten im Energie-Text, Stromsensor in der Pinbelegung optional) *(Antwort Team 04.12.: Hardware für beide Varianten wird verbaut, Entscheid in PREN2; Energie-Text und Komponentenliste nachgeführt)*
 - [ ] **Bedeutung der Risikostufen 1–4** definieren (`projektmanagement.typ`, @tab-risiko-skala)
 
 ### 1 Zusammenfassung, 2 Einleitung
@@ -96,7 +96,7 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 - [x] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist), Projektsupport (Tools, Repositories) *(Entwurf PR 25, 04.12.: bitte prüfen)*
 - [ ] **Fehlt:** Ist-Zeiten Sprint 6 in `Sprintplanung_v1.xlsx` nachtragen (erst 4 von 12 Aufgaben erfasst), dann @tab-sprints nachführen
 - [ ] **Fehlt:** Findings aus Review und Retrospektive pro Sprint (in den Unterlagen nicht festgehalten, Input Team)
-- [ ] **Prüfen:** Einsatz von KI-Werkzeugen (Code, Dokumentation) im Bericht offenlegen? Entscheid Team (`projektmanagement.typ` @kap-projektsupport)
+- [x] **Prüfen:** Einsatz von KI-Werkzeugen (Code, Dokumentation) im Bericht offenlegen? Entscheid Team (`projektmanagement.typ` @kap-projektsupport) *(Feedback MS3: KI-Verzeichnis nach dem Quellenverzeichnis ergänzt (`ki-verzeichnis.typ`); Team ergänzt weitere Werkzeuge)*
 - [ ] **Prüfen:** Rollen seit MS1 geändert? (z. B. Verantwortung Simulator, Testnachweis)
 - [x] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1) *(Entwurf PR 25, 04.12.: bitte prüfen)*
 - [ ] **Prüfen:** Risikobewertungen nach den Tests von Sprint 6 neu beurteilen (R13/R23, R17/R18, R19); seit MS2 unverändert
@@ -114,7 +114,7 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 
 ### 3.4 Lösungsfindung und Bewertung
 - [ ] **Prüfen:** Parameter des morphologischen Kastens entsprechen 1:1 der Funktionszerlegung? (17 Parameter mit Unterparametern)
-- [ ] **Widerspruch:** Navigation der gemeinsamen Basis setzt Rad-Encoder voraus – für Variante «Schnell» klären
+- [x] **Widerspruch:** Navigation der gemeinsamen Basis setzt Rad-Encoder voraus – für Variante «Schnell» klären *(Antwort Team 04.12.: Bei «Schnell» lag der Fokus auf der Geschwindigkeit, die übrigen Teile wurden vernachlässigt; Satz in der Variante ergänzt)*
 - [ ] **Fehlt:** Akkuüberwachung «Stabiles System» im Word nicht beschrieben
 - [ ] **Prüfen:** Gewichtung Reaktion/Emotion (1.3 %), Bewertung «Stabiles System» mit Piezo-Buzzer (Word nachführen)
 - [x] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-zustandsablauf im Lösungskonzept)
@@ -124,17 +124,17 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 ### 3.5 Lösungskonzept
 Allgemein
 - [x] **Fehlt:** Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste *(Entwurf PR 25, 04.12.: bitte prüfen)*
-- [ ] **Fehlt:** Übersichtszeichnung bzw. Rendering aus dem CAD mit wichtigsten Dimensionen (Mechanik; CAD liegt nur als NX-.prt vor)
-- [ ] **Veraltet:** `Komponentenwahl_provisorisch.xlsx`: Pi Camera Module 3 als bestellt markiert (gewählt ist OV4689), Akku «6Ah» vs. Link 4 Ah
+- [x] **Fehlt:** Übersichtszeichnung bzw. Rendering aus dem CAD mit wichtigsten Dimensionen (Mechanik; CAD liegt nur als NX-.prt vor) *(Rendering aus dem CAD als Titelbild eingefügt (Feedback MS3); Masszeichnung weiterhin offen)*
+- [x] **Veraltet:** `Komponentenwahl_provisorisch.xlsx`: Pi Camera Module 3 als bestellt markiert (gewählt ist OV4689), Akku «6Ah» vs. Link 4 Ah *(Feedback MS3: Camera Module 3 ist richtig, Bericht angepasst; Akku 6 Ah vs. 4 Ah bleibt im Excel zu korrigieren)*
 - [x] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder) *(Entwurf PR 25: Lee/Jan prüfen Masse, Material ABS/PLA, Befestigung Radmotoren)*
 - [x] **Fehlt:** Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» *(Vorteile-/Risiken-Boxen vorhanden, Stand 04.12.)*
 - [ ] **Fehlt:** Verbindungstext zum Systemdiagramm (Verfassende Elektronik)
 
 Elektronik und Energieversorgung
 - [x] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
-- [ ] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen
+- [x] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen *(Antwort Team 04.12.: Wandler muss 12 A aushalten (> 12 A), 1 oder 2 PCBs wird in PREN2 entschieden)*
 - [x] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung) *(PR 26: USB-Lautsprecher vereinheitlicht)*
-- [ ] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19)
+- [x] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19) *(Antwort Team 04.12.: vorne unten an der Grundplatte, muss noch nicht in die Doku)*
 - [x] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
 - [x] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
 - [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
@@ -184,8 +184,8 @@ Known Issues Simulator (Erin, 04.12.2026)
 - [ ] **Veraltet (PR 18):** Messung auf realen Bildern (Tabelle «Erkennungsrate auf 76 realen Bildern») mit sim-real-final wiederholen
 - [ ] **Prüfen (PR 18):** Anzahl Bilder pro Feld im Prüfstand-Farbfeld prüfen (Randfelder evtl. nur wenige Bilder)
 - [x] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP *(getestet und bestanden, am 04.12. eingetragen)*
-- [ ] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
-- [ ] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang
+- [x] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten *(Abgeglichen mit der aktuellen Fassung im Abgabeordner, 04.12.: Wortlaut identisch)*
+- [x] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang *(Feedback MS3: im Anhang @tab-gewicht-anhang, Stand Excel 04.12.)*
 
 ### 3.4 Aufgabenstellung (Datenschutz, Nachhaltigkeit)
 - [ ] **Prüfen:** Datenschutz (PR 20): Trainingsdaten mit Personen (Klasse «person», reale Bilder) – Einverständnis vorhanden?
@@ -244,3 +244,30 @@ Positiv vermerkt (Häkchen, nichts zu tun): Einleitung (S. 1), Soll-Ist-Vergleic
 | 5.1 Paarweiser Vergleich, S. 20 (@tab-paarweiser-vergleich) | «Bold»: Spalte mit den Kürzeln (Fb, De, An …) fett setzen, damit Zeilen- und Spaltenköpfe lesbar sind | offen |
 | Gesamter Bericht | Kapitel besser untereinander verlinken (Besprechung 13.11.); in MS3 weitgehend mit `@kap-…` umgesetzt, am Schluss nochmals durchsehen | teilweise, siehe H |
 | 4 Schlussdiskussion (@tab-rueckmeldungen) | Punkte dieser Liste in die Tabelle «Umgang mit Rückmeldungen» (Zeilen MS 2) aufnehmen und Spalte «Umsetzung» nachführen | offen, siehe J |
+
+## L. Feedback Meilenstein 3 (Teamreview 04.12.2026)
+
+Quelle: OneDrive `Abgaben/Schlussdokumentation/MS3/MS3_Feedback.md`.
+
+| Punkt | Rückmeldung | Umsetzung |
+|---|---|---|
+| – | Fehlende Kapitel (Bild im Teams-Chat, Samuel) | offen: Bild liegt nur im Teams-Chat |
+| 1 | Zusammenfassung: Raddurchmesser, Akkuenergie zu genau; Ausblick PREN2 mit fertigem Aufbau | erledigt: Zahlen gerundet bzw. entfernt, Ausblick ergänzt |
+| 2 | 3.7 Projektsupport: VS Code für MCU-Code | erledigt |
+| 3 | Titelbild aus CAD | erledigt (`assets/titelbild-cad.jpg`, Vorlage hat neu `cover-image`) |
+| 4 | 6.4.2 NWA: Grundlage Technologierecherche, aber neue Bewertung durch weitere Recherche und Evaluation | erledigt (Text Nutzwertanalyse) |
+| 4 | 6.3 Morphologischer Kasten in der Übersicht der Lösungsvarianten löschen | erledigt (Abbildung und Asset entfernt) |
+| 5 | 7.3.2/7.3.4/7.3.5/7.4: Kamera ist das Raspberry Pi Camera Module 3 (CSI-Flachbandkabel), nicht USB | erledigt (Sensorik, Systemdiagramm, Komponentenliste, Softwarediagramm, Anhang Pinbelegung, Glossar) |
+| 5 | 7.3.6.5 Servoschiene: Wandler > 12 A statt < 12 A | erledigt |
+| 5 | 7.6 Tabelle Schnittstellen entfernen, nur UART | erledigt |
+| 6 | Seite 91 Tabelle unten Zeilen übereinander | erledigt im separaten Dokument Schlussdiskussion (Tabelle umbrechbar) |
+| 7 | KI-Verzeichnis beim Quellenverzeichnis | erledigt (Erstfassung, Team ergänzt Werkzeuge) |
+| 8 | Excel-Tabellen in den Anhang (Projektplanung, Gewicht, Komponentenwahl) | erledigt: Projektplan, Gewichtsabschätzung, Komponentenwahl im Anhang |
+| 9 | 8.6.2 Gewichtsabschätzung fehlt im Anhang | erledigt; Hinweis zu Akku 630 g (Versuchsauslegung) vs. 400 g (Excel aktuell) im Text |
+| – | Kapitel 10 Schlussdiskussion aus der Abgabe nehmen, separat überarbeiten | erledigt: `docs/entwuerfe/schlussdiskussion/` (eigenes PDF, Verweise auf MS3 als «MS3, Abschnitt …») |
+
+Offen aus dem Feedback:
+- [ ] **Fehlt:** Fehlende Kapitel gemäss Bild von Samuel (Teams-Chat) – Bild nachliefern
+- [ ] **Prüfen:** KI-Verzeichnis durch das Team ergänzen (weitere Werkzeuge) und bestätigen
+- [ ] **Veraltet:** Gewichtsabschätzung (Excel) zählt noch 2 × NFP-GW4058 (720 g) und die Weitwinkel-Kamera; gewählt sind DCGM-3865 und Camera Module 3 Standard
+

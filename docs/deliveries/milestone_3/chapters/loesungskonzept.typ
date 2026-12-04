@@ -125,10 +125,10 @@ Diese Trennung gewährleistet, dass zeitkritische Abläufe unabhängig vom Betri
 === Sensorik <kap-basis-sensorik>
 
 #thema[Visuelle Erfassung]
-Für die visuelle Erkennung von Objekten und Gesten wird eine RGB-USB-Kamera (Waveshare OV4689 4MP USB Camera (A) mit 92° diagonalem Sichtfeld, verzerrungsarmem Objektiv und USB-C-Anschluss @waveshare-ov4689) eingesetzt, welche am Kopf des Hundes montiert wird. Zusätzlich sorgt ein Ultraschallsensor am vorderen Ende (Bodennähe) des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet.
+Für die visuelle Erkennung von Objekten und Gesten wird das Raspberry Pi Camera Module 3 @rpi-camera-module-3 in der Standardausführung (75° diagonales Sichtfeld, Autofokus) eingesetzt, welches am Kopf des Hundes montiert wird. Die Kamera wird über ein CSI-Flachbandkabel direkt am Kameraanschluss des Raspberry Pi angeschlossen und belegt damit keinen USB-Port. Zusätzlich sorgt ein Ultraschallsensor am vorderen Ende (Bodennähe) des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet.
 #vor-risiko(
-  ([Plug-and-Play über USB (UVC) ohne empfindliches CSI-Flachbandkabel], [Grosses, verzerrungsarmes Sichtfeld (92° diagonal) für die Objektsuche]),
-  ([Kabelführung des USB-Kabels durch den beweglichen Kopf zum Raspberry Pi beachten],),
+  ([Offizielles Kameramodul des Raspberry Pi mit direkter Anbindung über CSI], [Autofokus für nahe und entfernte Objekte], [Kein USB-Port belegt]),
+  ([Flachbandkabel ist empfindlich; Führung durch den beweglichen Kopf zum Raspberry Pi beachten], [Sichtfeld (75° diagonal) kleiner als bei Weitwinkelkameras]),
 )
 
 #thema[Audioerfassung]
@@ -153,7 +153,7 @@ Der Roboter verfügt über einen USB-Lautsprecher (5 V, 2 × 0.5 W) am Raspberry
 
 Für eine erste Einschätzung zur Pinbelegung am Raspberry Pi Pico und zur Aufteilung der Aktoren und Sensoren auf den Pico sowie den Pi wurde eine vorläufige Pinbelegung erstellt. Dabei wurde auf den Raspberry Pi nur jene Hardware ausgelagert, die als emotionales Feedback dient oder für die Bild- und Spracherkennung nötig ist.
 
-Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der IMU, Encoderwerte sowie Taster- und Schalterstellungen ein und steuert die Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des Raspberry Pi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU (als optionales Backup zur Rad-Odometrie, @kap-basis-navigation) und der Stromsensor sind im Pinout als optional markiert, da diese Sensoren nicht zwingend verbaut werden. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
+Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der IMU, Encoderwerte sowie Taster- und Schalterstellungen ein und steuert die Servomotoren sowie die Antriebsmotoren der Beine. Zusätzlich trennt der Pico beim Betätigen des Hauptschalters oder bei kritischem Akkuzustand die Versorgungsspannung des Raspberry Pi und seine eigene Versorgung mit einem weiteren Ausgangssignal an GP2. Die IMU (als optionales Backup zur Rad-Odometrie, @kap-basis-navigation) und der Stromsensor sind im Pinout als optional markiert, da diese Sensoren nicht zwingend verbaut werden. Die Anschlüsse für beide werden auf dem PCB und am Pico trotzdem bereitgestellt, damit sie bei Bedarf ohne Änderung der Hardware ergänzt werden können. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
 
 // Grafik: «Systemdiagramm_v3.png» – Beschriftungen 1:1, nur im einheitlichen Stil neu gezeichnet.
 // Bildunterschrift neu (im Original keine vorhanden).
@@ -168,12 +168,12 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der 
 === Komponentenliste <kap-komponentenliste>
 
 // Neu (Claude, 04.12.2026) aus «Komponentenwahl_provisorisch.xlsx» (Stand 29.11.2026, markiert als
-// bestellt/erhalten/ausgewählt) und den Entscheiden im Bericht (Kamera OV4689, Raspberry Pi 4).
-// TODO: Komponentenwahl im Teams-Ordner nachführen: dort ist noch die Pi Camera Module 3 als bestellt markiert,
-//       und das Akku-Feld nennt «6Ah», der Link einen 4-Ah-Akku. Motortreiber: Komponentenwahl L298N,
+// bestellt/erhalten/ausgewählt) und den Entscheiden im Bericht (Raspberry Pi 4).
+// Kamera gemäss Feedback MS3 (04.12.2026): Raspberry Pi Camera Module 3, Standard 75° (bestellt).
+// TODO: Komponentenwahl im Teams-Ordner: Akku-Feld nennt «6Ah», der Link einen 4-Ah-Akku. Motortreiber: Komponentenwahl L298N,
 //       Testbericht DRI0002 – klären.
 
-@tab-komponenten fasst die gewählten Komponenten zusammen. Die Kosten sind in @kap-kosten aufgeführt.
+@tab-komponenten fasst die gewählten Komponenten zusammen. Die vollständige Komponentenwahl mit Preisen und verworfenen Alternativen steht im Anhang (@kap-anhang-komponentenwahl).
 
 #[
   #show figure: set block(breakable: true)
@@ -189,16 +189,16 @@ Somit liest der Pico Messwerte des Stromsensors, des Ultraschallsensors und der 
         [Rechenplattform], [Raspberry Pi 4], [4 GB], [1], [vorhanden],
         [Mikrocontroller], [Raspberry Pi Pico 2], [RP2350], [1], [bestellt],
         [Akku], [LiFePO4-Akku mit BMS], [12.8 V, 4 Ah (@tab-akku)], [1], [ausgewählt],
-        [Akkuüberwachung], [INA228 mit Shunt 2 mΩ (optional)], [I2C, 20 bit], [1], [ausgewählt],
+        [Akkuüberwachung], [INA228 mit Shunt 2 mΩ oder Spannungsteiler am ADC], [I2C, 20 bit bzw. ADC], [1], [ausgewählt],
         [Wandler 5 V], [Joy-IT SBC-Buck02], [9–35 V auf 5 V], [1], [vorhanden],
-        [Wandler 7.2 V], [Eigenes PCB mit MP8770], [8–17 V auf 7.2 V, max. 8 A], [2], [ausgewählt],
+        [Wandler 7.2 V], [Eigenes PCB mit MP8770], [8–17 V auf 7.2 V, gesamt > 12 A (1 oder 2 PCBs)], [1–2], [ausgewählt],
         [Radantrieb], [DCGM-3865 mit Hall-Encoder], [12 V, 240 min#super[−1], 0.4 Nm], [2], [bestellt],
         [Motortreiber], [Dual-H-Brücke 2 A], [2 A pro Kanal], [1], [bestellt],
         [Räder], [Rad, 3D-gedruckt, angetrieben], [Ø 80 mm], [2], [ausgewählt],
         [Räder], [Omni-Rad, 3D-gedruckt], [Ø 80 mm], [2], [ausgewählt],
         [Beine, Kopf], [Servo Digital Servo 946R MG], [7.2 V, 1.52 Nm], [5], [4 bestellt],
         [Schwanz], [Mikroservo SG90], [5 V, 0.25 Nm], [1], [ausgewählt],
-        [Kamera], [Waveshare OV4689 USB-Kamera], [4 MP, 92° diagonal], [1], [ausgewählt],
+        [Kamera], [Raspberry Pi Camera Module 3 (Standard)], [12 MP, Autofokus, 75° diagonal, CSI], [1], [bestellt],
         [Mikrofon], [Mini-USB-Mikrofon], [treiberlos], [1], [bestellt],
         [Lautsprecher], [USB-Lautsprecher], [5 V, 2 × 0.5 W], [1], [ausgewählt],
         [Anzeige], [Adafruit Mini 8×8 LED-Matrix mit Backpack], [I2C], [2], [bestellt],
@@ -296,7 +296,7 @@ Die Laufzeit des Akkus ist unter @kap-ber-laufzeit berechnet. Für die Auslegung
 Das BMS schaltet bei Überlast ab und hat einen selbstheilenden Kurzschlussschutz. Daher wird voraussichtlich eine träge Hauptsicherung unterhalb der BMS-Grenze von 20 A eingesetzt (z. B. 15 A), um bei Kurzschluss oder Leitungsfehlern die Versorgung zu unterbrechen. Zusätzlichen Schutz bieten ein Verpolschutz mit Diode oder MOSFET und eine TVS-Diode am Akkueingang gegen Überspannung beim Einstecken und bei Rückspeisung der Motoren.
 
 #thema[Ladezustand Akku]
-Wie bereits im Abschnitt Akku (@kap-energie-akku) erwähnt, ist die Spannungskurve von LiFePO4-Akkus sehr flach. Daher wurden zwei Varianten ausgearbeitet, um den Ladezustand zu ermitteln. Da für die exaktere Methode mit dem Stromsensor zusätzliche Hardware (Sensor) benötigt wird, ist dieser in der grafischen Übersicht aufgeführt.
+Wie bereits im Abschnitt Akku (@kap-energie-akku) erwähnt, ist die Spannungskurve von LiFePO4-Akkus sehr flach. Daher wurden zwei Varianten ausgearbeitet, um den Ladezustand zu ermitteln: der Stromsensor INA228 und die Messung der Akkuspannung. Für beide Varianten wird die Hardware verbaut; welche für die Überwachung der Akkukapazität verwendet wird, wird in PREN2 entschieden. Da für die exaktere Methode mit dem Stromsensor zusätzliche Hardware (Sensor) benötigt wird, ist dieser in der grafischen Übersicht aufgeführt.
 
 Bei der Stromsensor-Variante wird direkt hinter der Sicherung ein Shunt mit INA228 eingebaut, der den Gesamtstrom sowie die entnommene Ladung misst. Der INA228 hängt am I²C-Bus des Pico (3.3 V). Er dient der Akkuüberwachung und der Laufzeitprognose, damit bei kritischem Akkuzustand der Raspberry Pi heruntergefahren werden kann.
 
@@ -305,7 +305,7 @@ Der INA228 misst eine Shuntspannung von ±163.84 mV oder ±40.96 mV @ti-ina228. 
 Die kostengünstigere Alternative benötigt keinen zusätzlichen Sensor. Über einen Spannungsteiler misst der Pico die Akkuspannung an seinem ADC (GP26/GP27, @kap-anhang-pinbelegung). Beim Unterschreiten einer Schwellspannung leitet der Pico das geordnete Herunterfahren des Raspberry Pi ein. Diese Schwellspannung muss im Betrieb durch Tests ermittelt und in der Software eingestellt werden.
 
 #thema[Hauptschalter]
-Der Hauptschalter trennt nur die Peripherie (Servos und Antriebe). Sein Zustand wird vom Pico über einen ADC oder einen Hilfskontakt gelesen. Der Schalter muss die auftretenden Ströme und den Einschaltstrom beim Laden der Wandlerkondensatoren aushalten. Dafür kommt ein Lastschalter infrage, der für 20 A Gleichstrom ausgelegt ist.
+Der Hauptschalter trennt nur die Peripherie (Servos und Antriebe). Sein Zustand wird vom Pico über einen ADC oder einen GPIO (Hilfskontakt) gelesen. Die Hardware wird für beide Varianten ausgelegt; welche verwendet wird, wird in PREN2 entschieden. Der Schalter muss die auftretenden Ströme und den Einschaltstrom beim Laden der Wandlerkondensatoren aushalten. Dafür kommt ein Lastschalter infrage, der für 20 A Gleichstrom ausgelegt ist.
 
 #thema[Load-Switch und kontrolliertes Herunterfahren]
 Der Load-Switch liegt zwischen Akku und dem 5-V-Wandler von Pi und Pico. Er ist beim Einschalten standardmässig EIN. Die vorgesehene Abschaltsequenz wird folgendermassen implementiert:
@@ -330,13 +330,13 @@ Dieselbe Sequenz soll bei Akku-Unterspannung ausgelöst werden, bevor das BMS ha
       table.header([Verbraucher], [Spitzenstrom], [Quelle]),
       [*4 Beinservos*], [4 × 2.5 A = 10 A (im Betrieb ca. 4 × 2 A)], [Eigene Messung unter Last],
       [*Kopfservo*], [2.5 A (im Betrieb < 2 A)], [Eigene Messung unter Last],
-      [*Summe Worst Case*], [ca. 12.5 A, Wandler wird auf < 12 A ausgelegt], [Alle Servos blockiert, unrealistisch],
+      [*Summe Worst Case*], [ca. 12.5 A, Wandler wird auf > 12 A ausgelegt], [Alle Servos blockiert, unrealistisch],
     )
   },
   caption: [Strombedarf der Servoschiene],
 ) <tab-strom-servos>
 
-Ein Buck-Wandler wird vorläufig selbst als PCB gefertigt, um Kosten zu sparen und die Dimensionierung zu vereinfachen. Funktioniert der Eigenbau nicht rechtzeitig, wird ein fertiger Wandler zugekauft. Geplant sind zwei PCBs mit je einem DC-DC-Wandler-IC, ausgelegt für eine maximale Belastung von 8 A.
+Ein Buck-Wandler wird vorläufig selbst als PCB gefertigt, um Kosten zu sparen und die Dimensionierung zu vereinfachen. Funktioniert der Eigenbau nicht rechtzeitig, wird ein fertiger Wandler zugekauft. Massgebend ist, dass der 7.2-V-Wandler gemäss diesem Energiekonzept 12 A aushält. Wie er umgesetzt wird, mit einem PCB oder mit zwei PCBs mit je einem DC-DC-Wandler-IC (MP8770, je max. 8 A), wird in PREN2 entschieden.
 
 ==== Radantrieb <kap-energie-radantrieb>
 
@@ -545,26 +545,7 @@ Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge i
 // TODO: UART-Protokoll im Team festlegen (JSON oder binär gemäss Kommentar SAFE, Not-Aus im Protokoll,
 //       sitz/platz oder legs_front/legs_back) und diesen Abschnitt nachführen.
 
-@tab-schnittstellen gibt einen Überblick über die elektrischen Schnittstellen. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
-
-#figure(
-  {
-    set text(size: 9pt)
-    set par(justify: false)
-    table(
-      columns: (auto, auto, 1fr),
-      align: left + top,
-      table.header([Schnittstelle], [Verbindung], [Inhalt]),
-      [UART], [Raspberry Pi (UART0, GPIO14/15) ↔ Pico (UART1, GP4/GP5)], [Befehle und Telemetrie (unten). Alternativ über USB möglich.],
-      [USB], [Raspberry Pi], [Kamera, Mikrofon, Lautsprecher (3 von 4 Ports)],
-      [I2C], [Raspberry Pi (I2C1)], [LED-Matrizen],
-      [I2C], [Pico (I2C0, I2C1)], [IMU und Stromsensor (beide optional)],
-      [PWM], [Pico], [4 Beinservos, Kopf- und Schwanzservo, Enable der H-Brücke (@tab-pwm-slices)],
-      [GPIO], [Pico], [Encoder, Ultraschall, Taster, Not-Aus-Überwachung, Hauptschalter, Load-Switch, Richtung der H-Brücke],
-    )
-  },
-  caption: [Elektrische Schnittstellen],
-) <tab-schnittstellen>
+Raspberry Pi und Pico tauschen ihre Daten über UART aus: Der Raspberry Pi (UART0, GPIO14/15) ist mit dem Pico (UART1, GP4/GP5) verbunden. Die vollständige Pinbelegung steht im Anhang (@kap-anhang-pinbelegung).
 
 #thema[UART-Protokoll Raspberry Pi ↔ Pico]
 Die Kommunikation läuft mit 115200 Baud im Format 8N1. Jede Nachricht ist ein kompaktes JSON-Objekt auf einer Zeile, abgeschlossen mit einem Zeilenumbruch. In beiden Richtungen wird jeweils das vollständige Objekt gesendet. Geschwindigkeiten werden in cm/s, Distanzen in cm und Winkel im Bogenmass übertragen.
@@ -651,7 +632,7 @@ Ein gesamter Lauf dauert laut Aufgabenstellung etwa 4 Minuten @aufgabe. Bei 100 
       columns: (1.4fr, auto, 1fr, 1.2fr, 1fr),
       align: left + top,
       table.header([Verbraucher], [Spannung], [Betrieb unter Last], [Worst Case], [Akkustrom (Betrieb / Worst Case)]),
-      [*4 Beinservos und Kopfservo*], [7.2 V], [ca. 10 A (4 × 2 A + < 2 A)], [12.5 A (5 × 2.5 A), Wandler begrenzt auf 12 A], [6.3 A / 7.5 A],
+      [*4 Beinservos und Kopfservo*], [7.2 V], [ca. 10 A (4 × 2 A + < 2 A)], [12.5 A (5 × 2.5 A), Wandler für > 12 A ausgelegt], [6.3 A / 7.5 A],
       [*2 Radmotoren*], [12 V], [< 2 × 1 A = 2 A], [2 × 3.5 A = 7 A (blockiert)], [2 A / 7.0 A],
       [*5-V-Schiene (Pi, Pico, Lautsprecher, Schwanzservo, LED-Matrix)*], [5 V], [ca. 4 A (Schätzung)], [5 A (Wandlergrenze)], [1.67 A / 2.2 A],
       [*Summe*], [], [], [], [*ca. 10 A / ca. 16.7 A*],
@@ -755,7 +736,7 @@ Damit unterstützt der Simulator die drei Ziele der Aufgabenstellung: Risiken we
 
 === Grenzen und Ausblick <kap-simulator-grenzen>
 
-Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen. Bekannte Probleme der ersten Version sind die noch falsche Fundgeste, das Anprallen am Knochen beim Zurückgehen und der Befehl «Hier», der zugunsten von «Such» bewusst zurückgestellt wurde (@tab-known-issues).
+Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen. Bekannte Probleme der ersten Version sind die noch falsche Fundgeste, das Anprallen am Knochen beim Zurückgehen und der Befehl «Hier», der zugunsten von «Such» bewusst zurückgestellt wurde.
 #vor-risiko(
   ([Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Echte Erkennungsmodelle laufen auf gerenderten Bildern, Webcam und Mikrofon], [Physik zeigt Servolasten, Federn und Kippen], [Mechanikänderungen aus dem CAD mit einem Befehl übernehmbar], [Befehle und Knochenposition frei einstellbar]),
   ([Gerenderte Bilder unterscheiden sich von echten Kamerabildern; Ergebnisse der Objekterkennung im Simulator gelten nur mit Prüfung auf echten Bildern (@kap-test-knochenerkennung)], [Robotermodell teils mit geschätzten Werten, muss mit der Mechanik nachgeführt werden], [Virtueller Port hat keine Bandbreitengrenze, Engpässe der echten UART-Verbindung zeigen sich nicht], [Aufzeichnung und Wiedergabe von Läufen erst in PREN2]),

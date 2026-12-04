@@ -17,6 +17,7 @@
   logo: none,
   team-logo: none, // Teamlogo (assets/logo), rechts auf Titelseite
   team-symbol: none, // Nur das Zeichen, rechts in der Kopfzeile
+  cover-image: none, // Optionales Titelbild (z. B. Rendering aus CAD) auf der Titelseite
   accent: rgb("#1f2937"),
   font: "Inter", // liegt in library/fonts
   body,
@@ -83,6 +84,10 @@
     #if subtitle != none {
       v(0.2em)
       text(size: 15pt, fill: luma(80), subtitle)
+    }
+    #if cover-image != none {
+      v(1fr)
+      block(width: 100%, clip: true, radius: 4pt, cover-image)
     }
     #v(1fr)
     #let row(k, v) = (text(fill: luma(110), k), v)

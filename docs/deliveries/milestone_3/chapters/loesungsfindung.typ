@@ -123,7 +123,7 @@ Der morphologische Kasten umfasst 17 Parameter in den fünf Bereichen Mechanik, 
 
 Aus dem morphologischen Kasten (@fig-morph-kasten) wurden drei Lösungsvarianten mit unterschiedlicher Zielsetzung kombiniert: «Schnell» (leicht und einfach), «Stabiles System» (robust und sicher) und «Spass» (ausdrucksstark). Viele Parameter sind in allen drei Varianten gleich gewählt, weil sich in der Evaluation eine Ausprägung klar durchgesetzt hat.
 
-Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht und @fig-morph-unterschiede fassen diese Unterschiede zusammen.
+Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht fasst diese Unterschiede zusammen.
 
 === Übersicht <kap-varianten-uebersicht>
 
@@ -157,23 +157,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   caption: [Unterschiede der drei Lösungsvarianten],
 ) <tab-varianten-uebersicht>
 
-@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt (@fig-morph-unterschiede). Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
+@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt (@fig-morph-kasten). Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
 // TODO: Akkuüberwachung «Stabiles System» im Word nicht beschrieben – ergänzen oder Zeile anpassen.
-
-// Querformat, damit die Grafik lesbar bleibt
-#[
-  #set page(flipped: true)
-  #align(center + horizon)[
-    #figure(
-      {
-        image("../assets/morphologischer-kasten-unterschiede.png", width: 100%)
-        v(0.4em)
-        varianten-legende
-      },
-      caption: [Unterschiede und gemeinsame Basis der Lösungsvarianten im morphologischen Kasten],
-    ) <fig-morph-unterschiede>
-  ]
-]
 
 === Variante 1 «Schnell» <kap-variante-schnell>
 
@@ -182,6 +167,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   ([Elektronik], [LiPo-Akku, Spannungsüberwachung per ADC]),
   ([Reaktion], [nur Lautsprecher, keine Bewegungen]),
 ))
+
+Bei dieser Variante lag der Fokus bewusst auf der Geschwindigkeit. Die übrigen Teilbereiche, etwa die Rückmeldung der Antriebe für die Navigation oder die Reaktionen, wurden dafür vernachlässigt.
 
 Die Anordnung der Komponenten ist in @fig-skizze-schnell dargestellt.
 
@@ -201,8 +188,8 @@ Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorg
   ([Geringes Gewicht und tiefe Kosten durch einfache DC-Motoren], [Schnelles Verstellen der Beinpositionen]),
   ([Keine exakte Winkelsteuerung der Beine (schränkt Kunststücke ein)], [Fehlende Rad-Encoder erschweren die Odometrie und Rückkehr ins Startfeld]),
 )
-// TODO: Navigation (Gemeinsame Basis) setzt Rad-Encoder voraus – für «Schnell» klären,
-//       wie die Odometrie ohne Encoder umgesetzt wird.
+// Geklärt (Team, 04.12.2026): Bei «Schnell» lag der Fokus auf der Geschwindigkeit, die Odometrie ohne Encoder
+// wurde bewusst nicht weiter ausgearbeitet (siehe Einleitung der Variante).
 
 ==== Elektronik <kap-schnell-elektronik>
 
@@ -414,7 +401,7 @@ Am höchsten gewichtet ist die Energie (15.4 %), da ohne netzunabhängige Versor
 #pagebreak()
 === Nutzwertanalyse <kap-nutzwertanalyse>
 
-Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig erfüllt) bewertet. Als Grundlage diente die Technologierecherche: Bewertet wurde, welche Technologie das Ziel der jeweiligen Variante am besten erreicht. Jedes Teammitglied bewertete selbständig; danach wurde der Durchschnitt bestimmt und gerundet übernommen. Der Nutzwert ergibt sich aus der Summe der mit der Gewichtung multiplizierten Bewertungen (@tab-nutzwertanalyse).
+Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig erfüllt) bewertet. Ausgangspunkt war die Technologierecherche (@kap-technologierecherche). Die Bewertungen wurden aber nicht direkt aus der Recherche übernommen, sondern auf Grundlage weiterer Recherchen und der Evaluation der Lösungsansätze (Sprint 3, @kap-iterationen) neu vergeben. Bewertet wurde, wie gut die gewählten Technologien das Ziel der jeweiligen Variante erreichen. Jedes Teammitglied bewertete selbständig; danach wurde der Durchschnitt bestimmt und gerundet übernommen. Der Nutzwert ergibt sich aus der Summe der mit der Gewichtung multiplizierten Bewertungen (@tab-nutzwertanalyse).
 
 #figure(
   {

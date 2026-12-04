@@ -11,7 +11,7 @@
   place(dx: 3.6cm, dy: 0.12cm, text(size: 7.5pt, fill: stil.label)[Raspberry Pi 4 (Python)])
 
   // Eingänge
-  block-at(0, 0.8, 2.6, 0.8, [USB-Kamera])
+  block-at(0, 0.8, 2.6, 0.8, [Kamera (CSI)])
   block-at(0, 2.6, 2.6, 0.8, [USB-Mikrofon])
 
   // Erkennung

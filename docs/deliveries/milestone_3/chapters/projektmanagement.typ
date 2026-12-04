@@ -81,7 +81,7 @@ Ziel von PREN ist ein autonomer, hundeähnlicher Roboter, der Sprach- und Gesten
 - *Produktziel:* Ein freigegebenes Gesamtkonzept, mit dem sich die Anforderungen aus @kap-anforderungen in PREN2 umsetzen lassen, insbesondere die Suche des Knochens innerhalb von 2 min (Anforderung 2.04) und die Befehle «Sitz», «Platz», «Auf», «Hier», «Brav» und «Such».
 - *Verifikation:* Die kritischen Funktionen sind mit Teilfunktionsmustern, Messungen oder Berechnungen nachgewiesen (@kap-testnachweis).
 - *Simulator:* Eine lauffähige erste Version des Simulators visualisiert die Befehlserkennung und die Objektsuche und erlaubt Tests ohne Hardware (@kap-simulator).
-- *Rahmenbedingungen:* Das Budget von CHF 200.– in PREN1 und CHF 500.– gesamt wird eingehalten (Anforderung 3.01, @kap-kosten), und alle Meilensteine werden fristgerecht abgegeben (@tab-meilensteine).
+- *Rahmenbedingungen:* Das Budget von CHF 200.– in PREN1 und CHF 500.– gesamt wird eingehalten (Anforderung 3.01), und alle Meilensteine werden fristgerecht abgegeben (@tab-meilensteine).
 
 == Projektorganisation und Rollen <kap-organisation>
 
@@ -140,10 +140,10 @@ Der Umfang von PREN1 umfasst die Konzeptphase bis zum Schlussbericht am 08.01.20
 == Roadmap und Releaseplan <kap-roadmap>
 
 // Neu geschrieben (Claude, 04.12.2026). Quellen: «Projektplan_v1.xlsx» (Phasen), «Sprintplanung_v1.xlsx»
-// (Sprints), Aufgabenstellung (Meilensteine). Gantt-Plan aus MS1 nicht übernommen (Excel ist die Quelle).
+// (Sprints), Aufgabenstellung (Meilensteine). Projektplan (Gantt) aus dem Excel im Anhang (@tab-projektplan).
 // TODO: Termine PREN2 (Releases, Wettbewerb) ergänzen, sobald die Aufgabenstellung PREN2 vorliegt.
 
-Das Projekt ist in vier Phasen gegliedert, die jeweils mit einem Meilenstein abschliessen (@tab-meilensteine). Innerhalb der Phasen wird in Sprints von zwei bis drei Wochen gearbeitet. Jeder Sprint hat ein Sprintziel und endet mit einem Zwischenstand, der in der wöchentlichen Teamsitzung besprochen wird. Der detaillierte Zeitplan mit allen Aufgaben pro Semesterwoche ist im Projektplan im Team-SharePoint abgelegt, die Sprints im Sprintplan (@kap-projektsupport).
+Das Projekt ist in vier Phasen gegliedert, die jeweils mit einem Meilenstein abschliessen (@tab-meilensteine). Innerhalb der Phasen wird in Sprints von zwei bis drei Wochen gearbeitet. Jeder Sprint hat ein Sprintziel und endet mit einem Zwischenstand, der in der wöchentlichen Teamsitzung besprochen wird. Der detaillierte Zeitplan mit allen Aufgaben pro Semesterwoche steht im Anhang (@tab-projektplan), der Soll-Ist-Vergleich der Sprints in @kap-iterationen.
 
 #figure(
   {
@@ -212,7 +212,7 @@ Seit Meilenstein 1 wird jede Aufgabe mit einer geschätzten Soll-Zeit und der ef
 
 === Sprints 1 und 2: Projektplanung und Technologierecherche
 
-*Ziel:* Projekt planen (Arbeitsbereiche, Modell der Aufgabenstellung, Anforderungsliste, Funktionszerlegung) und Technologien zu allen Teilfunktionen recherchieren. *Zielerreichung:* Alle 16 Aufgaben erledigt, Meilenstein 1 fristgerecht abgegeben. *Controlling:* In Sprint 2 lag der Aufwand 9.5 h (40 %) unter der Schätzung. Jedes Recherchethema war pauschal mit 2 h geplant; mehrere Themen (Steuerung, Simulator, Kommunikation, Material) waren nach 0.5 h erledigt. *Review:* Die Rückmeldung zu Meilenstein 1 wurde in der Sitzung vom 09.10.2026 besprochen (@tab-rueckmeldungen). Daraus folgte unter anderem der Soll-Ist-Vergleich in diesem Kapitel.
+*Ziel:* Projekt planen (Arbeitsbereiche, Modell der Aufgabenstellung, Anforderungsliste, Funktionszerlegung) und Technologien zu allen Teilfunktionen recherchieren. *Zielerreichung:* Alle 16 Aufgaben erledigt, Meilenstein 1 fristgerecht abgegeben. *Controlling:* In Sprint 2 lag der Aufwand 9.5 h (40 %) unter der Schätzung. Jedes Recherchethema war pauschal mit 2 h geplant; mehrere Themen (Steuerung, Simulator, Kommunikation, Material) waren nach 0.5 h erledigt. *Review:* Die Rückmeldung zu Meilenstein 1 wurde in der Sitzung vom 09.10.2026 besprochen. Daraus folgte unter anderem der Soll-Ist-Vergleich in diesem Kapitel.
 
 === Sprints 3 und 4: Evaluation und Auswahl der Lösungsvarianten
 
@@ -505,6 +505,7 @@ Die erfassten Risiken sind in @tab-risikoanalyse aufgeführt. Seit Meilenstein 2
       [GitHub «pren-software»], [Software des Roboters (dog-core) und Simulator, mit automatischen Tests und Dokumentation (MkDocs), Entscheide als Architecture Decision Records],
       [Siemens NX], [CAD-Modelle und Bewegungssimulation des Beins (@kap-test-bein-erwartung)],
       [KiCad], [Schema und PCB des 7.2-V-Wandlers],
+      [Visual Studio Code], [Entwicklungsumgebung für den Code des Mikrocontrollers (Raspberry Pi Pico 2)],
       [Pico SDK (C)], [Firmware und Testprogramme für den Raspberry Pi Pico 2],
       [draw.io], [Blockschaltbilder und Pinbelegung],
     )

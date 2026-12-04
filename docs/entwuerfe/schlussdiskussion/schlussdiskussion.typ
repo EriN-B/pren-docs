@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  Kapitel: Schlussdiskussion
-//  Wird in «doc.typ» per #include eingebunden.
+//  Separater Entwurf (aus MS3 herausgenommen am 04.12.2026), eingebunden in «doc.typ» dieses Ordners.
+//  Für den Schlussbericht wieder in die Abgabe verschieben und per #include einbinden.
 //  (Input 10: 4.1–4.4)
 // ─────────────────────────────────────────────────────────────
 
@@ -26,16 +27,16 @@
 // TODO: Graue Energie von Filament, Akku und Elektronik mit Quelle (Input 6 «Nachhaltigkeit») abschätzen.
 // TODO: Lebensdauer des Akkus (Zyklen laut Datenblatt) mit Quelle ergänzen.
 
-Die Aufgabenstellung verlangt, die Auswirkungen von Materialwahl, Energieverbrauch, Herstellung, Reparierbarkeit und Lebensdauer zu beurteilen @aufgabe. Die folgenden Abschnitte stützen sich auf die Gewichtsabschätzung (@tab-gewicht) und die Energiebilanz (@kap-berechnungen).
+Die Aufgabenstellung verlangt, die Auswirkungen von Materialwahl, Energieverbrauch, Herstellung, Reparierbarkeit und Lebensdauer zu beurteilen @aufgabe. Die folgenden Abschnitte stützen sich auf die Gewichtsabschätzung (@tab-gewicht-anhang) und die Energiebilanz (@kap-berechnungen).
 
 #thema[Material und Herstellung]
-Laut Gewichtsabschätzung entfallen rund 600 g auf gedruckte Struktur (Kopf 100 g, Torso 300 g, vier Beine je 50 g), also etwa ein Viertel der Gesamtmasse von 2.4 kg. Den grössten Einzelanteil hat der Akku mit 630 g. Die Struktur wird im 3D-Druck hergestellt, sodass nur das benötigte Material verbraucht wird und Teile einzeln nachgedruckt werden können. Fehldrucke und Stützmaterial sind dabei nicht eingerechnet.
+Laut Gewichtsabschätzung (@tab-gewicht-anhang) entfallen rund 600 g auf gedruckte Struktur (Kopf 100 g, Torso 300 g, vier Beine je 50 g), also etwa ein Viertel der Gesamtmasse von rund 2.2 kg. Den grössten Einzelanteil haben die beiden Fahrmotoren (720 g, noch mit den Schneckengetriebemotoren gerechnet) und der Akku (400 g). Die Struktur wird im 3D-Druck hergestellt, sodass nur das benötigte Material verbraucht wird und Teile einzeln nachgedruckt werden können. Fehldrucke und Stützmaterial sind dabei nicht eingerechnet.
 
 #thema[Energieverbrauch]
 Ein Lauf dauert laut Aufgabenstellung etwa 4 Minuten. Selbst bei 100 W Dauerleistung braucht er 6.7 Wh, also rund 13 % der Akkuenergie von 51.2 Wh (@kap-ber-laufzeit). Im normalen Betrieb liegt der Akkustrom unter 10 A (@kap-ber-strombilanz). Für die Nutzung ist der Energieverbrauch damit gering. Ins Gewicht fallen eher die Entwicklung und die Tests, bei denen Laptop und Simulator über Stunden laufen. Da Erkennung und Ablaufsteuerung lokal auf dem Raspberry Pi laufen, entsteht kein Energiebedarf für Rechenzentren.
 
 #thema[Reparierbarkeit und Lebensdauer]
-Der Roboter ist aus Standardkomponenten aufgebaut (Raspberry Pi, Pico, Servos, Getriebemotoren, USB-Kamera und -Mikrofon), die einzeln ersetzt werden können. Gedruckte Teile sollen über Gewindeeinsätze verschraubt werden, damit sie sich ohne Zerstörung lösen lassen. Der LiFePO4-Akku wurde unter anderem wegen seiner Sicherheit gewählt (@kap-nutzwertanalyse). Das Material aus PREN1 wird in PREN2 weiterverwendet, und die Rechner und Antriebe können nach dem Projekt in anderen Projekten wiederverwendet werden.
+Der Roboter ist aus Standardkomponenten aufgebaut (Raspberry Pi, Pico, Servos, Getriebemotoren, Kameramodul, USB-Mikrofon und -Lautsprecher), die einzeln ersetzt werden können. Gedruckte Teile sollen über Gewindeeinsätze verschraubt werden, damit sie sich ohne Zerstörung lösen lassen. Der LiFePO4-Akku wurde unter anderem wegen seiner Sicherheit gewählt (@kap-nutzwertanalyse). Das Material aus PREN1 wird in PREN2 weiterverwendet, und die Rechner und Antriebe können nach dem Projekt in anderen Projekten wiederverwendet werden.
 
 #thema[Verbesserungspotenzial]
 Das grösste Potenzial liegt beim Gewicht: Eine leichtere Struktur senkt den Materialverbrauch, entlastet die Beinservos, die nahe an ihrem Haltemoment arbeiten (@kap-test-beinpruefstand), und verringert den Energiebedarf. Zudem können Komponenten aus dem Lagermaterial der HSLU statt Neukauf eingesetzt werden.
@@ -44,7 +45,7 @@ Das grösste Potenzial liegt beim Gewicht: Eine leichtere Struktur senkt den Mat
 
 // Neu (Claude, 04.12.2026). Quelle: «Planung/PREN-Budget.xlsx» (Teams-Ordner, Stand 04.12.2026).
 // TODO: Budget mit der Komponentenliste abgleichen (Budget nennt gekaufte «Räder und Lenkrolle» CHF 20.–,
-//       gewählt sind gedruckte Räder; «RGB-Kamera» CHF 20.78 vs. gewählte OV4689; Lautsprecher, Wandler).
+//       gewählt sind gedruckte Räder; «RGB-Kamera» CHF 20.78 vs. bestellte Camera Module 3 (CHF 28.–); Lautsprecher, Wandler).
 // TODO: Verarbeitete 3D-Druck-Menge ausweisen (Anforderung 5.03) und HSLU-Lagermaterial (50 %) kennzeichnen.
 
 #thema[Kosten]
@@ -91,7 +92,7 @@ Mit CHF 147.70 bleiben in PREN1 CHF 52.30 Reserve. Die geplanten Gesamtkosten vo
       columns: (auto, 1fr, 1.4fr),
       align: left + top,
       table.header([Anf.], [Thema], [Stand]),
-      [1.01, 1.02], [Abmessungen, Gewicht], [Gewicht abgeschätzt 2.4 kg (< 7 kg). Abmessungen im CAD noch nicht bestätigt.],
+      [1.01, 1.02], [Abmessungen, Gewicht], [Gewicht abgeschätzt rund 2.2 kg (< 7 kg, @tab-gewicht-anhang). Abmessungen im CAD noch nicht bestätigt.],
       [1.03, 1.06], [Autonom, netzunabhängig], [Erfüllt im Konzept: lokale Verarbeitung, LiFePO4-Akku],
       [1.04, 1.12], [Fortbewegung, Geschwindigkeit], [Theoretisch rund 1 m/s (@kap-ber-geschwindigkeit), Messung unter Last offen],
       [1.07], [Not-Stopp], [Im Konzept vorgesehen (Not-Aus, Load-Switch)],
@@ -119,7 +120,7 @@ Mit CHF 147.70 bleiben in PREN1 CHF 52.30 Reserve. Die geplanten Gesamtkosten vo
 - *Knochen berühren:* Der Ultraschallsensor sieht den Knochen nicht, und mit gesenkten Vorderbeinen bleibt die Schnauze 226 mm über dem Boden (@kap-simulator-nutzen). Wie der Roboter den Knochen berührt, ist noch zu lösen.
 - *Tests auf dem Raspberry Pi:* Gesten- und Spracherkennung live über Kamera und Mikrofon sowie Inferenzzeit und CPU-Auslastung des nachtrainierten Modells (@kap-test-knochenerkennung).
 - *UART-Protokoll:* Format (JSON oder binär), Not-Aus in der Telemetrie und Befehle für die Haltungen festlegen (@kap-schnittstellen).
-- *Elektronik:* 7.2-V-Wandler als eigenes PCB fertigstellen, Entscheide zu Hauptschalter und Akkuüberwachung (@kap-energieversorgung).
+- *Elektronik:* 7.2-V-Wandler als eigenes PCB fertigstellen (für 12 A; Entscheid ein oder zwei PCBs). Entscheide zu Hauptschalter (ADC oder GPIO) und Akkuüberwachung (INA228 oder Spannungsmessung); die Hardware ist jeweils für beide Varianten ausgelegt (@kap-energieversorgung).
 - *Mechanik:* Finales Rad konstruieren, Gewichtsabschätzung mit den gewählten Radmotoren nachführen, Haftung der gedruckten Räder prüfen.
 - *Kunststück:* Kunststück festlegen und umsetzen (Anforderung 2.09).
 - *Software:* Störfälle ausserhalb des Normalablaufs behandeln (z. B. dauerhafter Verlust des Knochens) und Aufzeichnung und Wiedergabe von Läufen umsetzen (Anforderung 6.03).
@@ -161,10 +162,14 @@ Die höchsten Risiken für PREN2 sind das Gewicht (R03, R = 16) und das Drehmome
 
 Die Rückmeldungen der Betreuung zu Meilenstein 1 wurden im Team besprochen (Sitzung vom 09.10.2026), die Rückmeldungen zu Meilenstein 2 in der Besprechung vom 13.11.2026 und anhand der Notizen im korrigierten Bericht. @tab-rueckmeldungen zeigt, wie sie umgesetzt wurden.
 
+// Feedback MS3 (Seite 91, Zeilen übereinander): Tabelle über Seiten umbrechbar gemacht.
+#[
+  #show figure: set block(breakable: true)
 #figure(
   {
     set text(size: 9pt)
     set par(justify: false, leading: 0.55em)
+    set table.cell(breakable: false)
     table(
       columns: (auto, auto, 1fr, 1fr),
       align: left + top,
@@ -181,7 +186,7 @@ Die Rückmeldungen der Betreuung zu Meilenstein 1 wurden im Team besprochen (Sit
       [2], [Lösungsvarianten], [Fehlende Vorteile/Risiken in einzelnen Unterkapiteln (Mechanik)], [Vorteile und Risiken in allen Mechanik-Unterkapiteln ergänzt (@kap-loesungsvarianten)],
       [2], [Navigation], [IMU eher als Backup beschreiben; Verweise und Begründung bei SLAM/V-SLAM], [Rad-Odometrie primär, IMU als Backup; SLAM/V-SLAM mit Quellen und CPU-Bezug belegt (@kap-basis-navigation)],
       [2], [Gesamter Bericht], [Fachbegriffe (YOLO, NCNN etc.) erklären und belegen; Kapitel besser verlinken], [Glossar und Abkürzungsverzeichnis ergänzt (@kap-anhang-glossar), Quellen für YOLO, NCNN, MediaPipe und Vosk ergänzt, Querverweise ausgebaut],
-      [2], [Morphologischer Kasten], [Design-Skizzen sind die einzigen Bilder], [Kontext-, Ablauf- und Softwarearchitekturdiagramm ergänzt (@fig-kontextdiagramm, @fig-ablaufdiagramm, @fig-softwarearchitektur); Rendering des Gesamtmodells _offen_],
+      [2], [Morphologischer Kasten], [Design-Skizzen sind die einzigen Bilder], [Kontext-, Ablauf- und Softwarearchitekturdiagramm ergänzt (@fig-kontextdiagramm, @fig-ablaufdiagramm, @fig-softwarearchitektur); Rendering des Gesamtmodells als Titelbild (MS3)],
       [2], [Lösungsvarianten], [Varianten mit Einleitung und Verweis auf den morphologischen Kasten beginnen], [_offen_],
       [2], [Lösungsvarianten], [Variante «Schnell»: Ohne Encoder reicht die IMU für die Navigation nicht], [Als Risiko in der Variante festgehalten (@kap-variante-schnell)],
       [2], [Bewertung], [Kürzel im paarweisen Vergleich fett setzen], [_offen_],
@@ -189,3 +194,4 @@ Die Rückmeldungen der Betreuung zu Meilenstein 1 wurden im Team besprochen (Sit
   },
   caption: [Umsetzung der Rückmeldungen zu den Meilensteinen 1 und 2],
 ) <tab-rueckmeldungen>
+]
