@@ -4,7 +4,7 @@
   title: "Konzeptbericht Meilenstein 3",
   module: "PREN1 – Produktentwicklung HS26",
   team: "Team 03",
-  members: ("Frick Eric Alexander", "Gerber Cédric", "Felder Samuel Sven", "Grisiger Jan Luca", "Kürsener Lee" ,"Erin Bachmann"),
+  members: ("Frick Eric Alexander", "Gerber Cédric", "Felder Samuel Sven", "Grisiger Jan Luca", "Kürsener Lee", "Bachmann Erin"),
   coach: "Markus Thalmann",
   milestone: "Meilenstein 3",
   date: datetime(year: 2026, month: 12, day: 4),

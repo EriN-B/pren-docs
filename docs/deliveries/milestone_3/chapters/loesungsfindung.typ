@@ -125,9 +125,6 @@ Aus dem morphologischen Kasten (@fig-morph-kasten) wurden drei Lösungsvarianten
 
 Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht und @fig-morph-unterschiede fassen diese Unterschiede zusammen.
 
-// TODO: Rechenplattform: Texte nennen den Raspberry Pi 4, der Testnachweis (@kap-test-cpu) erwähnt
-//       den Raspberry Pi 5 als Alternative – nach Teamentscheid angleichen.
-
 === Übersicht <kap-varianten-uebersicht>
 
 #figure(
@@ -144,7 +141,7 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
         [#chip(farbe-spass, 3) Spass],
       ),
       table.cell(colspan: 4, fill: luma(235))[*Mechanik*],
-      [Beindesign], [Knickbeine (Skizze C)], [Teleskopbeine (Skizze A)], [Knickbeine (Skizze C)],
+      [Beindesign], [Knickbeine (@fig-skizze-schnell)], [Teleskopbeine (@fig-skizze-stabil)], [Knickbeine (@fig-skizze-spass)],
       [Antrieb Beine], [DC-Motor mit Endlagenschaltern], [Linearaktuator], [Servomotor],
       [Antrieb Räder], [DC-Motor ohne Encoder], [DC-Motor mit Encoder], [DC-Motor mit Encoder],
       table.cell(colspan: 4, fill: luma(235))[*Elektronik*],
@@ -159,8 +156,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   },
   caption: [Unterschiede der drei Lösungsvarianten],
 ) <tab-varianten-uebersicht>
-// TODO: Rückmeldung MS2: Aussage/Schlussfolgerung der Tabelle fehlt («Siehe Kap. 4.2?») oder Tabelle
-//       herausnehmen; Skizzen A/C als Abbildung einfügen und verlinken (tasks.md, Abschnitt K).
+
+@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt (@fig-morph-unterschiede). Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
 // TODO: Akkuüberwachung «Stabiles System» im Word nicht beschrieben – ergänzen oder Zeile anpassen.
 
 // Querformat, damit die Grafik lesbar bleibt
@@ -180,9 +177,6 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
 
 === Variante 1 «Schnell» <kap-variante-schnell>
 
-// TODO: Rückmeldung MS2: Jede Variante mit einem einleitenden Satz und Verweis auf den
-//       morphologischen Kasten beginnen (tasks.md, Abschnitt K).
-
 #steckbrief(farbe-schnell, 1, [Leicht und einfach: möglichst wenig Gewicht und Komponenten, damit der Roboter schnell am Ziel ist.], (
   ([Mechanik], [Knickbeine, DC-Motoren ohne Encoder, Endlagenschalter]),
   ([Elektronik], [LiPo-Akku, Spannungsüberwachung per ADC]),
@@ -199,12 +193,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-schnell dargestellt.
 ==== Mechanik <kap-schnell-mechanik>
 
 #thema[Design]
-Die Beingeometrie entspricht Design C (Knickbeine, Skizze C). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
+Die Beingeometrie entspricht Design C (Knickbeine, siehe @fig-skizze-schnell). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
 
 #thema[Antrieb]
 Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorgesehen, die sowohl die Beine als auch die Räder antreiben. Damit der Roboter erkennt, wann die Beine komplett ein- oder ausgefahren sind, werden zusätzlich Endlagenschalter verbaut. Diese Lösung ist etwas günstiger als die anderen Varianten. Sie hat aber den Nachteil, dass die Beine nicht exakt angesteuert werden können, was mögliche Kunststücke einschränkt, und dass die gefahrene Distanz nur abgeschätzt werden kann, was die Navigation erschwert.
-// TODO: Rückmeldung MS2: Ohne Encoder reicht die IMU für die Navigation vermutlich nicht – als Risiko
-//       festhalten, Vorteile-/Risiken-Box für den Antrieb ergänzen (tasks.md, Abschnitt K).
+#vor-risiko(
+  ([Geringes Gewicht und tiefe Kosten durch einfache DC-Motoren], [Schnelles Verstellen der Beinpositionen]),
+  ([Keine exakte Winkelsteuerung der Beine (schränkt Kunststücke ein)], [Fehlende Rad-Encoder erschweren die Odometrie und Rückkehr ins Startfeld]),
+)
 // TODO: Navigation (Gemeinsame Basis) setzt Rad-Encoder voraus – für «Schnell» klären,
 //       wie die Odometrie ohne Encoder umgesetzt wird.
 
@@ -259,10 +255,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-stabil dargestellt.
 ==== Mechanik <kap-stabil-mechanik>
 
 #thema[Design]
-Die Beine sind als gerade Teleskopbeine ausgeführt (Skizze A). Jedes Bein besteht aus einem Führungsrohr am Rumpf und einem darin gleitenden Innenteil, an dessen Ende das Rad sitzt. Ein Linearantrieb im Bein fährt das Innenteil ein und aus und verändert so die Beinlänge. Werden nur die Hinterbeine eingefahren, senkt sich das Heck und der Hund sitzt («Sitz»); werden alle Beine eingefahren, liegt er («Platz»). Da sich das Rad senkrecht unter der Hüfte bewegt, bleibt die Standfläche in jeder Stellung gleich und der Roboter steht stabil.
+Die Beine sind als gerade Teleskopbeine ausgeführt (Skizze A, siehe @fig-skizze-stabil). Jedes Bein besteht aus einem Führungsrohr am Rumpf und einem darin gleitenden Innenteil, an dessen Ende das Rad sitzt. Ein Linearantrieb im Bein fährt das Innenteil ein und aus und verändert so die Beinlänge. Werden nur die Hinterbeine eingefahren, senkt sich das Heck und der Hund sitzt («Sitz»); werden alle Beine eingefahren, liegt er («Platz»). Da sich das Rad senkrecht unter der Hüfte bewegt, bleibt die Standfläche in jeder Stellung gleich und der Roboter steht stabil.
 
 #thema[Antrieb]
 Für den Antrieb der Räder ist ein DC-Motor mit Encoder vorgesehen. Der Encoder meldet zurück, wie weit sich die Räder gedreht haben, und erleichtert damit die Navigation. Da die Beine linear bewegt werden, kommen Linearaktuatoren zum Einsatz. Die Umwandlung der Drehbewegung in eine Translation findet bereits im Aktuator statt und muss daher nicht mit einem selbst konstruierten Mechanismus gelöst werden. Der Mechanismus im Aktuator ist zudem deutlich kompakter als eine selbst entwickelte Alternative, da das Team in der Fertigung und der Materialwahl eingeschränkt ist.
+#vor-risiko(
+  ([Konstante Standfläche und hohe Standsicherheit in allen Positionen], [Fertige Linearaktuatoren sparen eigene Kinematik-Entwicklung], [Rad-Encoder ermöglichen zuverlässige Odometrie]),
+  ([Linearaktuatoren sind vergleichsweise schwer, langsam und teuer], [Geringere Bewegungsfreiheit für ausdrucksstarke Kunststücke]),
+)
 
 ==== Elektronik <kap-stabil-elektronik>
 
@@ -315,10 +315,14 @@ Die Anordnung der Komponenten ist in @fig-skizze-spass dargestellt.
 ==== Mechanik <kap-spass-mechanik>
 
 #thema[Design]
-Die Beingeometrie entspricht Design C (Knickbeine, Skizze C). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
+Die Beingeometrie entspricht Design C (Knickbeine, siehe @fig-skizze-spass). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
 
 #thema[Antrieb]
 Die Räder werden wie bei Variante 2 mit DC-Motoren mit Encoder angetrieben. Bei den Beinen werden jedoch Servomotoren eingesetzt. Der Vorteil gegenüber den DC-Motoren aus Variante 1 besteht darin, dass der Winkel der Beine genau angesteuert werden kann. Das ermöglicht flüssigere Bewegungen und dadurch mehr Möglichkeiten bei der Wahl des Kunststücks.
+#vor-risiko(
+  ([Exakte Winkelsteuerung der Beine über Servos für flüssige Bewegungen und Kunststücke], [Rad-Encoder ermöglichen präzise Odometrie], [Leichter, kompakter Aufbau]),
+  ([Hohe Drehmomentanforderung an die Beinservos beim Aufstehen (@kap-test-beinpruefstand)], [Eigenkonstruktion der Viergelenk-Kinematik erfordert sorgfältige Fertigung und Prüfung]),
+)
 
 ==== Elektronik <kap-spass-elektronik>
 
@@ -349,7 +353,7 @@ Für weiteres emotionales Feedback sorgen ein wedelnder Schwanz, welcher von ein
 
 ==== Simulation und Visualisierung <kap-spass-simulation>
 
-Zusätzlich zur gemeinsamen Basis (@kap-basis-simulation) wird Rerun für die Visualisierung und die Wiedergabe von Läufen eingesetzt. Rerun zeichnet das Kamerabild mit den erkannten Bounding Boxes und Hand-Landmarks, die erkannten Sprachbefehle, die Zustände, die Position und die Fahrbefehle auf einer gemeinsamen Zeitachse auf. Ein Lauf kann so im Nachhinein Schritt für Schritt zurückgespult und analysiert werden. Da Simulator und Roboter dieselben Daten aufzeichnen, können auch Läufe des echten Roboters im selben Viewer angeschaut werden. Die Aufzeichnung erfolgt auf dem Raspberry Pi, die Auswertung auf dem Laptop.
+Zusätzlich zur gemeinsamen Basis (@kap-basis-simulation) sieht die Variante «Spass» Rerun für die nachträgliche Visualisierung und Wiedergabe von Läufen vor. Rerun kann das Kamerabild mit den erkannten Bounding Boxes und Hand-Landmarks, die erkannten Sprachbefehle, die Zustände, die Position und die Fahrbefehle auf einer gemeinsamen Zeitachse aufzeichnen, sodass ein Lauf im Nachhinein Schritt für Schritt analysiert werden kann. Da Simulator und Roboter dieselben Daten aufzeichnen, lassen sich auch Läufe des echten Roboters im selben Viewer anschauen (Aufzeichnung auf dem Raspberry Pi, Auswertung auf dem Laptop). Im Rahmen von Meilenstein 3 erfolgt die Live-Visualisierung direkt im Simulator (@kap-simulator); die Aufzeichnung und Wiedergabe mit Rerun wird erst in PREN2 umgesetzt.
 #vor-risiko(
   ([Läufe von Roboter und Simulator inkl. Kamerabild abspielbar und analysierbar (Anforderung 6.03)],),
   ([Aufzeichnung (insbesondere des Kamerabilds) belastet den Raspberry Pi 4 zusätzlich], [Zusätzliche Abhängigkeit und Einarbeitung in Rerun], [Rerun dient nur zur Anzeige, Bedienelemente müssen im eigenen Simulator umgesetzt werden], [Aufzeichnungen enthalten Bild und Ton von Personen (Datenschutz)]),
@@ -399,7 +403,6 @@ Im paarweisen Vergleich wurde jedes Kriterium mit jedem anderen verglichen (2 = 
     },
     caption: [Paarweiser Vergleich der Kriterien (Zeile im Vergleich zu Spalte)],
   ) <tab-paarweiser-vergleich>
-// TODO: Rückmeldung MS2: Kürzel-Spalte (Fb, De, An …) fett setzen (tasks.md, Abschnitt K).
 ]
 
 Am höchsten gewichtet ist die Energie (15.4 %), da ohne netzunabhängige Versorgung keine Funktion läuft. Es folgt die Schnittstelle / Kommunikation (12.2 %), welche die Wahrnehmung mit der Ansteuerung der Aktoren verbindet. Rechenplattform, Antriebskonzepte und Steuerung liegen mit 8.3 bis 9.6 % im Mittelfeld. Die Kriterien für das Erkennen von Befehlen und das Finden des Knochens (Navigation, visuelle Erfassung, Audioerfassung, Spracherkennung) sowie die Fortbewegung folgen mit je 7.1 bis 7.7 %. Sie bringen direkt Punkte, setzen aber Energie und Kommunikation voraus. Der Simulator (5.8 %) wird im Wettbewerb nicht bewertet. Reaktion / Emotion (1.3 %) und Design (0.6 %) sind am tiefsten gewichtet, da eine einfache Quittierung genügt und das Design nur ein Wunsch ist.
@@ -440,12 +443,11 @@ Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig e
   caption: [Nutzwertanalyse der Lösungsvarianten],
 ) <tab-nutzwertanalyse>
 
-Bei den meisten Kriterien wählen alle Varianten dieselbe Ausprägung und werden gleich bewertet. Unterschiede entstehen vor allem bei drei Kriterien: Beim Antrieb erhält «Schnell» nur eine 5, da die DC-Motoren ohne Encoder keine Rückmeldung liefern; «Stabiles System» und «Spass» erhalten eine 8. Bei der Energie überzeugt der LiFePO4-Akku von «Spass» durch Sicherheit und stabile Spannung (9), während LiPo («Schnell») und Akku mit USV («Stabiles System») je eine 8 erhalten. Bei Reaktion / Emotion erreicht «Spass» eine 10, weil LED-Matrix, Lautsprecher und Bewegung eine deutliche Quittierung ermöglichen.
+Bei den meisten Kriterien wählen alle Varianten dieselbe Ausprägung und werden gleich bewertet. Unterschiede entstehen vor allem bei drei Kriterien: Beim Antrieb erhält «Schnell» nur eine 5, da die DC-Motoren ohne Encoder keine Rückmeldung liefern; «Stabiles System» und «Spass» erhalten eine 8. Bei der Energie überzeugt der LiFePO4-Akku von «Spass» durch Sicherheit und stabile Spannung (9), während LiPo («Schnell») und Akku mit USV («Stabiles System») je eine 8 erhalten. Bei Reaktion / Emotion erreicht «Spass» eine 10, weil LED-Matrix, Lautsprecher und Bewegung eine deutliche Quittierung ermöglichen. Beim Simulator erhielt «Spass» in der Bewertung einen Punkt mehr (10 statt 9), da zusätzlich die Lauf-Wiedergabe mit Rerun vorgesehen ist (Umsetzung auf PREN2 verschoben).
 
 // TODO: Bewertung Reaktion/Emotion neu prüfen: «Stabiles System» (3) wurde mit Piezo-Buzzer bewertet,
-//       seit dem Teamentscheid vom 29.10.2026 haben alle Varianten einen Lautsprecher.
-// TODO: Weitere Abweichungen begründen: Simulator (Spass 10 vs. 9, wegen Rerun?) und
-//       Reaktion/Emotion Schnell 4 vs. Stabil 3.
+//       seit dem Teamentscheid vom 29.10.2026 haben alle Varianten einen Lautsprecher;
+//       Abweichung Reaktion/Emotion Schnell 4 vs. Stabil 3 begründen.
 // TODO: Kriterien Kosten/Budget und Gewicht fehlen in der NWA, obwohl Risiken R03 (Gewicht, R = 16) und
 //       R20 (Budget, R = 12) hoch bewertet sind. Ergänzen oder im Text begründen.
 
@@ -456,5 +458,10 @@ Der Nutzwert beträgt bei maximal 10 Punkten 7.65 für «Schnell», 7.91 für «
 
 Das Team verfolgt die Variante «Spass» (@kap-variante-spass) weiter. Sie bildet zusammen mit der gemeinsamen Basis die Grundlage für das Lösungskonzept (@kap-loesungskonzept).
 
-// TODO: Entscheid begründen (Rückmeldung/Analyse): geringe Abstände der Nutzwerte diskutieren
+// Begründung neu (Claude, 04.12.2026) aus @tab-nutzwertanalyse abgeleitet.
+
+#thema[Begründung des Entscheids]
+Die Abstände der Nutzwerte sind mit 0.30 Punkten zwischen «Spass» und «Stabiles System» bzw. 0.56 Punkten zu «Schnell» klein. Der Entscheid hängt trotzdem nicht von der Gewichtung ab: «Spass» ist in keinem Kriterium schlechter bewertet als eine der beiden anderen Varianten und in mehreren Kriterien besser. Gegenüber «Stabiles System» kommt der Vorsprung aus der Energie (+0.15, LiFePO4-Akku), der Reaktion/Emotion (+0.09) und dem Simulator (+0.06). Gegenüber «Schnell» kommt zusätzlich der Antrieb mit Encoder hinzu (+0.27). Jede andere Gewichtung der Kriterien würde «Spass» deshalb ebenfalls vorne oder gleichauf sehen.
+
+Die Unterschiede liegen allerdings in Kriterien, die nur wenig zum Gesamterfolg beitragen. Bei den hoch gewichteten Kriterien wie Rechenplattform, Steuerung oder Kommunikation wählen alle Varianten dieselbe Lösung. Der Entscheid für «Spass» ist damit vor allem ein Entscheid für die Ausprägungen, in denen sich die Varianten unterscheiden: Knickbeine mit Servos, LiFePO4-Akku, ausgeprägtere Reaktionen und ein Simulator mit Visualisierung. Die Risiken dieser Wahl, insbesondere Drehmoment und Gewicht der Beine (R23, R24), wurden im Beinprüfstand untersucht (@kap-test-beinpruefstand).
 //       (Sensitivität), Kosten und Gewicht berücksichtigen, Bezug zu Risiken R03 und R20.

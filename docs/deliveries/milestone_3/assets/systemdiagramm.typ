@@ -1,13 +1,8 @@
 // ─────────────────────────────────────────────────────────────
 //  Systemdiagramm (Blockschema Elektronik), nativ in Typst im einheitlichen Diagramm-Stil
 //  Vorlage: «Systemdiagramm_v3.png» (OneDrive, Abgaben/Schlussdokumentation, 25.11.2026)
-//  Alle Beschriftungen 1:1 aus dem Original übernommen (Wortlaut und Schreibweise unverändert).
-//  Neu ist nur die Darstellung (Farben, Schrift, Pfeile) und die Legende.
+//  Schreibweisen und optionale Sensoren gemäss Pinbelegung V2 bereinigt.
 //  Wird in «chapters/loesungskonzept.typ» per #include eingebunden.
-//
-//  TODO(inhalt): Durch Verfassende prüfen (bewusst nicht geändert):
-//    «PMW» statt «PWM» (Servo Kopf/Schwanz); «Led-control» beim Pico, obwohl die
-//    LED-Matrix laut Pinbelegung am Raspberry Pi hängt; IMU laut Pinbelegung optional.
 // ─────────────────────────────────────────────────────────────
 #import "../../../library/diagramme.typ": *
 
@@ -23,13 +18,13 @@
 
 #box(width: 15.6cm, height: 13.1cm, {
   // ── Raspberry Pi 4 ──
-  block-at(cx, 0, bc, 2.3, art: "rechner", [RaspberryPi 4#text(weight: "regular")[:]],
-    untertitel: [Objekt-, Gesten-, Spracherkennung, Audio-Ausgabe, Ablauflogik])
-  block-at(sx, 0.15, bs, hb, [Kamera-Modul])
+  block-at(cx, 0, bc, 2.3, art: "rechner", [Raspberry Pi 4#text(weight: "regular")[:]],
+    untertitel: [Objekt-, Gesten-, Spracherkennung, Audio-Ausgabe, LED-Matrix, Ablauflogik])
+  block-at(sx, 0.15, bs, hb, [USB-Kamera (OV4689)])
   block-at(sx, 1.35, bs, hb, [USB-Mikrofon])
   block-at(ax, 0.15, bs, hb, art: "aktor", [USB-Lautsprecher])
-  block-at(ax, 1.35, bs, hb, art: "aktor", [Led-Matrix])
-  pfeil-h(sx + bs, cx, 0.15 + hb / 2, label: [CSI (Flachbandkabel)])
+  block-at(ax, 1.35, bs, hb, art: "aktor", [LED-Matrix])
+  pfeil-h(sx + bs, cx, 0.15 + hb / 2, label: [USB])
   pfeil-h(sx + bs, cx, 1.35 + hb / 2, label: [USB])
   pfeil-h(cx + bc, ax, 0.15 + hb / 2, label: [USB])
   pfeil-h(cx + bc, ax, 1.35 + hb / 2, label: [I2C])
@@ -38,13 +33,13 @@
   pfeil-v(cx + bc / 2, 2.3, 3.3, label: [UART], beide: true)
 
   // ── Raspberry Pi Pico 2 ──
-  block-at(cx, 3.3, bc, 9.0, art: "rechner", [RaspberryPi Pico 2#text(weight: "regular")[:]],
-    untertitel: [Motorsteuerung, Led-control, IMU, Ultraschallsensor, Akkuüberwachung])
+  block-at(cx, 3.3, bc, 9.0, art: "rechner", [Raspberry Pi Pico 2#text(weight: "regular")[:]],
+    untertitel: [Motorsteuerung, IMU (opt.), Ultraschallsensor, Akkuüberwachung])
 
   let sensoren = (
-    ([IMU], [I2C]),
+    ([IMU (optional)], [I2C]),
     ([Ultraschallsensor], [2x GPIO]),
-    ([Stromsensor], [I2C]),
+    ([Stromsensor (optional)], [I2C]),
     ([Encoder links], [2x GPIO A/B]),
     ([Encoder rechts], [2x GPIO A/B]),
     ([Not-Aus (Überwachung)], [1x GPIO]),
@@ -57,10 +52,10 @@
   }
 
   let aktoren = (
-    ([Servo Beine 4x], [4x Gpio (PWM)]),
-    ([Servo Kopf], [1x Gpio (PMW)]),
-    ([Servo Schwanz], [1x Gpio (PMW)]),
-    ([H-Brücke Motortreiber], [4x Gpio]),
+    ([Servo Beine 4x], [4x GPIO (PWM)]),
+    ([Servo Kopf], [1x GPIO (PWM)]),
+    ([Servo Schwanz], [1x GPIO (PWM)]),
+    ([H-Brücke Motortreiber], [4x GPIO]),
   )
   for (i, (name, sig)) in aktoren.enumerate() {
     block-at(ax, zeile(i), bs, hb, art: "aktor", name)

@@ -63,7 +63,7 @@ MS3 ist der letzte Meilenstein für die Zulassung zum Kompetenznachweis. Danach 
 
 ## H. Offenes Team-Feedback (Notiz 13.11.)
 - [ ] 4.1: Tabelle rausnehmen
-- [ ] IMU als Backup beschreiben
+- [x] IMU als Backup beschreiben
 - [ ] Kapitel besser untereinander verlinken
 ## I. Einheitlicher Grafikstil
 Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte und Hilfsfunktionen: `docs/library/diagramme.typ` (Schrift Inter, Linien 0.8 pt #374151, Rechner #1f2937, Sensor blau, Aktor orange, Legende). Referenzbeispiel: Systemdiagramm (`milestone_3/assets/systemdiagramm.typ`). Im Code markiert mit `TODO(grafik-stil)` → `grep -rn "TODO(grafik-stil)" docs/`.
@@ -83,28 +83,33 @@ Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte un
 Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = überholt durch neueren Stand · **Fehlt** = Inhalt noch nicht geschrieben · **Prüfen** = von Verfassenden bestätigen lassen
 
 ### Entscheide im Team
-- [ ] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung)
+- [x] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung) *(Entscheid 04.12.: Raspberry Pi 4 ist fix; Pi 5 nur als Rückfalloption im Risikomanagement)*
 - [ ] **Hauptschalter:** ADC oder Hilfskontakt (Pinbelegung, Energieversorgung)
 - [ ] **Akkuüberwachung:** Stromsensor INA228 oder nur Spannungsmessung (beide Varianten im Energie-Text, Stromsensor in der Pinbelegung optional)
 - [ ] **Bedeutung der Risikostufen 1–4** definieren (`projektmanagement.typ`, @tab-risiko-skala)
 
 ### 1 Zusammenfassung, 2 Einleitung
-- [ ] **Fehlt:** Zusammenfassung / Abstract (`zusammenfassung.typ`)
-- [ ] **Fehlt:** Einleitung: Ausgangslage, Zielsetzung, Aufbau des Berichts (`einleitung.typ`)
+- [x] **Fehlt:** Zusammenfassung / Abstract (`zusammenfassung.typ`) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [x] **Fehlt:** Einleitung: Ausgangslage, Zielsetzung, Aufbau des Berichts (`einleitung.typ`) *(Entwurf PR 25, 04.12.: bitte prüfen)*
 
 ### 3.1 Projektmanagement
-- [ ] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist, Review/Retro), Projektsupport (Tools, Repositories)
+- [x] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist), Projektsupport (Tools, Repositories) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Ist-Zeiten Sprint 6 in `Sprintplanung_v1.xlsx` nachtragen (erst 4 von 12 Aufgaben erfasst), dann @tab-sprints nachführen
+- [ ] **Fehlt:** Findings aus Review und Retrospektive pro Sprint (in den Unterlagen nicht festgehalten, Input Team)
+- [ ] **Prüfen:** Einsatz von KI-Werkzeugen (Code, Dokumentation) im Bericht offenlegen? Entscheid Team (`projektmanagement.typ` @kap-projektsupport)
 - [ ] **Prüfen:** Rollen seit MS1 geändert? (z. B. Verantwortung Simulator, Testnachweis)
-- [ ] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1)
+- [x] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Prüfen:** Risikobewertungen nach den Tests von Sprint 6 neu beurteilen (R13/R23, R17/R18, R19); seit MS2 unverändert
 - [ ] **Prüfen:** R13 «Nicht genug Drehmoment» und R23 «Beinmechanismus» überschneiden sich; R03/R14/R24 (Gewicht) ebenfalls. Zusammenlegen oder abgrenzen
 - [ ] **Prüfen:** Spalte «Funktion» der Risiken ist im Excel nicht erfasst (aus dem Inhalt abgeleitet)
 - [ ] **Veraltet:** R06 «Audioortung» – Antwort der Betreuung festhalten (W = 0 bedeutet geklärt?)
 
 ### 3.2 Technische Anforderungen
-- [ ] **Fehlt:** Anforderungsliste (aktualisierter Stand). Der Versuchsbericht verweist auf Anforderungen 1.02 und 1.11, die im Bericht noch nicht stehen (`anforderungen.typ`)
+- [x] **Fehlt:** Anforderungsliste (aktualisierter Stand). Der Versuchsbericht verweist auf Anforderungen 1.02 und 1.11, die im Bericht noch nicht stehen (`anforderungen.typ`) *(PR 25: Liste aus MS1 + 1.13 akustisches Signal; Verweis im Versuchsbericht auf 1.09 korrigiert)*
+- [ ] **Veraltet:** `Anforderungsliste.docx` (Teams) hat eine andere Nummerierung als der Bericht (z. B. 1.11 = Sitz/Platz, 1.12 = akustisches Signal) und die Änderungen aus der Rückmeldung MS1 nicht. Word nachführen
 
 ### 3.3 Funktionszerlegung und Technologierecherche
-- [ ] **Fehlt:** Teilfunktionen je Funktionsbereich beschreiben (Rückmeldung MS1 «Genügend detailliert?»)
+- [x] **Fehlt:** Teilfunktionen je Funktionsbereich beschreiben (Rückmeldung MS1 «Genügend detailliert?») *(Entwurf PR 25, 04.12.: bitte prüfen)*
 - [ ] **Prüfen:** Stereo-Kamera mit Bewertung 9, obwohl im morphologischen Kasten verworfen
 
 ### 3.4 Lösungsfindung und Bewertung
@@ -112,51 +117,57 @@ Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = über
 - [ ] **Widerspruch:** Navigation der gemeinsamen Basis setzt Rad-Encoder voraus – für Variante «Schnell» klären
 - [ ] **Fehlt:** Akkuüberwachung «Stabiles System» im Word nicht beschrieben
 - [ ] **Prüfen:** Gewichtung Reaktion/Emotion (1.3 %), Bewertung «Stabiles System» mit Piezo-Buzzer (Word nachführen)
-- [ ] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-basis-ablauflogik im Lösungskonzept)
+- [x] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-zustandsablauf im Lösungskonzept)
 - [ ] **Fehlt:** Kriterien Kosten/Budget und Gewicht fehlen in der Nutzwertanalyse (Risiken R03, R20)
-- [ ] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren
+- [x] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren *(Entwurf PR 25, 04.12.: bitte prüfen)*
 
 ### 3.5 Lösungskonzept
 Allgemein
-- [ ] **Fehlt:** Übersichtszeichnung mit wichtigsten Dimensionen, Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste
-- [ ] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder)
+- [x] **Fehlt:** Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Übersichtszeichnung bzw. Rendering aus dem CAD mit wichtigsten Dimensionen (Mechanik; CAD liegt nur als NX-.prt vor)
+- [ ] **Veraltet:** `Komponentenwahl_provisorisch.xlsx`: Pi Camera Module 3 als bestellt markiert (gewählt ist OV4689), Akku «6Ah» vs. Link 4 Ah
+- [x] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder) *(Entwurf PR 25: Lee/Jan prüfen Masse, Material ABS/PLA, Befestigung Radmotoren)*
 - [ ] **Fehlt:** Verbindungstext zum Systemdiagramm, Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» (in MS2 leer)
 
 Elektronik und Energieversorgung
-- [ ] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
+- [x] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
 - [ ] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen
 - [ ] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung)
 - [ ] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19)
-- [ ] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
-- [ ] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
+- [x] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
+- [x] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
 - [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
 - [ ] **Prüfen:** Gewichtsabschätzung (Akku 630 g, 6 Servos 298 g) mit gewählten Komponenten abgleichen
 
 Software
-- [ ] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
-- [ ] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
-- [ ] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2
+- [x] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
+- [x] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
+- [x] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2 *(geprüft: bis 6 fehlende Frames werden überbrückt, bei anhaltendem Verlust hält «searching» weiterhin an → als Risiko in @kap-zustandsablauf festgehalten)*
 
 Schnittstellen und Berechnungen
-- [ ] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx`
+- [x] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx` *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Entscheid:** UART-Protokoll festlegen: JSON oder binäres Bitfeld (Kommentar SAFE), Not-Aus in der Telemetrie (Traktanden 27.11.), `sitz`/`platz` oder `legs_front`/`legs_back`, `heading_rad` ohne IMU
+- [ ] **Widerspruch:** Motortreiber: Energie-Text/Komponentenwahl L298N, Testbericht Motorenansteuerung DRI0002
 - [ ] **Falsch:** UART: Das 50-Hz-JSON-Messpaket (ca. 350 B) passt bei 115200 Baud nicht auf die Leitung (17.5 statt 11.5 kB/s). Baudrate, Rate oder Format anpassen
-- [ ] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht)
+- [x] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Prüfen:** Fahrgeschwindigkeit unter Last messen (theoretisch 1 m/s bei 240 min⁻¹, @kap-ber-geschwindigkeit)
 
 Simulator (PR 19)
 - [ ] **Fehlt:** Viewer-Screenshot (800 × 500) durch schärferen ersetzen, aufgenommen während einer Suche
 - [ ] **Prüfen:** Annahmen im Robotermodell mit der Mechanik prüfen (Rumpf/Kopf, 2.8 kg, PLA-Dichte, Federrate 600 N/m, Servowelle). Klären, ob die Servolast 0.61 → 0.35 Nm im Bericht bleibt
 
 ### 3.6 Testnachweis
-- [ ] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden); weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
+- [x] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden) *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Fehlt:** Weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
 - [ ] **Widerspruch:** Objekterkennung YOLO-World: Tabelle 2/3 TP und 1/2 FP, Text 1/3 erkannt und beide Negativbilder korrekt
 - [ ] **Fehlt:** Quelle für Whistle; Begründung, weshalb Picovoice Rhino nicht getestet wurde
 - [ ] **Prüfen:** Spracherkennung «Unterscheidung eigenständiger Befehle muss verbessert werden» – mit Software.docx (Reaktion auf exaktes Zwischenergebnis) noch aktuell?
 - [ ] **Veraltet:** Rechenauslastung (@kap-test-cpu) rechnet mit YOLOE-26n; nachtrainiertes Modell auf dem Pi 4 messen (Inferenzzeit, CPU) (PR 18)
 - [ ] **Prüfen (PR 18):** Bestätigen, dass «sim-real-final» (Prüfstand Lauf 4) der exportierte best.pt aus «sim-real-2» ist
-- [ ] **Widerspruch (PR 18):** Konfusionsmatrix, Spalte «background» (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt) passt nicht zur Precision 0.983 (vermutlich tiefere Konfidenzschwelle bei Ultralytics). Klären, bevor sie im Text erwähnt wird
+- [x] **Widerspruch (PR 18):** Konfusionsmatrix, Spalte «background» (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt) passt nicht zur Precision 0.983 (vermutlich tiefere Konfidenzschwelle bei Ultralytics). Klären, bevor sie im Text erwähnt wird *(geklärt & in `anhang.typ` erklärt: Ultralytics nutzt conf=0.25 für die Matrix vs. F1-optimaler Schwellwert für Precision)*
 - [ ] **Veraltet (PR 18):** Messung auf realen Bildern (Tabelle «Erkennungsrate auf 76 realen Bildern») mit sim-real-final wiederholen
 - [ ] **Prüfen (PR 18):** Anzahl Bilder pro Feld im Prüfstand-Farbfeld prüfen (Randfelder evtl. nur wenige Bilder)
-- [ ] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP
+- [x] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP *(getestet und bestanden, am 04.12. eingetragen)*
 - [ ] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
 - [ ] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang
 
@@ -164,14 +175,20 @@ Simulator (PR 19)
 - [ ] **Prüfen:** Datenschutz (PR 20): Trainingsdaten mit Personen (Klasse «person», reale Bilder) – Einverständnis vorhanden?
 
 ### 4 Schlussdiskussion
-- [ ] **Fehlt:** Nachhaltigkeit (quantitativ), Kosten und Funktionserfüllung, Offene Punkte/Risiken PREN2, Reflexion Arbeitsweise
+- [x] **Fehlt:** Kosten und Funktionserfüllung, Offene Punkte/Risiken PREN2 *(Entwurf PR 25, 04.12.: bitte prüfen)*
+- [ ] **Teilweise:** Nachhaltigkeit: Gerüst mit vorhandenen Zahlen (PR 25). Fehlt: gedruckte Masse und Druckzeit (Slicer/CAD), graue Energie mit Quelle, Akku-Zyklen
+- [ ] **Fehlt:** Reflexion Arbeitsweise und Zusammenarbeit (Input Team: Stichworte pro Person)
+- [ ] **Fehlt:** 3D-Druck-Menge ausweisen (Anforderung 5.03) und HSLU-Lagermaterial (50 %) im Budget kennzeichnen
+- [ ] **Widerspruch:** `PREN-Budget.xlsx` vs. Komponentenwahl: gekaufte «Räder und Lenkrolle» (gewählt: gedruckte Räder), «RGB-Kamera» CHF 20.78 (gewählt: OV4689)
+- [ ] **Fehlt:** Kunststück festlegen (Anforderung 2.09; im Konzept nicht beschrieben)
 - [ ] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19)
 - [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
 
 ### 5/6 Quellen und Anhang
-- [ ] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
-- [ ] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
+- [x] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
+- [x] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
 - [ ] **Fehlt:** Inhalt des elektronischen Anhangs (ZIP): Testprotokolle (Versuchsbericht Beinprüfstand 02.12., Testbericht Motorenansteuerung), Sitzungsprotokolle, Berechnungen, MkDocs-Doku von pren-software (PR 19)
+- [ ] **Fehlt:** Sitzungsprotokolle: im Teams-Ordner nur SW2–SW4, Traktanden bis 27.11. (Eric/Samuel)
 - [ ] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang)
 
 ### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)
@@ -196,17 +213,17 @@ Positiv vermerkt (Häkchen, nichts zu tun): Einleitung (S. 1), Soll-Ist-Vergleic
 |---|---|---|
 | 3.2 Morph. Kasten, S. 5 (`loesungsfindung.typ` @fig-morph-kasten) | «Die einzigen Bilder – schade»: Die Design-Skizzen A/B/C im Kasten sind die einzigen Bilder der Beinvarianten. Mehr Skizzen/Bilder zeigen (z. B. Designvarianten als eigene Abbildung, Übersichtszeichnung) | offen |
 | 4.1 Übersicht, S. 6 (@tab-varianten-uebersicht) | «Skizze A / Skizze C – wo? Link»: Auf die Skizzen wird verwiesen, sie sind aber nirgends als Abbildung referenzierbar. Abbildung der Designvarianten einfügen und verlinken (auch in den Varianten «Schnell» und «Spass», Mechanik/Design) | offen |
-| 4.1 Übersicht, S. 6 (@tab-varianten-uebersicht) | «Aussage Tabelle? Schlussfolgerung? Siehe Kap. 4.2?»: Tabelle steht ohne Aussage da. Schlussfolgerung formulieren oder Tabelle herausnehmen (Team-Notiz 13.11. «4.1: Tabelle rausnehmen») | offen, siehe H |
-| 4.2.1 Fortbewegung, S. 8 (@kap-basis-fortbewegung) | Skizze «Vorteile / Risiken»: Als einziger Abschnitt der gemeinsamen Basis ohne Vorteile-/Risiken-Box. Box ergänzen | offen |
+| 4.1 Übersicht, S. 6 (@tab-varianten-uebersicht) | «Aussage Tabelle? Schlussfolgerung? Siehe Kap. 4.2?»: Tabelle steht ohne Aussage da. Schlussfolgerung formulieren oder Tabelle herausnehmen (Team-Notiz 13.11. «4.1: Tabelle rausnehmen») | erledigt (Stand docs/milestone-3, 04.12.) |
+| 4.2.1 Fortbewegung, S. 8 (@kap-basis-fortbewegung) | Skizze «Vorteile / Risiken»: Als einziger Abschnitt der gemeinsamen Basis ohne Vorteile-/Risiken-Box. Box ergänzen | erledigt (Stand docs/milestone-3, 04.12.) |
 | 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «Entsprechend voll Sensor-Fusion»: Das Vergleichen von Encoder und IMU mit «Mittelungsverfahren» als Sensorfusion benennen und das Verfahren konkretisieren (z. B. Komplementär- oder Kalman-Filter) | offen |
-| 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «VSLAM – Verweis»: Quelle für SLAM/VSLAM fehlt im Lösungskonzept (in der Technologierecherche ohne Quelle). Zudem SLAM und V-SLAM getrennt betrachten (MS1) | offen, siehe J |
+| 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «VSLAM – Verweis»: Quelle für SLAM/VSLAM fehlt im Lösungskonzept (in der Technologierecherche ohne Quelle). Zudem SLAM und V-SLAM getrennt betrachten (MS1) | erledigt (Stand docs/milestone-3, 04.12.) |
 | 4.2.3 Navigation, S. 9 (@kap-basis-navigation) | «Stimmt die Behauptung?»: Aussage «zu rechenintensiv und mit dem Budget nicht umsetzbar» belegen (Zahlen, Quelle) oder abschwächen | offen |
-| 4.2.3 Navigation (@kap-basis-navigation) | IMU als Backup beschreiben (Besprechung 13.11.) | offen, siehe H/J |
+| 4.2.3 Navigation (@kap-basis-navigation) | IMU als Backup beschreiben (Besprechung 13.11.) | erledigt (Stand docs/milestone-3, 04.12.) |
 | 4.2.5 Objekterkennung, S. 10 (@kap-basis-erkennung) | «2× verweisen»: Quellen für YOLOE-26n und das NCNN-Format. YOLOE ist inzwischen zitiert (@ultralytics-yoloe), NCNN noch nicht. Text wird durch das nachtrainierte YOLO26n ohnehin ersetzt (PR 18) | teilweise |
 | 4.2.5 Spracherkennung, S. 11 (`loesungskonzept.typ` Spracheingabe) | «Vosk ?»: Quelle bzw. kurze Erklärung zu Vosk. Im MS3-Text mit @vosk zitiert | erledigt |
 | 4.2.7 Simulationsumgebung, S. 12 (@kap-simulator) | «Verweise» bei MediaPipe, Vosk, Knochenerkennung, Webots, CoppeliaSim, Gazebo, ROS 2: Quellen fehlten. Text durch das Kapitel Simulator ersetzt (PR 19). Dort werden MediaPipe und Vosk (@tab-simulator-ersatz) ohne Quelle genannt (zitiert erst in @kap-basis-erkennung), Webots/Gazebo/ROS 2 nicht mehr. Beim ersten Nennen zitieren | teilweise |
 | 4.3–4.5 Varianten, S. 13 (@kap-variante-schnell ff.) | «Einleitung, Verweis morph. Kasten»: Jede Variante mit einem einleitenden Satz beginnen und auf die gewählte Linie im morphologischen Kasten verweisen | offen |
-| 4.3.1 «Schnell», Antrieb, S. 13 (@kap-schnell-mechanik) | «Navigation? IMU reicht nicht → Risiko» und Skizze «Vorteile / Risiken»: Ohne Encoder reicht die IMU für die Navigation vermutlich nicht. Als Risiko festhalten und für den Antrieb eine Vorteile-/Risiken-Box ergänzen (Widerspruch Encoder auch in J) | offen |
+| 4.3.1 «Schnell», Antrieb, S. 13 (@kap-schnell-mechanik) | «Navigation? IMU reicht nicht → Risiko» und Skizze «Vorteile / Risiken»: Ohne Encoder reicht die IMU für die Navigation vermutlich nicht. Als Risiko festhalten und für den Antrieb eine Vorteile-/Risiken-Box ergänzen (Widerspruch Encoder auch in J) | erledigt (Stand docs/milestone-3, 04.12.) |
 | 4.5.4 «Spass», Simulation, S. 19 (@kap-variante-spass) | «(Abschnitt 4.2.7)» eingekreist: Querverweis als Link. Im MS3-Bericht als @kap-basis-simulation verlinkt | erledigt |
 | 5.1 Paarweiser Vergleich, S. 20 (@tab-paarweiser-vergleich) | «Bold»: Spalte mit den Kürzeln (Fb, De, An …) fett setzen, damit Zeilen- und Spaltenköpfe lesbar sind | offen |
 | Gesamter Bericht | Kapitel besser untereinander verlinken (Besprechung 13.11.); in MS3 weitgehend mit `@kap-…` umgesetzt, am Schluss nochmals durchsehen | teilweise, siehe H |

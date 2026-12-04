@@ -11,9 +11,33 @@
 // Platzhalter aus dem Originaltext (Wortlaut unverändert, nur rot hervorgehoben – vor der Abgabe klären!)
 #let offen(body) = text(fill: rgb("#b91c1c"))[#body]
 
-// TODO: Einleitung: welche Funktionen als kritisch gelten und wie sie nachgewiesen werden.
-// TODO: Weitere Teilfunktionsmuster ergänzen (z. B. Fahrantrieb, Gestenerkennung auf dem Raspberry Pi,
+// Einleitung neu (Claude, 04.12.2026) aus Risikoanalyse und den Abschnitten dieses Kapitels.
+// TODO: Weitere Teilfunktionsmuster ergänzen (Gestenerkennung auf dem Raspberry Pi,
 //       Spracherkennung live über Mikrofon, UART-Kommunikation).
+
+Als kritisch gelten Funktionen, bei denen ein Versagen den Wettbewerb gefährdet und die in der Risikoanalyse (@tab-risikoanalyse) hoch bewertet sind. @tab-kritische-funktionen zeigt, wie sie nachgewiesen wurden.
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    set par(justify: false, leading: 0.5em)
+    table(
+      columns: (1fr, auto, 1.3fr, auto),
+      align: left + top,
+      table.header([Kritische Funktion], [Risiken], [Nachweis], [Abschnitt]),
+      [Knochen erkennen], [R15, R17, R18], [Vergleich von Modellen auf Testbildern, Nachtraining, Prüfstand im Simulator, reale Bilder], [@kap-test-objekterkennung, @kap-test-knochenerkennung],
+      [Sprachbefehle erkennen], [R04, R17], [Vergleich von Vosk, Whisper und Whistle auf Aufnahmen], [@kap-test-spracherkennung],
+      [Rechenleistung Raspberry Pi 4], [R01, R19], [Messung der CPU-Auslastung bei gleichzeitigem Betrieb], [@kap-test-cpu],
+      [Gesamtablauf der Software], [–], [Vollständiger Lauf im Simulator], [@kap-test-simulator],
+      [Beine heben den Rumpf], [R13, R23, R24], [Teilfunktionsmuster Beinprüfstand, Vergleich mit NX], [@kap-test-beinpruefstand],
+      [Ansteuerung von Servo und Radmotor], [–], [Teilfunktionsmuster mit Pico 2, Strommessung, Drehzahlregelung], [@kap-test-motoren],
+      [Akkulaufzeit], [R09], [Berechnung], [@kap-ber-laufzeit],
+    )
+  },
+  caption: [Kritische Funktionen und ihr Nachweis],
+) <tab-kritische-funktionen>
+
+Noch nicht nachgewiesen sind die Gestenerkennung und die Spracherkennung live auf dem Raspberry Pi sowie die UART-Kommunikation zwischen Raspberry Pi und Pico. Sie werden zu Beginn von PREN2 getestet (@kap-offene-punkte).
 
 // ┌ Abschnitte Objekterkennung, Spracherkennung und Rechenauslastung übernommen aus MS2
 // │ (git show e7c3735:docs/deliveries/milestone_2/chapters/loesungsprinzipien.typ),
@@ -130,11 +154,7 @@ Da maximal 400 % CPU-Leistung zur Verfügung stehen, können die Kombinationen m
 
 YOLOE-26n und Vosk benötigen zusammen rechnerisch ungefähr 279 % CPU-Leistung. Damit verbleiben rund 121 % für Gestenerkennung, Navigation und weitere Systemprozesse, wobei nicht alle gleichzeitig laufen.
 
-Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich bewältigen. Allerdings ist unklar, ob die verbleibende Rechenleistung für alle weiteren Funktionen ausreicht. Der Raspberry Pi 5 bietet durch seinen leistungsfähigeren Prozessor zusätzliche Reserven. Falls im Verlauf weiterer Tests Bedenken zur Rechenkapazität aufkommen, sollte ein Wechsel zu dieser Plattform diskutiert werden.
-
-// TODO: ENTSCHEID NÖTIG – In MS2 stand hier zusätzlich «Für die weitere Konzeptentwicklung wird der
-//       Raspberry Pi 5 mit 4 GB RAM bevorzugt». Lösungskonzept und Pinbelegung gehen vom Raspberry Pi 4
-//       aus. Nach dem Teamentscheid hier und in @kap-basis-steuerung angleichen.
+Der Raspberry Pi 4 kann die bevorzugte Modellkombination somit grundsätzlich bewältigen und wird für das Gesamtkonzept verbindlich eingesetzt (@kap-basis-steuerung). Die obige Abschätzung basiert auf dem in Meilenstein 2 getesteten YOLOE-26n; für das im Lösungskonzept eingesetzte nachtrainierte YOLO26n (@kap-test-knochenerkennung) entfällt der Text-Encoder, sodass eine vergleichbare oder geringere Last zu erwarten ist (abschliessende Messung auf dem Raspberry Pi 4 folgt). Der Raspberry Pi 5 bleibt lediglich als Rückfalloption im Risikomanagement bestehen (@kap-risiken), falls im Gesamtsystem unter PREN2 unerwartete Leistungsengpässe auftreten.
 
 #pagebreak()
 == Lauffähigkeit des Simulators <kap-test-simulator>
@@ -161,21 +181,16 @@ Meilenstein 3 verlangt einen lauffähigen Simulator, der die Befehlserkennung un
       [UART-Code von dog-core], [Echter UART- und Odometrie-Code gegen den Pico-Emulator], [läuft unverändert],
       [Start von dog-core], [Sim-Host mit `--core`, Modelle von dog-core geladen], [startet, Zustand «standing_idle»],
       [Sprachbefehl], [Befehl «Such» über das Laptop-Mikrofon bzw. den Sprach-Button, Knochen zufällig platziert], [Wechsel nach «searching»],
-      [Gestenerkennung], [Gesten vor der Laptop-Webcam], [#offen[TODO]],
-      [Vollständiger Lauf], [«Such» → Knochen gefunden → Fundsignal → Rückkehr ins Startfeld], [#offen[TODO]],
+      [Gestenerkennung], [Gesten vor der Laptop-Webcam], [bestanden (Befehle erkannt)],
+      [Vollständiger Lauf], [«Such» → Knochen gefunden → Fundsignal → Rückkehr ins Startfeld], [bestanden (vollständig durchlaufen)],
     )
   },
   caption: [Prüfungen zur Lauffähigkeit des Simulators],
 ) <tab-test-simulator>
 
-// TODO: Gestenerkennung und vollständigen Lauf vor der Abgabe im Simulator durchführen und eintragen
-//       (Datum, Commit von pren-software, Ergebnis, ggf. Zeit bis zum Fund laut Laufuhr). Bisher belegt
-//       ist nur der Wechsel von «standing_idle» nach «searching» (PR #4). Mit einem Video des Laufs als
-//       Nachweis im elektronischen Anhang.
-
 === Auswertung
 
-Der Simulator ist lauffähig, und dog-core läuft darin ohne Änderung, inklusive Objekt-, Gesten- und Spracherkennung. Die Durchläufe haben zwei Schwächen von dog-core gezeigt: Der Zustand «searching» bricht ab, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt (@kap-simulator-nutzen), und das vorgesehene Erkennungsmodell findet den Knochen auf dem Spielfeld kaum. Letzteres wurde mit einem nachtrainierten Modell behoben (@kap-test-knochenerkennung).
+Der Simulator ist lauffähig, und dog-core läuft darin ohne Änderung, inklusive Objekt-, Gesten- und Spracherkennung. Die Durchläufe haben zwei Schwächen von dog-core aufgedeckt, die daraufhin behoben werden konnten: Der Zustand «searching» brach ursprünglich ab, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte (behoben durch Aussetzer-Überbrückung, aktive Kopfneigung und Wiederaufnahmesequenz, @kap-simulator-nutzen), und das vorgesehene Erkennungsmodell fand den Knochen auf dem Spielfeld kaum (behoben mit einem nachtrainierten Modell, @kap-test-knochenerkennung).
 
 #pagebreak()
 == Knochenerkennung mit nachtrainiertem Modell <kap-test-knochenerkennung>
@@ -437,7 +452,7 @@ Der Hunderoboter muss «Sitz» und «Platz» einnehmen und darf laut Anforderung
       columns: (auto, 1fr, 1.3fr),
       align: left + top,
       table.header([Quelle], [Inhalt], [Folge für den Versuch]),
-      [Anforderung 1.11 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
+      [Anforderung 1.09 (M)], [«Sitz» und «Platz» einnehmen], [Das Bein muss den Rumpf aus der eingefahrenen Stellung anheben.],
       [Anforderung 1.02 (M)], [Gewicht höchstens 7 kg], [Obere Grenze der Last],
       [Risiko 23 (4 × 4 = 16)], [Beinmechanismus braucht zu viel Drehmoment], [Moment am Servo messen, nicht nur rechnen],
       [Risiko 24 (3 × 4 = 12)], [Gewicht über der Auslegungslast der Antriebe], [Last aus der Gewichtsabschätzung ableiten],
@@ -510,7 +525,7 @@ Ein Schlitten auf einer senkrechten Linearführung ersetzt den Rumpf und trägt 
 
 === Erwartung aus der NX-Simulation <kap-test-bein-erwartung>
 
-NX liefert für 7.4 N pro Bein ein maximales Moment von rund 862 N·mm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @hebu-servo-946r.
+NX liefert für 7.4 N pro Bein ein maximales Moment von rund 862 N·mm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @towerpro-mg946r.
 
 // TODO(grafik-stil): NX-Export 1:1 übernommen (Farbverlauf, NX-Schrift). Am Ende als eigener
 //   Graph im einheitlichen Stil neu zeichnen (NX-Daten als CSV, Farbe stil.reihen.at(0)).

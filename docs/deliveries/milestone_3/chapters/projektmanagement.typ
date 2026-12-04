@@ -73,7 +73,15 @@
 
 == Projektziele <kap-projektziele>
 
-// TODO: Projektziele des Teams.
+// Neu geschrieben (Claude, 04.12.2026) auf Basis der Aufgabenstellung, der Anforderungsliste und der Planung.
+// TODO: Projektziele im Team bestätigen (insbesondere die Teamziele zu Budget und Terminen).
+
+Ziel von PREN ist ein autonomer, hundeähnlicher Roboter, der Sprach- und Gestenbefehle erkennt, einen Knochen im Suchfeld selbstständig findet und ins Startfeld zurückkehrt @aufgabe. In PREN1 entwickelt das Team dafür das Lösungskonzept; in PREN2 wird auf dieser Grundlage ein Funktionsmuster gebaut und im Wettbewerb geprüft @aufgabe. Daraus leiten sich die Projektziele für PREN1 ab:
+
+- *Produktziel:* Ein freigegebenes Gesamtkonzept, mit dem sich die Anforderungen aus @kap-anforderungen in PREN2 umsetzen lassen, insbesondere die Suche des Knochens innerhalb von 2 min (Anforderung 2.04) und die Befehle «Sitz», «Platz», «Auf», «Hier», «Brav» und «Such».
+- *Verifikation:* Die kritischen Funktionen sind mit Teilfunktionsmustern, Messungen oder Berechnungen nachgewiesen (@kap-testnachweis).
+- *Simulator:* Eine lauffähige erste Version des Simulators visualisiert die Befehlserkennung und die Objektsuche und erlaubt Tests ohne Hardware (@kap-simulator).
+- *Rahmenbedingungen:* Das Budget von CHF 200.– in PREN1 und CHF 500.– gesamt wird eingehalten (Anforderung 3.01, @kap-kosten), und alle Meilensteine werden fristgerecht abgegeben (@tab-meilensteine).
 
 == Projektorganisation und Rollen <kap-organisation>
 
@@ -103,15 +111,124 @@ Das Team 03 besteht aus sechs Mitgliedern aus den Studiengängen Maschinenbau, E
 
 == Umfang <kap-umfang>
 
-// TODO: Scope inkl. Resultate.
+// Neu geschrieben (Claude, 04.12.2026) auf Basis der Aufgabenstellung und der Sprintplanung.
+
+Der Umfang von PREN1 umfasst die Konzeptphase bis zum Schlussbericht am 08.01.2027. Dazu gehören die Anforderungsanalyse, die Technologierecherche, die Lösungsfindung, das Lösungskonzept, der Simulator und die Teilfunktionsmuster für die kritischen Funktionen. Nicht zum Umfang von PREN1 gehören der Bau des Gesamtfunktionsmusters und der Wettbewerb; beides folgt in PREN2 @aufgabe. Material, das in PREN1 für Teilfunktionsmuster beschafft wird, soll in PREN2 weiterverwendet werden. @tab-resultate zeigt die Resultate von PREN1 und ihren Stand zur Abgabe von Meilenstein 3.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (1.2fr, 1fr, auto),
+      align: left + top,
+      table.header([Resultat], [Stand Meilenstein 3], [Verweis]),
+      [Anforderungsliste], [nachgeführt], [@kap-anforderungen],
+      [Funktionszerlegung und Technologierecherche], [abgeschlossen (MS1)], [@kap-funktionszerlegung],
+      [Morphologischer Kasten, Lösungsvarianten, Nutzwertanalyse], [abgeschlossen (MS2)], [@kap-loesungsfindung],
+      [Lösungskonzept (Mechanik, Elektronik, Software)], [zur Freigabe], [@kap-loesungskonzept],
+      [Simulator, erste Version], [lauffähig], [@kap-simulator],
+      [Teilfunktionsmuster: Beinprüfstand, Motorenansteuerung], [aufgebaut und gemessen], [@kap-test-beinpruefstand, @kap-test-motoren],
+      [Tests Objekt-, Knochen- und Spracherkennung, Rechenauslastung], [durchgeführt], [@kap-testnachweis],
+      [Risikoanalyse], [nachgeführt], [@kap-risiken],
+      [Schlussbericht], [Abgabe 08.01.2027], [–],
+    )
+  },
+  caption: [Resultate von PREN1],
+) <tab-resultate>
 
 == Roadmap und Releaseplan <kap-roadmap>
 
-// TODO: Roadmap, initialer Releaseplan, Meilensteine.
+// Neu geschrieben (Claude, 04.12.2026). Quellen: «Projektplan_v1.xlsx» (Phasen), «Sprintplanung_v1.xlsx»
+// (Sprints), Aufgabenstellung (Meilensteine). Gantt-Plan aus MS1 nicht übernommen (Excel ist die Quelle).
+// TODO: Termine PREN2 (Releases, Wettbewerb) ergänzen, sobald die Aufgabenstellung PREN2 vorliegt.
+
+Das Projekt ist in vier Phasen gegliedert, die jeweils mit einem Meilenstein abschliessen (@tab-meilensteine). Innerhalb der Phasen wird in Sprints von zwei bis drei Wochen gearbeitet. Jeder Sprint hat ein Sprintziel und endet mit einem Zwischenstand, der in der wöchentlichen Teamsitzung besprochen wird. Der detaillierte Zeitplan mit allen Aufgaben pro Semesterwoche ist im Projektplan im Team-SharePoint abgelegt, die Sprints im Sprintplan (@kap-projektsupport).
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr, auto, auto),
+      align: left + top,
+      table.header([Phase], [Inhalt], [Sprints], [Meilenstein]),
+      [1 Projektplanung und Recherche], [Organisation, Anforderungsliste, Funktionszerlegung, Technologierecherche], [1–2], [MS1, 02.10.2026],
+      [2 Evaluation und Lösungsfindung], [Evaluation der Lösungsansätze, morphologischer Kasten, Nutzwertanalyse, Risikoanalyse], [3–4], [MS2, 30.10.2026],
+      [3 Konzeptionierung], [Komponentenauswahl, Teilfunktionsmuster, Energieversorgung, Softwarekonzept, Simulator], [5–6], [MS3, 04.12.2026],
+      [4 Schlussphase PREN1], [Offene Punkte aus MS3, Schlussbericht], [–], [Schlussbericht, 08.01.2027],
+    )
+  },
+  caption: [Roadmap PREN1],
+) <tab-roadmap>
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, auto, 1fr),
+      align: left + top,
+      table.header([Meilenstein], [Datum], [Inhalt]),
+      [Meilenstein 1], [02.10.2026], [Projektplanung: Risiken, Modell der Aufgabenstellung, Anforderungsliste, Technologierecherche],
+      [Meilenstein 2], [30.10.2026], [Evaluation und Lösungsfindung: Anforderungsliste, Lösungsvarianten, Nutzwertanalyse, Risikoanalyse],
+      [Meilenstein 3], [04.12.2026], [Freigabe Gesamtkonzept: Simulator, Dokumentation zu 80 %],
+      [Schlussbericht], [08.01.2027], [Dokumentation PREN1 (Teil der Modulendprüfung)],
+    )
+  },
+  caption: [Meilensteine PREN1],
+) <tab-meilensteine>
+
+*Releaseplan:* Jede Abgabe ist ein Release. Die Berichte werden im Repository «pren-docs» erstellt und pro Abgabe versioniert veröffentlicht (z. B. Meilenstein 1 als v1.0.0, Korrekturen als Patch-Versionen). Die Software im Repository «pren-software» wird pro Meilenstein mit dem abgegebenen Stand festgehalten (@kap-anhang-simulator).
 
 == Iterationen <kap-iterationen>
 
-// TODO: Pro Iteration: Zusammenfassung, Ziele und Zielerreichung, Aufwandschätzung und Controlling (Soll-Ist), Findings aus Review und Retrospektive.
+// Neu geschrieben (Claude, 04.12.2026). Quelle: «Sprintplanung_v1.xlsx» (Stand 04.12.2026),
+// Sprintziele und Bemerkungen aus dem Excel, Protokolle SW2–SW4, «Traktanden Meetings.docx».
+// TODO: Ist-Zeiten Sprint 6 nachtragen (im Excel erst 4 von 12 Aufgaben erfasst).
+// TODO: Findings aus Review und Retrospektive pro Sprint vom Team ergänzen (in den Unterlagen nicht festgehalten).
+
+Seit Meilenstein 1 wird jede Aufgabe mit einer geschätzten Soll-Zeit und der effektiv aufgewendeten Ist-Zeit erfasst. @tab-sprints fasst die Sprints zusammen. Die Abweichung ist negativ, wenn weniger Zeit aufgewendet wurde als geplant.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, auto, 1fr, auto, auto, auto, auto),
+      align: (x, _) => if x >= 3 { center + horizon } else { left + horizon },
+      table.header([Sprint], [Zeitraum], [Inhalt], [Aufgaben], [Soll (h)], [Ist (h)], [Abw. (h)]),
+      [1], [18.09.–01.10.2026], [Projektplanung], [4 / 4], [3], [3], [0],
+      [2], [25.09.–02.10.2026], [Technologierecherche, Abgabe MS1], [12 / 12], [24], [14.5], [−9.5],
+      [3], [02.10.–23.10.2026], [Evaluation der Lösungsansätze], [11 / 11], [22], [13.5], [−8.5],
+      [4], [16.10.–30.10.2026], [Auswahl Lösungsvarianten, Abgabe MS2], [4 / 4], [9], [8], [−1],
+      [5], [02.11.–13.11.2026], [Komponentenauswahl, Tests, erste Bestellung], [13 / 13], [29], [26], [−3],
+      table.cell(colspan: 3)[*Total Sprints 1–5*], [*44 / 44*], [*87*], [*65*], [*−22*],
+      [6], [16.11.–04.12.2026], [Hardware- und Softwaretests, Simulation, Abgabe MS3], [4 / 12], [41], [10.5#super[a]], [–],
+    )
+  },
+  caption: [Soll-Ist-Vergleich der Sprints (#super[a] nur abgeschlossene Aufgaben, Stand 04.12.2026)],
+) <tab-sprints>
+
+=== Sprints 1 und 2: Projektplanung und Technologierecherche
+
+*Ziel:* Projekt planen (Arbeitsbereiche, Modell der Aufgabenstellung, Anforderungsliste, Funktionszerlegung) und Technologien zu allen Teilfunktionen recherchieren. *Zielerreichung:* Alle 16 Aufgaben erledigt, Meilenstein 1 fristgerecht abgegeben. *Controlling:* In Sprint 2 lag der Aufwand 9.5 h (40 %) unter der Schätzung. Jedes Recherchethema war pauschal mit 2 h geplant; mehrere Themen (Steuerung, Simulator, Kommunikation, Material) waren nach 0.5 h erledigt. *Review:* Die Rückmeldung zu Meilenstein 1 wurde in der Sitzung vom 09.10.2026 besprochen (@tab-rueckmeldungen). Daraus folgte unter anderem der Soll-Ist-Vergleich in diesem Kapitel.
+
+=== Sprints 3 und 4: Evaluation und Auswahl der Lösungsvarianten
+
+*Ziel:* Lösungsansätze je Funktion evaluieren, Lösungsvarianten auswählen und bewerten, Gesamtlösungskonzept festlegen. *Zielerreichung:* Alle 15 Aufgaben erledigt, Meilenstein 2 fristgerecht abgegeben. *Controlling:* Sprint 3 lag 8.5 h (39 %) unter der Schätzung, Sprint 4 nur noch 1 h (11 %). Der morphologische Kasten war bereits vorher in der Gruppe besprochen worden. Die Risikoanalyse wird seither laufend ergänzt.
+
+=== Sprint 5: Komponentenauswahl, Tests, erste Bestellung
+
+*Ziel:* Finales Design des Prototyps anhand des Lösungskonzepts evaluieren, Komponenten auswählen und priorisierte Komponenten bestellen. *Zielerreichung:* Alle 13 Aufgaben erledigt (Beinprüfstand, Servo- und Motorauswahl, Energiekonzept, Systemdiagramm, Simulator-Setup, Softwarekonzept, Komponentenliste). *Controlling:* Mit −3 h (10 %) war die Schätzung deutlich genauer als in den ersten Sprints. Mehraufwand entstand beim Test des Ultraschallsensors (+1 h, Probleme mit der Entwicklungsumgebung) und bei der Logik des Roboters (+1 h). Bei der Auswahl des Antriebs musste nur die H-Brücke neu gesucht werden (−2 h).
+
+=== Sprint 6: Hardware- und Softwaretests, Simulation
+
+*Ziel:* Dokumentation vervollständigen, Ansteuerung der Hardware testen und Software im Simulator testen. *Zielerreichung (Stand Abgabe):* Beinprüfstand, Ansteuerung der Radmotoren, Strommessung sowie Dimensionierung von Akku und Energieversorgung sind abgeschlossen. Das UART-Protokoll, das Schema und PCB des 7.2-V-Wandlers, das finale Design sowie die Softwaretests im Simulator sind in Arbeit. *Controlling:* Für Sprint 6 sind 41 h geplant, deutlich mehr als in den bisherigen Sprints. Die abgeschlossenen Aufgaben liegen leicht über der Schätzung (z. B. Akkudimensionierung 4 h statt 3 h).
+
+=== Folgerungen für die Planung
+
+Über die Sprints 1–5 lag der Aufwand insgesamt 22 h (25 %) unter der Schätzung. Die grossen Abweichungen stammen aus den Recherchesprints mit pauschalen Schätzungen. Seit Sprint 5 werden die Aufgaben einzeln geschätzt, und die Abweichung liegt bei rund 10 %. Für PREN2 sollen Aufgaben weiterhin einzeln geschätzt und Bau- und Testaufgaben grosszügiger geplant werden, da dort Lieferzeiten und Fehlersuche schwer vorhersehbar sind.
 
 == Risikomanagement <kap-risiken>
 
@@ -120,7 +237,15 @@ Das Team 03 besteht aus sechs Mitgliedern aus den Studiengängen Maschinenbau, E
 // │ nur Rechtschreibung und Grammatik korrigiert. Neu gegenüber MS2: R22–R24.
 // │ «Massnahmen» → Verhindern, «Schadensbegrenzung» → Begrenzen. Spalte «Funktion» ist im
 // └ Excel nicht erfasst (aus MS2 übernommen bzw. für R22–R24 aus dem Inhalt abgeleitet).
-// TODO: Updates pro Iteration beschreiben (Entwicklung der Bewertungen seit MS1).
+// Risiko-Updates neu geschrieben (Claude, 04.12.2026) durch Vergleich der Risikotabellen MS1, MS2, MS3 (pren-docs).
+// TODO: Bewertungen nach den Tests von Sprint 6 im Team neu beurteilen (z. B. R13/R23 nach Beinprüfstand,
+//       R17/R18 nach Nachtraining, R19 nach Messung mit dem nachtrainierten Modell).
+
+Die Risikoanalyse wurde in jeder Iteration nachgeführt:
+
+- *Meilenstein 1:* sechs Risiken, bewertet auf einer Skala von 1 bis 3.
+- *Meilenstein 2:* 21 Risiken. Die Skala wurde gemäss Rückmeldung zu MS1 auf 1 bis 4 erweitert, und die Massnahmen wurden nach Verhinderung und Schadensbegrenzung getrennt. Die Kamerakosten (R02) und die Audioortung (R06) wurden durch Entscheide ausgeschlossen (W = 0). Das Gewicht (R03) stieg auf die höchste Risikozahl 16.
+- *Meilenstein 3:* drei neue Risiken aus dem Beinprüfstand und der Energieversorgung: Spannungsversorgung der Servos (R22), zu hohes Drehmoment im Beinmechanismus (R23, R = 16) und zu hohes Gewicht für die Antriebe (R24, R = 12). Die Bewertungen der übrigen Risiken sind gegenüber MS2 unverändert.
 
 Die Massnahmen der Risikoanalyse sind in zwei Gruppen unterteilt: Massnahmen zum *Verhindern* senken die Eintrittswahrscheinlichkeit, Massnahmen zur *Schadensbegrenzung* verringern die Auswirkung, falls das Risiko trotzdem eintritt. Eintrittswahrscheinlichkeit (W) und Schadensausmass (A) werden auf einer Skala von 1 bis 4 bewertet (@tab-risiko-skala). Das Produkt ergibt die Risikozahl R = W × A (maximal 16). Die Einteilung in die Klassen gering, mittel und hoch folgt dem ALARP-Prinzip. Risiken, deren Eintritt durch einen Entscheid ausgeschlossen wurde, sind mit W = 0 erfasst.
 
@@ -361,4 +486,28 @@ Die erfassten Risiken sind in @tab-risikoanalyse aufgeführt. Seit Meilenstein 2
 
 == Projektsupport <kap-projektsupport>
 
-// TODO: Tools, Repositories usw.
+// Neu geschrieben (Claude, 04.12.2026) auf Basis des Teams-Ordners und der Repositories.
+// TODO: Team entscheiden, ob und wie der Einsatz von KI-Werkzeugen (z. B. für Code und Dokumentation) hier offengelegt wird.
+
+@tab-projektsupport zeigt die Werkzeuge, mit denen das Team arbeitet.
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr),
+      align: left + top,
+      table.header([Werkzeug], [Verwendung]),
+      [Microsoft Teams, SharePoint/OneDrive], [Kommunikation, gemeinsame Ablage aller Unterlagen (Recherchen, Konzepte, Datenblätter, Protokolle, Abgaben)],
+      [Excel], [Projektplan, Sprintplanung mit Soll-Ist, Budget, Komponentenwahl, Gewichtsabschätzung, Risikoanalyse],
+      [GitHub «pren-docs»], [Berichte in Typst. Pro Pull Request wird automatisch ein Entwurf als PDF erstellt, pro Abgabe ein versioniertes Release. Eine wöchentliche Prüfung meldet nicht mehr erreichbare Quellen.],
+      [GitHub «pren-software»], [Software des Roboters (dog-core) und Simulator, mit automatischen Tests und Dokumentation (MkDocs), Entscheide als Architecture Decision Records],
+      [Siemens NX], [CAD-Modelle und Bewegungssimulation des Beins (@kap-test-bein-erwartung)],
+      [KiCad], [Schema und PCB des 7.2-V-Wandlers],
+      [Pico SDK (C)], [Firmware und Testprogramme für den Raspberry Pi Pico 2],
+      [draw.io], [Blockschaltbilder und Pinbelegung],
+    )
+  },
+  caption: [Werkzeuge und Projektsupport],
+) <tab-projektsupport>
