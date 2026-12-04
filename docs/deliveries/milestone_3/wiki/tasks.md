@@ -76,19 +76,107 @@ Alle Diagramme, Schemas und Graphen sollen am Ende gleich aussehen. Stilwerte un
 - [ ] Neue Grafiken (Kontext-, Ablauf-, Zustandsdiagramm, SW-Architektur, Energieversorgung) direkt mit `diagramme.typ` erstellen
 - [ ] Grafiken aus MS1/MS2 beim Übernehmen in den Schlussbericht prüfen
 
-## J. Offene Punkte aus den übernommenen Kapiteln (27.11.)
-- [x] Versuchsbericht: Strom beim Aufstehen («3.5 A prüfen») und Messmittel («Netzteil oder Multimeter») klären (Jan) – erledigt mit Fassung vom 02.12.
-- [x] Versuchsbericht: 36 % → 35 %, 1.64 Nm → 1.63 Nm prüfen (Jan) – erledigt mit Fassung vom 02.12.
-- [x] Texte wurden 1:1 übernommen (keine Korrekturen). Seit 04.12. gilt: Wortlaut übernehmen, Rechtschreib- und Grammatikfehler aber korrigieren – in allen übernommenen Texten umgesetzt.
-- [ ] Verbindungstexte fehlen noch: Systemdiagramm im Lösungskonzept, Schnittstellen und Berechnungen (Material dafür liegt 1:1 im Anhang bzw. im Testnachweis)
-- [ ] Servo-Quelle: Shop-Link durch Datenblatt ersetzen (`quellen.bib`, `hebu-servo-946r`)
-- [ ] Systemdiagramm: «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi klären, «PMW» → «PWM»
-- [ ] Hauptschalter: Entscheid ADC oder Hilfskontakt
-- [ ] Schnittstellen: UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx` ergänzen
+## J. Todo-Liste: Klären und Überarbeiten (Stand 04.12.2026)
 
-## K. Integration Schlussdokumentation (04.12.)
-- [ ] Energieversorgung: «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC, mit Verfassenden klären (`loesungskonzept.typ`)
-- [ ] Objekterkennung «Such»/«Hier» (Software.docx) nennt YOLOE-26n; an nachtrainiertes Modell (PR 18) angleichen
-- [ ] Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
-- [ ] Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang aufnehmen
-- [ ] Neue Grafiken (Blockschaltbild Energie, Zustandsdiagramme, Handskizzen Testaufbau, Oszilloskop) im einheitlichen Stil prüfen (`TODO(grafik-stil)`)
+**Regel:** Alles, was geklärt oder überarbeitet werden muss (veraltet, widersprüchlich, falsch, fehlt), kommt in diese Liste. Im Code zusätzlich als `// TODO` an der Stelle markieren. Erledigtes abhaken statt löschen. Diese Liste ist die einzige; auch Punkte aus offenen PRs gehören hierher (markiert mit «PR 18», «PR 19», «PR 20»).
+
+Legende: **Falsch/Widerspruch** = Inhalt stimmt so nicht · **Veraltet** = überholt durch neueren Stand · **Fehlt** = Inhalt noch nicht geschrieben · **Prüfen** = von Verfassenden bestätigen lassen
+
+### Entscheide im Team
+- [ ] **Rechenplattform Raspberry Pi 4 oder 5:** MS2-Testnachweis bevorzugte den Pi 5, Lösungskonzept, Pinbelegung, Systemdiagramm und Gewichtsabschätzung nennen den Pi 4. Nach Entscheid überall angleichen (`testnachweis.typ` @kap-test-cpu, `loesungsfindung.typ`, `loesungskonzept.typ` @kap-basis-steuerung)
+- [ ] **Hauptschalter:** ADC oder Hilfskontakt (Pinbelegung, Energieversorgung)
+- [ ] **Akkuüberwachung:** Stromsensor INA228 oder nur Spannungsmessung (beide Varianten im Energie-Text, Stromsensor in der Pinbelegung optional)
+- [ ] **Bedeutung der Risikostufen 1–4** definieren (`projektmanagement.typ`, @tab-risiko-skala)
+
+### 1 Zusammenfassung, 2 Einleitung
+- [ ] **Fehlt:** Zusammenfassung / Abstract (`zusammenfassung.typ`)
+- [ ] **Fehlt:** Einleitung: Ausgangslage, Zielsetzung, Aufbau des Berichts (`einleitung.typ`)
+
+### 3.1 Projektmanagement
+- [ ] **Fehlt:** Projektziele, Umfang (Scope inkl. Resultate), Roadmap und Releaseplan, Iterationen (Soll-Ist, Review/Retro), Projektsupport (Tools, Repositories)
+- [ ] **Prüfen:** Rollen seit MS1 geändert? (z. B. Verantwortung Simulator, Testnachweis)
+- [ ] **Fehlt:** Risiko-Updates pro Iteration (Entwicklung der Bewertungen seit MS1)
+- [ ] **Prüfen:** R13 «Nicht genug Drehmoment» und R23 «Beinmechanismus» überschneiden sich; R03/R14/R24 (Gewicht) ebenfalls. Zusammenlegen oder abgrenzen
+- [ ] **Prüfen:** Spalte «Funktion» der Risiken ist im Excel nicht erfasst (aus dem Inhalt abgeleitet)
+- [ ] **Veraltet:** R06 «Audioortung» – Antwort der Betreuung festhalten (W = 0 bedeutet geklärt?)
+
+### 3.2 Technische Anforderungen
+- [ ] **Fehlt:** Anforderungsliste (aktualisierter Stand). Der Versuchsbericht verweist auf Anforderungen 1.02 und 1.11, die im Bericht noch nicht stehen (`anforderungen.typ`)
+
+### 3.3 Funktionszerlegung und Technologierecherche
+- [ ] **Fehlt:** Teilfunktionen je Funktionsbereich beschreiben (Rückmeldung MS1 «Genügend detailliert?»)
+- [ ] **Prüfen:** Stereo-Kamera mit Bewertung 9, obwohl im morphologischen Kasten verworfen
+
+### 3.4 Lösungsfindung und Bewertung
+- [ ] **Prüfen:** Parameter des morphologischen Kastens entsprechen 1:1 der Funktionszerlegung? (17 Parameter mit Unterparametern)
+- [ ] **Widerspruch:** Navigation der gemeinsamen Basis setzt Rad-Encoder voraus – für Variante «Schnell» klären
+- [ ] **Fehlt:** Akkuüberwachung «Stabiles System» im Word nicht beschrieben
+- [ ] **Prüfen:** Gewichtung Reaktion/Emotion (1.3 %), Bewertung «Stabiles System» mit Piezo-Buzzer (Word nachführen)
+- [ ] **Veraltet:** Rerun ist nicht umgesetzt, Replay kommt erst in PREN2. Bewertung Simulator «Spass» 10 vs. 9 und Texte zu Rerun anpassen (`loesungsfindung.typ`, auch @kap-basis-ablauflogik im Lösungskonzept)
+- [ ] **Fehlt:** Kriterien Kosten/Budget und Gewicht fehlen in der Nutzwertanalyse (Risiken R03, R20)
+- [ ] **Fehlt:** Entscheid begründen, geringe Abstände der Nutzwerte diskutieren
+
+### 3.5 Lösungskonzept
+Allgemein
+- [ ] **Fehlt:** Übersichtszeichnung mit wichtigsten Dimensionen, Kontextdiagramm, Ablaufdiagramm, Softwarearchitektur-Diagramm, Komponentenliste
+- [ ] **Fehlt:** Mechanik: Aufbau, Komponenten und Antriebe der Variante «Spass» (Knickbeine, DC-Motoren mit Encoder)
+- [ ] **Fehlt:** Verbindungstext zum Systemdiagramm, Vorteile «Visuelle Erfassung», Risiken «Ablauflogik» (in MS2 leer)
+
+Elektronik und Energieversorgung
+- [ ] **Falsch:** Energie-Text «Mittels ADC des Raspberry Pi» – der Pi 4 hat keinen ADC; laut Pinbelegung misst der Pico (GP26/GP27)
+- [ ] **Widerspruch:** 7.2-V-Wandler: Tabelle «> 12 A (eigenes PCB)», Servoschiene «Wandler auf < 12 A ausgelegt», Text «zwei PCBs mit je 8 A». Einheitlich festlegen
+- [ ] **Widerspruch:** Lautsprecher: «Lautsprecher mit Verstärker am Raspberry Pi» (@kap-basis-ausgabe) vs. «USB-Lautsprecher» (Systemdiagramm, Pinbelegung)
+- [ ] **Widerspruch:** Ultraschallsensor: «am vorderen Ende (Bodennähe)» (@kap-basis-sensorik) vs. Gewichtsabschätzung (im Kopf). Zudem sieht der Ultraschall den Knochen nicht (Simulator, PR 19)
+- [ ] **Veraltet:** IMU ist laut Pinbelegung V2 optional, Navigation (@kap-basis-navigation) baut aber auf Encoder + IMU. Gemäss Feedback 13.11. IMU als Backup beschreiben; SLAM/V-SLAM getrennt betrachten (MS1-Feedback)
+- [ ] **Prüfen:** Systemdiagramm: «PMW» → «PWM», «Led-control» beim Pico vs. LED-Matrix am Raspberry Pi, IMU und Stromsensor als optional kennzeichnen, Schreibweise «RaspberryPi»
+- [ ] **Prüfen:** LED-Matrix: Strom messen (Energie-Tabelle «offen, wird gemessen»)
+- [ ] **Prüfen:** Gewichtsabschätzung (Akku 630 g, 6 Servos 298 g) mit gewählten Komponenten abgleichen
+
+Software
+- [ ] **Veraltet (PR 18):** YOLOE-26n ist durch ein nachtrainiertes YOLO26n ersetzt. Anpassen: @kap-basis-erkennung (Objekterkennung inkl. Vorteile/Risiken) und «Objekterkennung bei Such/Hier» aus Software.docx (PR 20)
+- [ ] **Veraltet:** Ablauflogik (@kap-basis-ablauflogik): Zustandsnamen passen nicht zum Code (startup, standing_idle, searching, found, returning, sitz, platz, perform_*); «Zurück zur Person» heisst jetzt Rückkehr ins Startfeld; «Übergang mit Grund protokolliert» ist nicht belegt. Mit @kap-zustandsablauf (PR 20) zusammenführen
+- [ ] **Prüfen:** dog-core: «searching» hält dauerhaft an, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlt. Behoben? Sonst unter Offene Punkte PREN2
+
+Schnittstellen und Berechnungen
+- [ ] **Fehlt:** Schnittstellenbeschreibung (UART Pi ↔ Pico, I2C, USB/CSI, PWM). UART-Protokoll aus `Konzeption/UART/UART_PROTOCOL.docx`
+- [ ] **Falsch:** UART: Das 50-Hz-JSON-Messpaket (ca. 350 B) passt bei 115200 Baud nicht auf die Leitung (17.5 statt 11.5 kB/s). Baudrate, Rate oder Format anpassen
+- [ ] **Fehlt:** Berechnungen: Auslegung Beinantrieb zusammenfassen (steht im Versuchsbericht)
+
+Simulator (PR 19)
+- [ ] **Veraltet:** «Simulationsumgebung» (MS2-Text): 2D/Webcam, «Kamerabild nicht simuliert», «Erkennungsrate nachgebildet». Der MuJoCo-Simulator rendert das Kamerabild (PR 19 ersetzt)
+- [ ] **Fehlt:** Viewer-Screenshot (800 × 500) durch schärferen ersetzen, aufgenommen während einer Suche
+- [ ] **Prüfen:** Annahmen im Robotermodell mit der Mechanik prüfen (Rumpf/Kopf, 2.8 kg, PLA-Dichte, Federrate 600 N/m, Servowelle). Klären, ob die Servolast 0.61 → 0.35 Nm im Bericht bleibt
+
+### 3.6 Testnachweis
+- [ ] **Fehlt:** Einleitung (welche Funktionen kritisch sind und wie sie nachgewiesen werden); weitere Teilfunktionsmuster (Gestenerkennung auf dem Pi, Spracherkennung live, UART)
+- [ ] **Widerspruch:** Objekterkennung YOLO-World: Tabelle 2/3 TP und 1/2 FP, Text 1/3 erkannt und beide Negativbilder korrekt
+- [ ] **Fehlt:** Quelle für Whistle; Begründung, weshalb Picovoice Rhino nicht getestet wurde
+- [ ] **Prüfen:** Spracherkennung «Unterscheidung eigenständiger Befehle muss verbessert werden» – mit Software.docx (Reaktion auf exaktes Zwischenergebnis) noch aktuell?
+- [ ] **Veraltet:** Rechenauslastung (@kap-test-cpu) rechnet mit YOLOE-26n; nachtrainiertes Modell auf dem Pi 4 messen (Inferenzzeit, CPU) (PR 18)
+- [ ] **Prüfen (PR 18):** Kennzahlen stammen aus «sim-real-2», Prüfstand lief «sim-real-final» – derselbe Lauf? Reale Bilder mit sim-real-final nochmals messen; Bilder pro Distanz-/Winkelfeld prüfen
+- [ ] **Fehlt (PR 19):** Tabelle «Lauffähigkeit»: Gesten und vollständigen Lauf (Such → Fund → Fundsignal → Rückkehr) im Simulator durchführen und mit Datum und Commit eintragen, wenn möglich Video im ZIP
+- [ ] **Prüfen (PR 20):** Testbericht Motorenansteuerung ist «WIP» – Endfassung abwarten
+- [ ] **Fehlt (PR 20):** Vollständige Gewichtsabschätzung (Versuchsbericht «Anhang C») in den Anhang
+
+### 3.4 Aufgabenstellung (Datenschutz, Nachhaltigkeit)
+- [ ] **Prüfen:** Datenschutz (PR 20): Trainingsdaten mit Personen (Klasse «person», reale Bilder) – Einverständnis vorhanden?
+
+### 4 Schlussdiskussion
+- [ ] **Fehlt:** Nachhaltigkeit (quantitativ), Kosten und Funktionserfüllung, Offene Punkte/Risiken PREN2, Reflexion Arbeitsweise
+- [ ] **Fehlt:** Offene Punkte PREN2: Knochen berühren – Ultraschall sieht den Knochen nicht, Schnauze bleibt 226 mm über dem Boden (Simulator, PR 19)
+- [ ] **Veraltet:** Tabelle «Umgang mit Rückmeldungen», Spalte «Umsetzung» nachführen
+
+### 5/6 Quellen und Anhang
+- [ ] **Falsch (Vorgabe «keine Shop-Links»):** Shop-Links durch Datenblätter ersetzen: `hebu-servo-946r`, `hebu-sg90`, `bastelgarage-l298n`, `bastelgarage-dcgm`, `akkuking-eremit`
+- [ ] **Fehlt:** Quelle für Pinout Pico 2 (Fremdgrafik)
+- [ ] **Fehlt:** Inhalt des elektronischen Anhangs (ZIP): Testprotokolle (Versuchsbericht Beinprüfstand 02.12., Testbericht Motorenansteuerung), Sitzungsprotokolle, Berechnungen, MkDocs-Doku von pren-software (PR 19)
+- [ ] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang)
+
+### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)
+- [ ] Neu aus PR 20: Blockschaltbild Energie, Zustandsdiagramm (Übersicht und UML), Kinematik-Skizze, Federwaage- und Oszilloskop-Foto, Handskizzen Testaufbau Servo und DC-Motor (in der DC-Motor-Skizze ist GP16 doppelt beschriftet)
+- [ ] Aus PR 18/19: Ultralytics-Ausgabe «val_batch0_pred.jpg», Simulator-Grafiken
+
+### Erledigt
+- [x] Versuchsbericht: Strom beim Aufstehen und Messmittel geklärt, 36 % / 1.64 Nm korrigiert (Fassung vom 02.12., PR 20)
+- [x] Übernommene Texte: Wortlaut beibehalten, Rechtschreib- und Grammatikfehler korrigiert (PR 20)
+- [x] Datenschutz-Kapitel gefüllt (PR 20)
