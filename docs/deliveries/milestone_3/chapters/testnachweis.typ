@@ -137,6 +137,239 @@ Der Raspberry Pi 4 könnte die bevorzugte Modellkombination somit grundsätzlich
 //       aus. Nach dem Teamentscheid hier und in @kap-basis-steuerung angleichen.
 
 #pagebreak()
+== Knochenerkennung mit nachtrainiertem Modell <kap-test-knochenerkennung>
+
+// ┌ Entwurf (Claude) zum Prüfen und Umschreiben. Quellen:
+// │   – Simulator-Prüfstand (pren-software, docs/simulator/bench.md), Lauf 1 und Lauf 4
+// │   – Trainingsdaten und Test auf realen Bildern: pren-software, docs/simulator/training-data.md
+// └ Rohdaten (Trainingsordner, Prüfstand-Export) gehören ins elektronische ZIP (@kap-anhang).
+
+// Hilfsfunktion: Trefferquote nach Distanz und Winkel als Farbfeld.
+// Zeilen: Distanz, Spalten: Winkel; `none` = keine Bilder in diesem Feld.
+#let farbfeld(werte) = {
+  let skala = gradient.linear(rgb("#e5484d"), rgb("#e9c46a"), rgb("#46a758"))
+  let winkel = ("−40…−30°", "−30…−20°", "−20…−10°", "−10…0°", "0…10°", "10…20°", "20…30°", "30…40°")
+  let distanz = ("0–0.5 m", "0.5–1 m", "1–1.5 m", "1.5–2 m", "2–2.5 m", "2.5–3 m", "3–3.5 m", "3.5–4 m", "4–4.5 m", "4.5–5 m")
+  set text(size: 7pt)
+  grid(
+    columns: (auto,) + (1fr,) * 8,
+    gutter: 1.5pt,
+    [], ..winkel.map(w => align(center, w)),
+    ..range(distanz.len()).map(i => (
+      align(right + horizon, distanz.at(i) + h(2pt)),
+      ..werte.at(i).map(v => if v == none {
+        box(width: 100%, height: 1.4em, fill: luma(240))
+      } else {
+        box(width: 100%, height: 1.4em, fill: skala.sample(v * 1%), align(center + horizon, [#v %]))
+      }),
+    )).flatten(),
+  )
+}
+
+
+
+=== Ausgangslage <kap-test-knochen-ausgangslage>
+
+Für die Knochenerkennung war bisher das vortrainierte Modell YOLOE-26n mit Textbeschreibungen vorgesehen (@kap-test-objekterkennung). Der Test mit fünf Einzelbildern sagte jedoch wenig darüber aus, wie zuverlässig das Modell den Knochen auf dem Spielfeld aus unterschiedlichen Distanzen und Blickwinkeln erkennt. Im Simulator (@kap-simulator) wird das Bild der Roboterkamera gerendert und demselben Erkennungscode übergeben, der auch auf dem Raspberry Pi läuft. Dabei zeigte sich, dass YOLOE-26n den Knochen auf dem gerenderten Spielfeld fast nie fand. Ein Test mit realen Aufnahmen des Spielfelds bestätigte die Schwäche: Das Modell erkannte den Knochen nur in 29 von 73 Bildern (@tab-knochen-real).
+
+=== Massnahme: Nachtraining <kap-test-knochen-training>
+
+Als Ersatz wurde das Modell YOLO26n @ultralytics-yolo26 auf einem eigenen Datensatz mit 315 realen und 909 gerenderten Bildern trainiert. Der Datensatz enthält die Klassen «Knochen», «Person» und «Schuh», damit das Modell Personen und Schuhe weiterhin erkennt.
+
+- *Gerenderte Bilder:* Der Simulator erzeugt die Bilder samt Beschriftung automatisch. Die Bounding Box stammt aus dem Segmentierungsbild von MuJoCo und umfasst genau die sichtbaren Pixel des Knochens. Boden, Licht, Lage des Knochens, Kameraposition und Bildfehler (Unschärfe, Rauschen, JPEG-Kompression) werden zufällig gewählt. 15 % der Bilder enthalten keinen Knochen, damit das Modell Klebeband und Pylonen nicht als Knochen erkennt.
+- *Reale Bilder:* Einzelbilder aus Videos des Spielfelds wurden mit dem grossen Modell YOLOE-26L vorbeschriftet und anschliessend in Label Studio von Hand geprüft. Von den 921 Bounding Boxes wurden 817 unverändert übernommen, 12 verschoben und 92 von Hand ergänzt. Die Bilder wurden blockweise in Trainings- und Validierungsdaten aufgeteilt, da benachbarte Videobilder fast identisch sind.
+
+@fig-trainingsbilder-sim zeigt Beispiele aus den gerenderten Trainingsbildern mit der automatisch erzeugten Bounding Box. Gut sichtbar ist die Variation von Boden, Licht, Distanz und Lage des Knochens. Teilweise ist der Knochen am Bildrand abgeschnitten oder nur wenige Pixel gross.
+
+#figure(
+  image("../assets/trainingsbilder-simulator.jpg", width: 100%),
+  caption: [Gerenderte Trainingsbilder aus dem Simulator mit automatisch erzeugter Bounding Box (grün)],
+) <fig-trainingsbilder-sim>
+
+Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Nach jeder Epoche wurde das Modell auf 76 realen Bildern geprüft, die nicht im Training verwendet wurden (Validierung). Übernommen wurde der beste Zwischenstand aus Epoche 81. Der Trainingsverlauf und weitere Auswertungen stehen im Anhang (@kap-anhang-training).
+
+@tab-knochen-training zeigt die Kennzahlen des übernommenen Modells auf den Validierungsbildern. Die *Precision* gibt an, welcher Anteil der gefundenen Boxen tatsächlich ein Objekt der richtigen Klasse enthält. Der *Recall* gibt an, welcher Anteil der vorhandenen Objekte gefunden wird. Der *mAP50* fasst beide über alle Konfidenzschwellwerte zusammen, wobei eine Box als richtig gilt, wenn sie die tatsächliche Box zu mindestens 50 % überlappt. Der *mAP50-95* ist strenger und verlangt zusätzlich eine genaue Lage der Box (Überlappung 50 bis 95 %).
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto, auto, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Klasse], [Objekte], [Precision], [Recall], [mAP50], [mAP50-95]),
+      [Knochen], [74], [0.983], [0.986], [0.985], [0.820],
+      [Person], [52], [0.687], [0.677], [0.686], [0.538],
+      [Schuh], [36], [0.840], [0.778], [0.849], [0.553],
+    )
+  },
+  caption: [Kennzahlen des nachtrainierten Modells auf den 76 realen Validierungsbildern],
+) <tab-knochen-training>
+
+Für den Knochen erreicht das Modell eine Precision und einen Recall von je rund 98 %: Fast jeder Knochen wird gefunden, und fast jede gefundene Box ist tatsächlich ein Knochen. Personen und Schuhe werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
+
+Auf dem Roboter wird eine Box nur übernommen, wenn das Modell sich ausreichend sicher ist, also ihre Konfidenz mindestens 0.30 beträgt (@kap-test-objekterkennung). Ob dieser Schwellwert sinnvoll ist, zeigt die F1-Kurve in @fig-training-f1. Der F1-Wert ist das harmonische Mittel aus Precision und Recall und wird nur dann hoch, wenn beide hoch sind.
+
+// TODO(grafik-stil): Ultralytics-Ausgabe «BoxF1_curve.png» (sim-real-2) 1:1 übernommen, Achsen englisch.
+#figure(
+  image("../assets/training-f1-kurve.png", width: 80%),
+  caption: [F1-Wert in Abhängigkeit vom Konfidenzschwellwert auf den Validierungsbildern (bone = Knochen, person = Person, shoe = Schuh, all classes = Mittel über alle Klassen)],
+) <fig-training-f1>
+
+So ist die Grafik zu lesen: Auf der x-Achse steht der Konfidenzschwellwert, ab dem eine Box akzeptiert wird, auf der y-Achse der F1-Wert, der sich damit ergibt. Ein tiefer Schwellwert (links) akzeptiert viele unsichere Boxen. Es werden zwar fast alle Objekte gefunden, aber auch viele falsche Boxen geliefert. Ein hoher Schwellwert (rechts) verwirft auch richtige Boxen, sodass Objekte übersehen werden. In beiden Fällen sinkt der F1-Wert. Gesucht ist der Schwellwert, bei dem die Kurve am höchsten ist.
+
+Über alle Klassen (dicke blaue Linie) liegt das Maximum mit F1 = 0.83 bei einer Konfidenz von 0.301. Das entspricht dem Schwellwert von 0.30, den der Erkennungscode auf dem Roboter verwendet. Die Kurve des Knochens (dünne blaue Linie) bleibt zwischen einer Konfidenz von etwa 0.05 und 0.75 über 0.95 und fällt erst danach ab. Der Knochen wird also mit hoher Sicherheit erkannt, und die genaue Wahl des Schwellwerts ist für ihn unkritisch.
+
+Das Modell wird wie bisher im NCNN-Format mit einer Eingabeauflösung von 384 × 512 Pixeln exportiert und mit unveränderten Schwellwerten im Erkennungscode des Roboters ausgeführt.
+// TODO: Kennzahlen und Verlauf stammen aus dem Trainingslauf «sim-real-2» (args.yaml: yolo26n.pt,
+//       imgsz 512, batch 16, epochs 100, patience 20). Im Prüfstand lief «sim-real-final».
+//       Bestätigen, dass das der exportierte best.pt von sim-real-2 ist. 909 gerenderte Bilder =
+//       datasets/sim-1000 (Train-Split), bestätigt.
+
+=== Prüfung auf realen Bildern <kap-test-knochen-real>
+
+Beide Modelle wurden auf 76 realen Bildern geprüft, die nicht im Training verwendet wurden. Dabei kam derselbe Erkennungscode mit denselben Schwellwerten wie auf dem Roboter zum Einsatz. Ein Objekt gilt als erkannt, wenn eine Bounding Box die tatsächliche Box zu mindestens 50 % überlappt (IoU ≥ 0.5).
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Klasse], [YOLOE-26n (bisher)], [YOLO26n nachtrainiert]),
+      [Knochen], [29 von 73], [73 von 73],
+      [Schuh], [0 %], [78 %],
+      [Person], [56 %], [65 %],
+    )
+  },
+  caption: [Erkennungsrate auf 76 realen Bildern des Spielfelds],
+) <tab-knochen-real>
+
+@fig-val-real zeigt Erkennungen des nachtrainierten Modells auf 16 der realen Validierungsbilder. Jede Box ist ein vom Modell gefundenes Objekt: dunkelblau ein Knochen («bone»), hellblau eine Person («person») und weiss ein Schuh («shoe»). Die Zahl neben der Klasse ist die Konfidenz des Modells zwischen 0 und 1. Der Knochen wird sowohl aus der Nähe als auch in mehreren Metern Distanz erkannt, wo er nur wenige Pixel gross ist, und wird nicht mit den Pylonen oder den Schuhen verwechselt. Alle Knochen in diesen Bildern wurden mit einer Konfidenz von 0.7 bis 1.0 erkannt, also deutlich über dem Schwellwert von 0.30.
+
+// TODO(grafik-stil): Ultralytics-Ausgabe «val_batch0_pred.jpg» 1:1 übernommen (Beschriftungen englisch,
+//   Zahl = Konfidenz). Bei Bedarf auf 4–6 Bilder zuschneiden.
+#figure(
+  image("../assets/val-real-vorhersage.jpg", width: 100%),
+  caption: [Erkennungen des nachtrainierten Modells auf realen Validierungsbildern (bone = Knochen, shoe = Schuh, Zahl = Konfidenz)],
+) <fig-val-real>
+// TODO: Werte stammen vom ersten nachtrainierten Modell (28.11.2026). Mit «sim-real-final»
+//       nochmals messen: evaluate_detector.py datasets/real/images/val --model <sim-real-final>
+
+=== Prüfung im Simulator-Prüfstand <kap-test-knochen-pruefstand>
+
+Um die Erkennung systematisch über Distanz, Winkel und Umgebung zu prüfen, wurde ein Prüfstand für den Simulator entwickelt. Er rendert 1000 Einzelbilder aus Sicht der Roboterkamera (40 cm hoch, 20° nach unten geneigt, 640 × 480 Pixel) und übergibt sie dem Erkennungscode des Roboters. Jedes Bild wird aus einem festen Startwert erzeugt. Dadurch sehen beide Modelle genau dieselben Bilder. Variiert werden:
+
+- Distanz zwischen Kamera und Knochen von 0.3 bis 5 m,
+- Winkel, unter dem der Knochen gesehen wird, bis ±40° (das Bild ist ±31° breit, der Knochen kann also teilweise abgeschnitten sein),
+- Drehung des Knochens, Boden (in der Hälfte der Bilder das Linoleum des Spielfelds) und Licht,
+- eine Person mit Schuhen in Blickrichtung (30 % der Bilder) und Bildfehler (50 % der Bilder).
+
+903 Bilder enthalten den Knochen, 97 Bilder nicht. Als Treffer zählt wie oben eine Überlappung von mindestens 0.5 (IoU), als Fehlalarm jede Bounding Box in einem Bild ohne Knochen. Der Erkennungscode war in beiden Läufen derselbe, nur das Modell wurde getauscht. @tab-knochen-pruefstand zeigt das Gesamtergebnis.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Kriterium], [YOLOE-26n (bisher)], [YOLO26n nachtrainiert]),
+      [Knochen gefunden (903 Bilder)], [2 %], [97 %],
+      [Fehlalarme (97 Bilder ohne Knochen)], [0 %], [0 %],
+      [Zusätzliche Boxen neben gefundenem Knochen], [12], [14],
+    )
+  },
+  caption: [Ergebnis des Simulator-Prüfstands mit 1000 Bildern],
+) <tab-knochen-pruefstand>
+
+@fig-knochen-feld-alt und @fig-knochen-feld-neu zeigen die Trefferquote aufgeschlüsselt nach Lage des Knochens. Jede Zeile steht für einen Distanzbereich zwischen Kamera und Knochen (oben nah, unten weit), jede Spalte für den Winkel, unter dem der Knochen im Bild erscheint (negativ = links, positiv = rechts der Bildmitte). Die Zahl in einem Feld gibt an, in wie viel Prozent der Bilder mit dieser Lage der Knochen gefunden wurde. Die Farbe verläuft von rot (0 %) über gelb bis grün (100 %). Graue Felder enthalten keine Bilder. In den äussersten Spalten (über ±31°) liegt der Knochen teilweise ausserhalb des Bildes.
+
+Das bisherige Modell fand den Knochen nur bis 2.5 m und auch dort höchstens in jedem vierten Bild. Das nachtrainierte Modell erkennt den Knochen fast überall zuverlässig, Lücken gibt es nur ganz nah am Bildrand und in der grössten Distanz.
+
+#figure(
+  farbfeld((
+    (0, 0, 0, 0, 0, 25, 0, 0),
+    (7, 8, 0, 0, 0, 21, 0, 0),
+    (0, 15, 11, 0, 8, 11, 6, 0),
+    (0, 0, 9, 0, 0, 22, 0, 0),
+    (0, 0, 0, 0, 0, 0, 12, 0),
+    (0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 0, 0, 0, 0, 0, 0, 0),
+    (none, 0, 0, 0, 0, 0, 0, none),
+  )),
+  caption: [Trefferquote von YOLOE-26n nach Distanz und Winkel (negativ = links)],
+) <fig-knochen-feld-alt>
+
+#figure(
+  farbfeld((
+    (67, 100, 100, 100, 83, 75, 100, 0),
+    (93, 100, 100, 100, 100, 100, 100, 90),
+    (78, 100, 100, 100, 100, 100, 100, 100),
+    (100, 100, 100, 100, 100, 100, 100, 100),
+    (100, 93, 100, 100, 100, 100, 100, 100),
+    (100, 100, 100, 100, 91, 94, 100, 100),
+    (100, 100, 100, 100, 100, 100, 100, 100),
+    (100, 100, 100, 100, 95, 94, 100, 100),
+    (100, 100, 100, 92, 75, 90, 91, 100),
+    (none, 93, 93, 85, 80, 50, 93, none),
+  )),
+  caption: [Trefferquote des nachtrainierten Modells nach Distanz und Winkel (negativ = links)],
+) <fig-knochen-feld-neu>
+
+@tab-knochen-bedingungen schlüsselt die Trefferquote nach den einzelnen Bedingungen auf.
+
+#figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr, auto, auto, auto),
+      align: (x, _) => if x < 2 { left } else { center },
+      table.header([Merkmal], [Ausprägung], [Bilder], [YOLOE-26n], [nachtrainiert]),
+      table.cell(rowspan: 4)[Grösse im Bild], [sehr klein (< 150 px)], [264], [0 %], [93 %],
+      [klein], [291], [1 %], [98 %],
+      [mittel], [226], [5 %], [99 %],
+      [gross], [122], [5 %], [98 %],
+      table.cell(rowspan: 3)[Drehung], [zur Kamera zeigend], [309], [2 %], [96 %],
+      [schräg], [282], [2 %], [97 %],
+      [quer], [312], [3 %], [98 %],
+      table.cell(rowspan: 3)[Boden], [Linoleum Spielfeld], [434], [2 %], [97 %],
+      [anderes Linoleum], [230], [3 %], [98 %],
+      [Fliesen], [239], [2 %], [96 %],
+      table.cell(rowspan: 3)[Licht], [schwach], [295], [4 %], [97 %],
+      [mittel], [288], [1 %], [97 %],
+      [hell], [320], [2 %], [97 %],
+      table.cell(rowspan: 2)[Person im Bild], [nein], [649], [2 %], [98 %],
+      [ja], [254], [4 %], [94 %],
+      table.cell(rowspan: 2)[Bildfehler], [nein], [444], [1 %], [98 %],
+      [ja], [459], [3 %], [95 %],
+    )
+  },
+  caption: [Trefferquote im Simulator-Prüfstand nach Bedingung],
+) <tab-knochen-bedingungen>
+
+=== Auswertung <kap-test-knochen-auswertung>
+
+Das nachtrainierte Modell findet den Knochen im Prüfstand in 97 % der Bilder statt in 2 %, ohne dass Fehlalarme dazukommen. Auf realen Bildern erkennt es den Knochen in allen 73 Bildern statt in 29. Die Verbesserung zeigt sich damit sowohl im Simulator als auch auf echten Aufnahmen.
+
+Die verbleibenden Fehler liegen an zwei Stellen. Sehr nahe am Roboter (unter 0.5 m) und am Bildrand ist der Knochen teilweise abgeschnitten, ganz rechts wurde er dort in keinem Bild gefunden. Bei 4.5 bis 5 m, wo der Knochen nur noch wenige Pixel gross ist, sinkt die Trefferquote auf 50 bis 93 %. Eine Person im Bild und Bildfehler senken die Trefferquote leicht, auf 94 % bzw. 95 %. Für die Suche ist das unkritisch, da der Roboter sich dem Knochen nähert und ihn dabei in mehreren Bildern sieht.
+// TODO: Anzahl Bilder pro Feld prüfen: einzelne Felder (z. B. 0–0.5 m, 30…40°) enthalten evtl. nur
+//       wenige Bilder, dann ist die Prozentzahl wenig aussagekräftig.
+
+Die Ergebnisse haben Grenzen:
+
+- Der Prüfstand verwendet gerenderte Bilder aus demselben Simulator, mit dem auch ein Teil der Trainingsdaten erzeugt wurde. Das Ergebnis im Prüfstand ist deshalb eher zu optimistisch. Massgebend ist der Test auf realen Bildern.
+- Die realen Testbilder stammen aus demselben Raum wie die realen Trainingsbilder. In einer anderen Umgebung ist eine tiefere Erkennungsrate zu erwarten.
+- Der Knochen liegt immer flach, und der Roboter steht still. Bewegungsunschärfe beim Fahren ist nicht geprüft.
+- Die Tests wurden noch nicht mit der endgültigen Kamera durchgeführt.
+// TODO: Inferenzzeit und CPU-Auslastung des nachtrainierten Modells auf dem Raspberry Pi 4 messen
+//       und mit @tab-test-objekterkennung vergleichen (Auswirkung auf @kap-test-cpu).
+
+=== Fazit <kap-test-knochen-fazit>
+
+Das nachtrainierte Modell ersetzt YOLOE-26n für die Knochenerkennung. Der Simulator hat damit eine entscheidende Schwäche aufgedeckt, bevor die Hardware des Roboters zur Verfügung steht, und das verbesserte Modell konnte im Simulator und auf realen Bildern nachgewiesen werden. Offen sind ein Test mit der endgültigen Kamera, in einer anderen Umgebung und während der Fahrt.
+
+#pagebreak()
 == Beinprüfstand <kap-test-beinpruefstand>
 
 // ┌ Text 1:1 aus «Versuchsbericht_Beinpruefstand.docx» (OneDrive Abgaben/Schlussdokumentation).
