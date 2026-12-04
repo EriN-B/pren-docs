@@ -186,62 +186,38 @@ Als Ersatz wurde das Modell YOLO26n @ultralytics-yolo26 auf einem eigenen Datens
   caption: [Gerenderte Trainingsbilder aus dem Simulator mit automatisch erzeugter Bounding Box (grün)],
 ) <fig-trainingsbilder-sim>
 
-@fig-training-datensatz zeigt die Zusammensetzung der Trainingsdaten. Der Knochen ist mit 1074 Bounding Boxes deutlich häufiger vertreten als Personen (236) und Schuhe (217). Die Knochen sind über das ganze Bild verteilt, die meisten sind aber klein: Ihre Bounding Box ist typischerweise nur 5 bis 10 % so breit wie das Bild.
+Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Nach jeder Epoche wurde das Modell auf 76 realen Bildern geprüft, die nicht im Training verwendet wurden (Validierung). Übernommen wurde der beste Zwischenstand aus Epoche 81. Der Trainingsverlauf und weitere Auswertungen stehen im Anhang (@kap-anhang-training).
 
-// TODO(grafik-stil): Ultralytics-Ausgaben (labels.jpg, results.png, Box*_curve.png, confusion_matrix*.png)
-//   aus datasets/runs/sim-real-2 1:1 übernommen (Achsen englisch). Bei Bedarf im Diagrammstil neu zeichnen.
-#figure(
-  image("../assets/training-datensatz.jpg", width: 75%),
-  caption: [Trainingsdaten: Anzahl Bounding Boxes pro Klasse (oben links), überlagerte Boxgrössen (oben rechts), Lage der Boxmitte im Bild (unten links) und Breite und Höhe der Boxen relativ zur Bildgrösse (unten rechts)],
-) <fig-training-datensatz>
-
-Trainiert wurde ausgehend von den vortrainierten Gewichten von YOLO26n über 100 Epochen mit einer Bildgrösse von 512 Pixeln und einer Batchgrösse von 16. Das Training dauerte auf einem Laptop (Apple M3 Pro) rund 1.1 Stunden. Das resultierende Modell hat 2.4 Mio. Parameter. Validiert wurde nach jeder Epoche auf 76 realen Bildern, die nicht im Training verwendet wurden.
-
-@fig-training-verlauf zeigt den Verlauf des Trainings. Die Verluste (Loss) für Lage und Klasse der Bounding Boxes sinken sowohl auf den Trainings- als auch auf den Validierungsdaten stetig. Das Modell hat sich also nicht bloss die Trainingsbilder gemerkt (kein Overfitting). Bereits nach der ersten Epoche liegt mAP50 bei rund 0.75, da das Modell von vortrainierten Gewichten ausgeht. Die strengere Kennzahl mAP50-95 steigt in den ersten rund 40 Epochen von 0.51 auf etwa 0.60 und bleibt danach bei rund 0.63. Der beste Zwischenstand nach mAP50-95 wurde in Epoche 81 erreicht und als Modell übernommen.
+@tab-knochen-training zeigt die Kennzahlen des übernommenen Modells auf den Validierungsbildern. Die *Precision* gibt an, welcher Anteil der gefundenen Boxen tatsächlich ein Objekt der richtigen Klasse enthält. Der *Recall* gibt an, welcher Anteil der vorhandenen Objekte gefunden wird. Der *mAP50* fasst beide über alle Konfidenzschwellwerte zusammen, wobei eine Box als richtig gilt, wenn sie die tatsächliche Box zu mindestens 50 % überlappt. Der *mAP50-95* ist strenger und verlangt zusätzlich eine genaue Lage der Box (Überlappung 50 bis 95 %).
 
 #figure(
-  image("../assets/training-verlauf.png", width: 100%),
-  caption: [Trainingsverlauf über 100 Epochen: Verluste auf Trainings- (oben) und Validierungsdaten (unten) sowie Precision, Recall, mAP50 und mAP50-95 auf den Validierungsdaten],
-) <fig-training-verlauf>
+  {
+    set text(size: 9pt)
+    table(
+      columns: (1fr, auto, auto, auto, auto, auto),
+      align: (x, _) => if x == 0 { left } else { center },
+      table.header([Klasse], [Objekte], [Precision], [Recall], [mAP50], [mAP50-95]),
+      [Knochen], [74], [0.983], [0.986], [0.985], [0.820],
+      [Person], [52], [0.687], [0.677], [0.686], [0.538],
+      [Schuh], [36], [0.840], [0.778], [0.849], [0.553],
+    )
+  },
+  caption: [Kennzahlen des nachtrainierten Modells auf den 76 realen Validierungsbildern],
+) <tab-knochen-training>
 
-Die Precision-Recall-Kurve (@fig-training-pr) zeigt die Qualität pro Klasse. Für den Knochen verläuft sie fast rechteckig: Das Modell findet nahezu alle Knochen, ohne dabei falsche Boxen zu liefern. Der Knochen erreicht einen mAP50 von 0.985 (Precision 0.983, Recall 0.986, mAP50-95 0.820). Personen (mAP50 0.686) und Schuhe (0.849) werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
+Für den Knochen erreicht das Modell eine Precision und einen Recall von je rund 98 %: Fast jeder Knochen wird gefunden, und fast jede gefundene Box ist tatsächlich ein Knochen. Personen und Schuhe werden weniger zuverlässig erkannt. Für die Suche ist der Knochen massgebend.
 
+Auf dem Roboter wird eine Box nur übernommen, wenn das Modell sich ausreichend sicher ist, also ihre Konfidenz mindestens 0.30 beträgt (@kap-test-objekterkennung). Ob dieser Schwellwert sinnvoll ist, zeigt die F1-Kurve in @fig-training-f1. Der F1-Wert ist das harmonische Mittel aus Precision und Recall und wird nur dann hoch, wenn beide hoch sind.
+
+// TODO(grafik-stil): Ultralytics-Ausgabe «BoxF1_curve.png» (sim-real-2) 1:1 übernommen, Achsen englisch.
 #figure(
-  image("../assets/training-pr-kurve.png", width: 85%),
-  caption: [Precision-Recall-Kurve pro Klasse auf den Validierungsdaten (Zahl in der Legende = mAP50)],
-) <fig-training-pr>
-
-Precision, Recall und F1-Wert (harmonisches Mittel aus Precision und Recall) hängen vom Konfidenzschwellwert ab, ab dem eine Bounding Box akzeptiert wird (@fig-training-f1, @fig-training-p-r). Ein tiefer Schwellwert findet mehr Objekte, liefert aber auch mehr falsche Boxen. Über alle Klassen ist der F1-Wert bei einer Konfidenz von 0.301 am höchsten (0.83). Das entspricht dem Schwellwert von 0.30, den der Erkennungscode auf dem Roboter verwendet (@kap-test-objekterkennung). Für den Knochen liegt der F1-Wert zwischen einer Konfidenz von etwa 0.05 und 0.75 über 0.95. Die genaue Wahl des Schwellwerts ist für den Knochen also unkritisch.
-
-#figure(
-  image("../assets/training-f1-kurve.png", width: 85%),
-  caption: [F1-Wert in Abhängigkeit vom Konfidenzschwellwert],
+  image("../assets/training-f1-kurve.png", width: 80%),
+  caption: [F1-Wert in Abhängigkeit vom Konfidenzschwellwert auf den Validierungsbildern (bone = Knochen, person = Person, shoe = Schuh, all classes = Mittel über alle Klassen)],
 ) <fig-training-f1>
 
-#figure(
-  grid(
-    columns: 2,
-    gutter: 8pt,
-    image("../assets/training-p-kurve.png", width: 100%),
-    image("../assets/training-r-kurve.png", width: 100%),
-  ),
-  caption: [Precision (links) und Recall (rechts) in Abhängigkeit vom Konfidenzschwellwert],
-) <fig-training-p-r>
+So ist die Grafik zu lesen: Auf der x-Achse steht der Konfidenzschwellwert, ab dem eine Box akzeptiert wird, auf der y-Achse der F1-Wert, der sich damit ergibt. Ein tiefer Schwellwert (links) akzeptiert viele unsichere Boxen. Es werden zwar fast alle Objekte gefunden, aber auch viele falsche Boxen geliefert. Ein hoher Schwellwert (rechts) verwirft auch richtige Boxen, sodass Objekte übersehen werden. In beiden Fällen sinkt der F1-Wert. Gesucht ist der Schwellwert, bei dem die Kurve am höchsten ist.
 
-Die Konfusionsmatrix (@fig-training-konfusion) zeigt, welche Klasse für welche gehalten wird. Von den 74 Knochen in den Validierungsbildern wurden 73 erkannt und keiner mit einer Person oder einem Schuh verwechselt. Die Zeile und Spalte «background» stehen für übersehene Objekte bzw. Boxen ohne zugehöriges Objekt.
-// TODO: Spalte «background» prüfen (25 Knochen-, 243 Personen-, 52 Schuh-Boxen ohne Objekt). Die Matrix
-//   wird vermutlich mit einer tieferen Konfidenzschwelle als 0.30 erstellt und widerspricht sonst der
-//   Precision von 0.983 für den Knochen. Klären, bevor die Werte im Text erwähnt werden.
-
-#figure(
-  grid(
-    columns: 2,
-    gutter: 8pt,
-    image("../assets/training-konfusionsmatrix.png", width: 100%),
-    image("../assets/training-konfusionsmatrix-normiert.png", width: 100%),
-  ),
-  caption: [Konfusionsmatrix auf den Validierungsdaten, absolut (links) und normiert pro tatsächlicher Klasse (rechts); Zeilen: Vorhersage, Spalten: tatsächliche Klasse],
-) <fig-training-konfusion>
+Über alle Klassen (dicke blaue Linie) liegt das Maximum mit F1 = 0.83 bei einer Konfidenz von 0.301. Das entspricht dem Schwellwert von 0.30, den der Erkennungscode auf dem Roboter verwendet. Die Kurve des Knochens (dünne blaue Linie) bleibt zwischen einer Konfidenz von etwa 0.05 und 0.75 über 0.95 und fällt erst danach ab. Der Knochen wird also mit hoher Sicherheit erkannt, und die genaue Wahl des Schwellwerts ist für ihn unkritisch.
 
 Das Modell wird wie bisher im NCNN-Format mit einer Eingabeauflösung von 384 × 512 Pixeln exportiert und mit unveränderten Schwellwerten im Erkennungscode des Roboters ausgeführt.
 // TODO: Kennzahlen und Verlauf stammen aus dem Trainingslauf «sim-real-2» (args.yaml: yolo26n.pt,
@@ -268,7 +244,7 @@ Beide Modelle wurden auf 76 realen Bildern geprüft, die nicht im Training verwe
   caption: [Erkennungsrate auf 76 realen Bildern des Spielfelds],
 ) <tab-knochen-real>
 
-@fig-val-real zeigt Erkennungen des nachtrainierten Modells auf einem Teil der realen Validierungsbilder. Der Knochen wird auch in grosser Distanz und neben Pylonen, Personen und Schuhen erkannt.
+@fig-val-real zeigt Erkennungen des nachtrainierten Modells auf 16 der realen Validierungsbilder. Jede Box ist ein vom Modell gefundenes Objekt: dunkelblau ein Knochen («bone»), hellblau eine Person («person») und weiss ein Schuh («shoe»). Die Zahl neben der Klasse ist die Konfidenz des Modells zwischen 0 und 1. Der Knochen wird sowohl aus der Nähe als auch in mehreren Metern Distanz erkannt, wo er nur wenige Pixel gross ist, und wird nicht mit den Pylonen oder den Schuhen verwechselt. Alle Knochen in diesen Bildern wurden mit einer Konfidenz von 0.7 bis 1.0 erkannt, also deutlich über dem Schwellwert von 0.30.
 
 // TODO(grafik-stil): Ultralytics-Ausgabe «val_batch0_pred.jpg» 1:1 übernommen (Beschriftungen englisch,
 //   Zahl = Konfidenz). Bei Bedarf auf 4–6 Bilder zuschneiden.
@@ -305,7 +281,9 @@ Um die Erkennung systematisch über Distanz, Winkel und Umgebung zu prüfen, wur
   caption: [Ergebnis des Simulator-Prüfstands mit 1000 Bildern],
 ) <tab-knochen-pruefstand>
 
-@fig-knochen-feld-alt und @fig-knochen-feld-neu zeigen die Trefferquote nach Distanz und Winkel. Das bisherige Modell fand den Knochen nur bis 2.5 m und auch dort höchstens in jedem vierten Bild.
+@fig-knochen-feld-alt und @fig-knochen-feld-neu zeigen die Trefferquote aufgeschlüsselt nach Lage des Knochens. Jede Zeile steht für einen Distanzbereich zwischen Kamera und Knochen (oben nah, unten weit), jede Spalte für den Winkel, unter dem der Knochen im Bild erscheint (negativ = links, positiv = rechts der Bildmitte). Die Zahl in einem Feld gibt an, in wie viel Prozent der Bilder mit dieser Lage der Knochen gefunden wurde. Die Farbe verläuft von rot (0 %) über gelb bis grün (100 %). Graue Felder enthalten keine Bilder. In den äussersten Spalten (über ±31°) liegt der Knochen teilweise ausserhalb des Bildes.
+
+Das bisherige Modell fand den Knochen nur bis 2.5 m und auch dort höchstens in jedem vierten Bild. Das nachtrainierte Modell erkennt den Knochen fast überall zuverlässig, Lücken gibt es nur ganz nah am Bildrand und in der grössten Distanz.
 
 #figure(
   farbfeld((
