@@ -722,21 +722,21 @@ Die Designvarianten wurden in der Technologierecherche nicht bewertet, weil das 
     text: [Aufbau mit Beinen und quaderförmigem Körper],
     pro: ([Steuerung und Komponenten einfach im Körper verbaubar],),
     contra: ([Beine eher komplex],),
-    note: none,
+    note: 9,
   ),
   (
     name: [Realistisches Hundedesign], quelle: [@yt-hundedesign],
     text: [Sieht einem echten Hund sehr ähnlich],
     pro: ([Ansprechende Optik],),
     contra: ([Formen schwierig herzustellen],),
-    note: none,
+    note: 7,
   ),
   (
     name: [Panzerdesign],
     text: [Bewegung ähnlich einem Panzer (Kettenantrieb)],
     pro: ([Relativ einfach umzusetzen],),
     contra: ([Ohne Beine nur bedingte Hundeähnlichkeit],),
-    note: none,
+    note: 4,
   ),
 )
 
@@ -753,14 +753,14 @@ Die Designvarianten wurden in der Technologierecherche nicht bewertet, weil das 
   ),
   (
     name: [PLA], quelle: [@markforged-materialien],
-    text: [Biobasierter Kunststoff für den 3D-Druck],
+    text: [Thermoplastischer Kunststoff für den 3D-Druck],
     pro: ([Günstig], [Hohe Festigkeit und Steifigkeit], [Gut 3D-druckbar]),
     contra: ([Geringe Wärmebeständigkeit], [Geringe Haltbarkeit], [Schlechte chemische Beständigkeit]),
     note: 7,
   ),
   (
     name: [PETG], quelle: [@markforged-materialien],
-    text: [Kunststoff für den 3D-Druck],
+    text: [Thermoplastischer Kunststoff für den 3D-Druck],
     pro: ([Hohe Festigkeit], [Gute Haltbarkeit], [Gut 3D-druckbar]),
     contra: ([Geringere Steifigkeit als PLA],),
     note: 8,
