@@ -1,11 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-//  Kapitel: Einleitung und Zielsetzung
-//  Wird in «doc.typ» per #include eingebunden.
-//  (Input 10: ca. 3 Seiten, 4 %)
-//  Übernommen aus Meilenstein 3 (11.12.2026), Wortlaut unverändert.
-//  Zielstruktur: 2.1 Ausgangslage, 2.2 Zielsetzung und Aufbau des Berichts, 2.3 Aufgabenskizze.
-// ─────────────────────────────────────────────────────────────
-
 = Einleitung <kap-einleitung>
 
 // Neu geschrieben (Claude, 04.12.2026) auf Basis der Aufgabenstellung und des Aufbaus nach Input 10.
@@ -20,7 +12,7 @@ Die Funktion wird am Ende von PREN2 in einem Wettbewerb geprüft. Der Roboter re
 
 // TODO(schlussbericht): Zielsetzung beschreibt noch Meilenstein 3 (Freigabe Gesamtkonzept, 80 % Dokumentation); für den Schlussbericht anpassen.
 
-In PREN1 erarbeitet das Team das Lösungskonzept, das in PREN2 als Funktionsmuster gebaut wird @aufgabe. Meilenstein 3 ist die Freigabe dieses Gesamtkonzepts: Es soll ersichtlich sein, wie das Funktionsmuster realisiert wird, alle Teilfunktionen sollen im Detail festgelegt und die kritischen Punkte mit Teilfunktionsmustern oder Berechnungen verifiziert sein. Dazu gehört eine erste lauffähige Version des Simulators, der die Befehlserkennung und die Objektsuche visualisiert. Die Dokumentation soll zu 80 % fertig sein und folgt bereits der Struktur des Schlussberichts.
+In PREN1 erarbeitet das Team das Lösungskonzept, das in PREN2 als Funktionsmuster gebaut wird @aufgabe. Mit diesem Bericht soll ersichtlich sein, wie das Funktionsmuster realisiert wird. Alle Teilfunktionen sollen im Detail festgelegt und die kritischen Punkte mit Teilfunktionsmustern oder Berechnungen verifiziert sein. Dazu gehört eine erste lauffähige Version des Simulators, der die Befehlserkennung und die Objektsuche visualisiert. 
 
 // TODO(schlussbericht): Verweise wieder als Labels setzen, sobald die Kapitel existieren:
 //   Kapitel 3 → @kap-projektmanagement, Kapitel 4 → @kap-anforderungen, Kapitel 5 → @kap-funktionszerlegung,
