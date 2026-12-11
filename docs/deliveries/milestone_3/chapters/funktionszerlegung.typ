@@ -42,9 +42,10 @@
 // Technologietabelle
 // Zeile: (name, quelle, beschreibung, pro: (..), contra: (..), note)
 // Kurze Tabellen (≤ 3 Zeilen) bleiben zusammen, damit die Beschriftung nicht allein am Seitenende steht
-#let tech-tabelle(caption, ..zeilen) = {
+// marke: optionales Label, um die Tabelle zu referenzieren
+#let tech-tabelle(caption, marke: none, ..zeilen) = {
  show figure: set block(breakable: zeilen.pos().len() > 3)
- figure(
+ let abb = figure(
   kind: table,
   caption: caption,
   {
@@ -66,6 +67,7 @@
     )
   },
  )
+ if marke == none { abb } else [#abb #marke]
 }
 
 // Ebene 4 nicht nummeriert und nicht im Inhaltsverzeichnis
@@ -743,6 +745,7 @@ Die Designvarianten wurden in der Technologierecherche nicht bewertet, weil das 
 ==== Material
 
 #tech-tabelle(
+  marke: <tab-materialvarianten>,
   [Materialvarianten],
   (
     name: [ABS], quelle: [@markforged-materialien],
