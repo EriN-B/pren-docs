@@ -471,8 +471,7 @@ Das Bein ist ein Viergelenk (@fig-bein-kinematik). Der Servo dreht den Oberschen
   caption: [Kinematik des Beins (Prototyp «Hundebein»), eingefahren und im Stand],
 ) <fig-bein-kinematik>
 
-Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@tab-gewicht).
-// TODO: Vollständige Gewichtsabschätzung (im Versuchsbericht «Anhang C») in den Anhang aufnehmen.
+Deshalb wurde das Gewicht in der Excel-Tabelle «Abschätzung Gewicht» abgeschätzt, um die tatsächliche Last zu kennen (@tab-gewicht; vollständige Übersicht im Anhang, @kap-anhang-gewicht).
 
 #figure(
   {
@@ -489,7 +488,7 @@ Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@ta
       [*Gesamt*], [], [*2417 g*],
     )
   },
-  caption: [Gewichtsabschätzung (Auszug)],
+  caption: [Gewichtsabschätzung (Auszug aus der Excel-Tabelle «Abschätzung Gewicht», siehe @kap-anhang-gewicht)],
 ) <tab-gewicht>
 // TODO: Fahrmotoren 720 g = 2 × NFP-GW4058 (Schneckengetriebe); gewählt ist der DCGM-3865 (ca. 177 g/Stk.). Mit Jan klären.
 
