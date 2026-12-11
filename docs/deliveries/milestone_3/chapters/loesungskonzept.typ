@@ -94,7 +94,7 @@ Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energ
 //       Befestigung der Radmotoren, finales Rad (im CAD noch Platzhalter).
 
 #thema[Aufbau]
-Der Aufbau folgt der Variante «Spass» (@kap-variante-spass). Der Rumpf besteht aus einem 3D-gedruckten Grundkörper mit Deckel und trägt Akku, Raspberry Pi 4, Pico 2, Wandler und die Servos der Beine. An den vier Ecken sitzen Beinhalter, an denen je ein Knickbein befestigt ist. Der Kopf ist über ein Kopfgelenk mit dem Rumpf verbunden und trägt Kamera, Ultraschallsensor, Mikrofon und die beiden LED-Matrizen.
+Der Aufbau folgt der Variante «Spass» (@kap-variante-spass). Der Rumpf besteht aus einem 3D-gedruckten Grundkörper mit Deckel und trägt Akku, Raspberry Pi 4, Pico 2, Wandler und die Servos der Beine. An den vier Ecken sitzen Beinhalter, an denen je ein Knickbein befestigt ist. Der Kopf ist über ein Kopfgelenk mit dem Rumpf verbunden und trägt Kamera, Mikrofon und die beiden LED-Matrizen. Der Ultraschallsensor sitzt in der Brust.
 
 #thema[Beine]
 Jedes Bein ist ein Viergelenk (@fig-bein-kinematik): Ein Servo Digital Servo 946R MG dreht über einen Antriebshebel den Oberschenkel, eine Schwinge führt den Unterschenkel, und am Fuss sitzt das Rad. Zwischen der eingefahrenen Stellung und dem Stand hebt das Bein den Rumpf um ca. 65 mm. Damit nimmt der Roboter die Haltungen «Sitz» (Hinterbeine eingefahren), «Platz» (alle Beine eingefahren) und «Auf» ein. Der Beinprüfstand hat gezeigt, dass ein Bein die Auslegungslast mit Reserve hebt, der Servo dabei aber nahe an seinem Haltemoment arbeitet (@kap-test-beinpruefstand).
@@ -125,7 +125,7 @@ Diese Trennung gewährleistet, dass zeitkritische Abläufe unabhängig vom Betri
 === Sensorik <kap-basis-sensorik>
 
 #thema[Visuelle Erfassung]
-Für die visuelle Erkennung von Objekten und Gesten wird das Raspberry Pi Camera Module 3 (12 MP, Autofokus @rpi-cam3-product) eingesetzt, welches am Kopf des Hundes montiert und direkt über ein CSI-Flachbandkabel mit dem Raspberry Pi 4 verbunden wird. Zusätzlich sorgt ein Ultraschallsensor am vorderen Ende (Bodennähe) des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet.
+Für die visuelle Erkennung von Objekten und Gesten wird das Raspberry Pi Camera Module 3 (12 MP, Autofokus @rpi-cam3-product) eingesetzt, welches am Kopf des Hundes montiert und direkt über ein CSI-Flachbandkabel mit dem Raspberry Pi 4 verbunden wird. Zusätzlich sorgt ein Ultraschallsensor in der Brust des Hundes für die Distanzeinschätzung, wenn sich der Roboter in der Nähe des Knochens befindet. Er ist um 45° nach unten geneigt, damit er den flachen Knochen kurz vor dem Roboter erfasst.
 #vor-risiko(
   ([Direkte Anbindung über CSI-Flachbandkabel mit geringer Latenz und tiefer CPU-Belastung], [Hohe Auflösung (12 MP) und Autofokus für die Objekt- und Gestenerkennung]),
   ([Führung des empfindlichen CSI-Flachbandkabels durch den beweglichen Kopf zum Raspberry Pi beachten],),
@@ -563,7 +563,7 @@ Der Raspberry Pi sendet Befehle an den Pico (@tab-uart-befehle). Felder, die nic
       [`drive`], [`{"speed": 3, "angle": 0}`], [Fahrgeschwindigkeit (cm/s) und Lenkwinkel (rad) dauerhaft einstellen],
       [`rotate`], [`1.570796`], [An Ort um den Winkel (rad) drehen, danach anhalten],
       [`stop`], [`true`], [Fahrt und Drehung stoppen],
-      [`sitz`, `platz`, `auf`], [`true`], [Haltung einnehmen],
+      [`sitz`, `platz`, `auf`, `vorderbeine_runter`], [`true`], [Haltung einnehmen (`vorderbeine_runter`: Vorderbeine senken, z. B. für «Brav»)],
       [`brav`], [`true`], [Sequenz «Brav» ausführen],
       [`signal_found`], [`true`], [Fundsignal einmal ausführen],
       [`head_tilt`], [`0.523599`], [Kopf auf absoluten Neigungswinkel bewegen (begrenzt auf ±π/4)],
@@ -689,7 +689,7 @@ Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwi
 
 Das Spielfeld entspricht der Skizze der Aufgabenstellung @aufgabe: Startfeld von 20 × 50 cm in der Mitte eines Interaktionskreises mit 1.5 m Radius, dahinter das Suchsegment mit 30° Öffnung bis 5 m und je eine Pylone an den äusseren Ecken. Boden und Knochen sind dem realen Spielfeld nachgebildet, damit die Objekterkennung auf den gerenderten Bildern realistisch arbeitet. Der Boden ist eine Textur, die aus Fotos des Linoleumbodens erstellt wurde. Der Knochen ist ein 3D-Scan des echten Knochens, auf die Wettbewerbsgrösse von 21 cm skaliert.
 
-Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Durchmesser 80 mm, Radius 40 mm) sind angetrieben, hinten stützen passive Omni-Wheels mit je 24 freien Rollen. Kamera (20° nach unten geneigt, über das Kopfneigegelenk `neck_tilt` zusätzlich schwenkbar), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript erzeugt die Beine aus den Lochpositionen der CAD-Teile, sodass eine Änderung der Mechanik mit einem Befehl übernommen werden kann.
+Die Beine des Roboters sind aus den STL-Dateien des Beinprüfstands aufgebaut (@kap-test-beinpruefstand): Jedes Bein ist ein Viergelenk aus Grundplatte, Antriebsstütze, Koppel und Bein, angetrieben von einem Servo MG946R (1.3 Nm). Die vorderen Räder (Durchmesser 80 mm, Radius 40 mm) sind angetrieben, hinten stützen passive Omni-Wheels mit je 24 freien Rollen. Kamera (20° nach unten geneigt, über das Kopfneigegelenk `neck_tilt` zusätzlich schwenkbar), IMU, Radencoder und Ultraschallsensor sind im Modell enthalten. Die Haltungen «Auf», «Sitz», «Platz» und «Vorderbeine runter» werden über die Servowinkel eingestellt. Ein Skript zerlegt den STL-Export der CAD-Baugruppe in die beweglichen Teile und baut daraus das Modell. Die Gelenkpunkte sind dabei von Hand aus den Bohrungen gemessen. Ändert sich die Geometrie, müssen diese Punkte und allenfalls die Regeln zur Zuordnung der Teile nachgeführt werden.
 
 // TODO: Rumpf, Kopf, Schwanz, Massen und Federrate sind noch Annahmen aus der Skizze (Gesamtmasse
 //       im Modell 2.8 kg bei angenommener PLA-Dichte 1250 kg/m³). Nach Freigabe des CAD-Modells nachführen.
@@ -725,12 +725,13 @@ Der Simulator macht die Erkennung testbar, bevor die Hardware existiert. Ein Bei
 Weitere Erkenntnisse, die ohne Hardware gewonnen wurden:
 
 - *Ablauflogik:* Im Simulator zeigte sich, dass der Zustand «Suchen» den Roboter ursprünglich dauerhaft anhielt, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte. Daraufhin wurden eine Aussetzer-Überbrückung (6 Bilder), eine aktive Kopfneigung (`head_tilt`) zur Verfolgung im Nahbereich sowie eine 15-s-Wiederaufnahmesequenz implementiert.
-- *Schnittstelle:* Das vorgeschlagene Messpaket mit rund 350 Byte JSON bei 50 Hz braucht 17.5 kB/s. Bei 115200 Baud überträgt die UART-Verbindung nur rund 11.5 kB/s (@kap-schnittstellen). Ausserdem hat der Test des echten UART-Codes von dog-core einen Fehler im seriellen Port des Simulators aufgedeckt.
-- *Sensorik:* Der Ultraschallsensor auf der Brust sieht den Knochen nicht, sein Strahl geht darüber hinweg. Mit gesenkten Vorderbeinen liegt die Schnauze noch 226 mm über dem Boden, der Roboter fährt also über den Knochen. Das Berühren des Knochens braucht eine andere Lösung (Kopfneigung, Taster oder Kamera).
-- *Mechanik:* Ohne Federn hält jeder vordere Servo im Stand 0.61 Nm, rund die Hälfte seines Haltemoments. Eine Zugfeder senkt dies im Modell auf 0.35 Nm. Springt ein Servo ungebremst um einen grossen Winkel, kann das Viergelenk durchschlagen. Der Emulator fährt die Servos deshalb mit Rampe, und die Räder rollen frei, solange sich die Beine bewegen.
+- *Schnittstelle:* Der UART-Code von dog-core lief unverändert gegen den Simulator und deckte dabei einen Fehler in der Zeilenaufteilung des simulierten seriellen Ports auf. Die Telemetrie gemäss @kap-schnittstellen umfasst rund 130 bis 150 Byte. Bei 20 Hz sind das höchstens rund 3 kB/s, weit unter den rund 11.5 kB/s der UART-Verbindung bei 115200 Baud. Der virtuelle Port des Simulators hat keine Bandbreitengrenze, die Auslastung der echten Leitung lässt sich so aber vorab rechnerisch prüfen.
+- *Sensorik:* Die Kamera allein erkennt nicht, wann der Roboter beim Knochen ist, weil ein angeschobener Knochen im Bild bleibt. Ein waagrecht ausgerichteter Ultraschallsensor in der Brust misst über den flachen Knochen hinweg. Um 45° nach unten geneigt erfasst er ihn kurz vor dem Roboter. Damit beendet dog-core die Suche. Ob der echte Sensor den Knochen so erfasst, muss am Roboter geprüft werden.
+- *Mechanik:* Das CAD-Modell enthält keine Federn. Im Stand («Auf») hält ein vorderer Beinservo im Modell 0.38 Nm, knapp 30 % seines Haltemoments von 1.3 Nm. Mit gesenkten Vorderbeinen sind es 0.68 Nm, rund die Hälfte. Springt ein Servo ungebremst um einen grossen Winkel, kann das Viergelenk in die überkreuzte Lage durchschlagen. Das Modell hat dafür einen Anschlag am Kniegelenk, am echten Bein ist ein mechanischer Anschlag zu prüfen. Bremst die H-Brücke die Räder, während sich die Beine bewegen, blockieren die Servos, weil die Räder beim Spreizen der Beine abrollen müssen. Der Emulator fährt die Servos deshalb mit Rampe und lässt die Räder frei rollen, solange sich die Beine bewegen.
 
-// TODO: Die Zahlen zu Servolast und Federwirkung beruhen auf geschätzten Massen und einer angenommenen
-//       Federrate (600 N/m). Mit der Mechanikgruppe prüfen, ob sie im Bericht stehen sollen.
+// TODO: Servolasten beruhen auf geschätzten Massen (Rumpf 2.0 kg, Kopf 0.25 kg, gedruckte Teile mit
+//       PLA 1250 kg/m³, Gesamtmasse im Modell 3.4 kg). Lage und Neigung des Ultraschallsensors sind angenommen,
+//       er ist im CAD noch nicht enthalten. Mit der Mechanikgruppe prüfen.
 
 Damit unterstützt der Simulator die drei Ziele der Aufgabenstellung: Risiken werden früh erkannt (Erkennung, Schnittstelle, Knochenberührung), Material und Kosten werden gespart, weil Fehler vor dem Bau gefunden werden, und Abläufe wie die Suche lassen sich wiederholt unter gleichen Bedingungen prüfen.
 
@@ -738,6 +739,6 @@ Damit unterstützt der Simulator die drei Ziele der Aufgabenstellung: Risiken we
 
 Die erste Version zeigt die Befehlserkennung und die Knochensuche mit dem echten dog-core. Für PREN2 sind die Aufzeichnung und Wiedergabe von Läufen (Anforderung 6.03), ein Szenario-Modus mit automatischer Bewertung und eine Live-Ansicht des realen Roboters vorgesehen. Bekannte Probleme der ersten Version sind die noch falsche Fundgeste, das Anprallen am Knochen beim Zurückgehen und der Befehl «Hier», der zugunsten von «Such» bewusst zurückgestellt wurde (@tab-known-issues).
 #vor-risiko(
-  ([Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Echte Erkennungsmodelle laufen auf gerenderten Bildern, Webcam und Mikrofon], [Physik zeigt Servolasten, Federn und Kippen], [Mechanikänderungen aus dem CAD mit einem Befehl übernehmbar], [Befehle und Knochenposition frei einstellbar]),
+  ([Gleicher Code für Ablauflogik und Erkennung in Simulator und Roboter], [Echte Erkennungsmodelle laufen auf gerenderten Bildern, Webcam und Mikrofon],[CAD-Modell kann angepasst werden], [Befehle und Knochenposition frei einstellbar]),
   ([Gerenderte Bilder unterscheiden sich von echten Kamerabildern; Ergebnisse der Objekterkennung im Simulator gelten nur mit Prüfung auf echten Bildern (@kap-test-knochenerkennung)], [Robotermodell teils mit geschätzten Werten, muss mit der Mechanik nachgeführt werden], [Virtueller Port hat keine Bandbreitengrenze, Engpässe der echten UART-Verbindung zeigen sich nicht], [Aufzeichnung und Wiedergabe von Läufen erst in PREN2]),
 )
