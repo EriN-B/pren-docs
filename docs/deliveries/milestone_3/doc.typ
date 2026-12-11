@@ -11,6 +11,7 @@
   logo: image("../../library/assets/hslu-logo.png"),
   team-logo: image("../../library/assets/pren-logo-horizontal.svg"),
   team-symbol: image("../../library/assets/pren-logo-symbol.svg"),
+  cover-image: image("assets/titelbild-cad-hell.png"),
 )
 
 // Meilenstein 3 gemäss Aufgabenstellung (Abschnitt 4.3):
@@ -38,5 +39,7 @@
 #include "chapters/schlussdiskussion.typ"
 
 #bibliography("../../library/quellen.bib", title: "Quellenverzeichnis", style: "ieee")
+
+#include "chapters/ki-verzeichnis.typ"
 
 #include "chapters/anhang.typ"

@@ -6,7 +6,56 @@
 
 = Anhang <kap-anhang>
 
-// TODO: Inhalt des elektronischen Anhangs (Softwarearchitektur Simulator, Berechnungen, Zeichnungen/Schemas, Testprotokolle, Sitzungsprotokolle).
+== Elektronischer Anhang (Übersicht) <kap-anhang-elektronisch>
+
+Die vollständigen Arbeitsdateien, Excel-Tabellen, Messdaten und weiteren Unterlagen werden im elektronischen Anhang (ZIP-Archiv) abgegeben. @tab-anhang-dateien gibt eine Übersicht über die enthaltenen Dateien und ordnet sie den jeweiligen Kapiteln zu.
+
+// TODO: Dateinamen vor der Abgabe mit dem finalen Inhalt des ZIP-Archivs abgleichen.
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (1fr, 1.4fr, auto),
+      align: left + top,
+      table.header([Datei / Ordner], [Inhalt], [Verweis]),
+      [`Projektplan_v1.xlsx`], [Detaillierter Zeitplan und Aufgaben pro Semesterwoche], [@kap-roadmap],
+      [`Sprintplanung_v1.xlsx`], [Sprintplanung mit Aufgaben, Soll- und Ist-Stunden], [@kap-iterationen],
+      [`Risikoanalyse.xlsx`], [Vollständige Risikoanalyse mit ALARP-Matrix], [@kap-risiken],
+      [`Paarweiser-Vergleich-Nutzwertanalyse.xlsx`], [Paarweiser Vergleich und Nutzwertanalyse der Lösungsvarianten], [@kap-bewertung],
+      [`Komponentenwahl_provisorisch.xlsx`], [Komponentenauswahl mit Daten, Links und Bestellstatus], [@kap-komponentenliste],
+      [`Abschaetzung_Gewicht.xlsx`], [Detaillierte Gewichtsabschätzung aller Baugruppen], [@kap-anhang-gewicht],
+      [`PREN-Budget.xlsx`], [Budget- und Kostenübersicht PREN1 und PREN2], [@kap-kosten],
+      [Testprotokolle], [Versuchsbericht Beinprüfstand, Testbericht Motorenansteuerung], [@kap-anhang-testprotokolle],
+      [Simulator & Trainingsdaten], [Repository `pren-software` (MkDocs-Doku, Prüfstand-Auswertungen)], [@kap-anhang-simulator, @kap-anhang-training],
+    )
+  },
+  caption: [Übersicht der Excel-Tabellen und weiteren Dateien im elektronischen Anhang],
+) <tab-anhang-dateien>
+
+== Gewichtsabschätzung <kap-anhang-gewicht>
+
+Die Gewichtsabschätzung für die Auslegung des Beinantriebs (@kap-test-bein-ausgangslage) wurde aus der Excel-Tabelle «Abschätzung Gewicht» (im elektronischen Anhang, @tab-anhang-dateien) abgeleitet. @tab-anhang-gewicht fasst die Massen nach Baugruppen zusammen.
+
+// TODO: Bei Bedarf Einzelpositionen aus «Abschaetzung_Gewicht.xlsx» nachführen (insbesondere Umstellung
+//       der Fahrmotoren auf DCGM-3865, ca. 177 g/Stk.).
+#figure(
+  {
+    set text(size: 9pt)
+    set par(justify: false)
+    table(
+      columns: (auto, 1fr, auto),
+      align: (x, _) => if x == 2 { right + top } else { left + top },
+      table.header([Baugruppe], [Bestandteile (gemäss Excel «Abschätzung Gewicht»)], [Masse]),
+      [Kopf], [Kamera, 2 LED-Matrizen, Ultraschallsensor, Mikrofon, 3D-gedruckte Struktur (100 g)], [172 g],
+      [Torso], [LiFePO4-Akku (630 g), 6 Servos (298 g), Raspberry Pi 4 (64 g), übrige Elektronik (33 g), 3D-gedruckte Struktur (300 g)], [1325 g],
+      [*Zwischentotal Körper (Torso + Kopf)*], [*Masse, die von den vier Beinen angehoben wird*], [*1497 g*],
+      [Beine], [2 Fahrmotoren mit Encoder (720 g), 3D-gedruckte Struktur (4 × 50 g)], [920 g],
+      [*Gesamtmasse Roboter*], [], [*2417 g*],
+    )
+  },
+  caption: [Gewichtsabschätzung nach Baugruppen (abgeleitet aus der Excel-Tabelle «Abschätzung Gewicht»)],
+) <tab-anhang-gewicht>
 
 == Pinbelegung <kap-anhang-pinbelegung>
 
@@ -68,11 +117,11 @@ Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden g
 === Hinweise zum Pico 2
 
 - *Ultraschallsensor (GP0 / GP1):* Diese Pins sind UART0. Zum Anschliessen des Ultraschallsensors muss die Debug Probe entfernt werden, da diese UART0 braucht.
-- *Hauptschalter (GP28, Pin 34):* Der Pin ist als ADC konfigurierbar. Entweder wird die Spannung in der Versorgung eingelesen (ADC) oder der Schalter erhält einen Hilfskontakt (GPIO-Eingang).
+- *Hauptschalter (GP28, Pin 34):* Der Pin ist als ADC konfigurierbar. Die Hardware ist für beide Varianten ausgelegt (Spannungsmessung über ADC oder Hilfskontakt über GPIO-Eingang); der Entscheid erfolgt in PREN2.
 - *Load-Switch (GP2, Pin 4):* GPIO-Ausgang. Nach Betätigen des Hauptschalters schaltet der Load-Switch Raspberry Pi und Pico ab.
 - *UART zum Raspberry Pi (GP4 / GP5):* Alternativ ist die serielle Verbindung auch direkt über die USB-Schnittstelle möglich. Dann bleiben GP4 / GP5 frei.
-- *IMU (I2C0, GP16 / GP17):* Optional, steht aber im Pinout.
-- *Stromsensor (I2C1, GP26 SDA / GP27 SCL):* Optional. Der Stromsensor wird per I2C am Pico angeschlossen. Wird er nicht verbaut, wird dieser Pin als ADC (GP26 = ADC0 bzw. GP27 = ADC1) zur Überwachung der Akkuspannung konfiguriert.
+- *IMU (I2C0, GP16 / GP17):* Optional; die Hardware für den Anschluss auf dem PCB und am MCU wird jedoch bereitgestellt.
+- *Stromsensor (I2C1, GP26 SDA / GP27 SCL):* Für die Akkuüberwachung wird die Hardware für beide Varianten verbaut (INA228-Stromsensor über I²C sowie Spannungsmessung über ADC an GP26/GP27); der Entscheid erfolgt in PREN2.
 - *H-Brücke:* E1 / E2 (GP12 / GP13) sind die Enable-Signale und werden per PWM angesteuert. M1 / M2 (GP10 / GP11) bestimmen die Richtung (GPIO).
 - *PWM:* Jeder verwendete PWM-Kanal wird nur von einem Pin genutzt, die Aufteilung funktioniert (@tab-pwm-slices).
 
@@ -99,7 +148,8 @@ Auf Grundlage des Systemdiagramms (@fig-systemdiagramm) wurde in den folgenden g
 
 - *UART0 (GPIO14 TX, Pin 8 / GPIO15 RX, Pin 10):* Verbindung zum Pico (UART1, GP4 / GP5), TX und RX gekreuzt, GND gemeinsam.
 - *LED-Matrix (I2C1, GPIO2 SDA, Pin 3 / GPIO3 SCL, Pin 5)*
-- *USB:* Kamera (Waveshare OV4689 4MP USB-Kamera @waveshare-ov4689), Lautsprecher und Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen (3 von 4 USB-Ports belegt).
+- *CSI:* Kamera (Raspberry Pi Camera Module 3 @rpi-cam3-product) über CSI-Flachbandkabel direkt am CSI-Anschluss des Raspberry Pi 4.
+- *USB:* USB-Lautsprecher und USB-Mikrofon werden an USB-Ports des Raspberry Pi angeschlossen (2 von 4 USB-Ports belegt).
 
 == Softwarearchitektur Simulator <kap-anhang-simulator>
 

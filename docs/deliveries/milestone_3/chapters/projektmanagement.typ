@@ -505,6 +505,7 @@ Die erfassten Risiken sind in @tab-risikoanalyse aufgeführt. Seit Meilenstein 2
       [GitHub «pren-software»], [Software des Roboters (dog-core) und Simulator, mit automatischen Tests und Dokumentation (MkDocs), Entscheide als Architecture Decision Records],
       [Siemens NX], [CAD-Modelle und Bewegungssimulation des Beins (@kap-test-bein-erwartung)],
       [KiCad], [Schema und PCB des 7.2-V-Wandlers],
+      [Visual Studio Code (VS Code)], [Entwicklungsumgebung zum Erstellen und Debuggen des Mikrocontroller-Codes (Raspberry Pi Pico 2)],
       [Pico SDK (C)], [Firmware und Testprogramme für den Raspberry Pi Pico 2],
       [draw.io], [Blockschaltbilder und Pinbelegung],
     )

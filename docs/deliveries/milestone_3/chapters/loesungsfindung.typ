@@ -123,7 +123,7 @@ Der morphologische Kasten umfasst 17 Parameter in den fünf Bereichen Mechanik, 
 
 Aus dem morphologischen Kasten (@fig-morph-kasten) wurden drei Lösungsvarianten mit unterschiedlicher Zielsetzung kombiniert: «Schnell» (leicht und einfach), «Stabiles System» (robust und sicher) und «Spass» (ausdrucksstark). Viele Parameter sind in allen drei Varianten gleich gewählt, weil sich in der Evaluation eine Ausprägung klar durchgesetzt hat.
 
-Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht und @fig-morph-unterschiede fassen diese Unterschiede zusammen.
+Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im Lösungskonzept beschrieben (@kap-loesungskonzept), da sie unverändert in das gewählte Konzept übernommen werden. Die Abschnitte @kap-variante-schnell bis @kap-variante-spass beschreiben je Variante nur die Unterschiede in Mechanik, Elektronik, Reaktion und Simulation. @tab-varianten-uebersicht fasst diese Unterschiede zusammen.
 
 === Übersicht <kap-varianten-uebersicht>
 
@@ -157,23 +157,8 @@ Die Lösungsprinzipien, die alle Varianten teilen (gemeinsame Basis), sind im L�
   caption: [Unterschiede der drei Lösungsvarianten],
 ) <tab-varianten-uebersicht>
 
-@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt (@fig-morph-unterschiede). Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
+@tab-varianten-uebersicht zeigt, dass sich die drei Varianten auf acht Parameter konzentrieren — insbesondere auf Beinmechanik, Antrieb, Energieversorgung und emotionale Rückmeldung —, während die übrige Systemarchitektur identisch bleibt. Dadurch lassen sich die Varianten in der Nutzwertanalyse (@kap-bewertung) gezielt anhand ihrer echten Differenzierungsmerkmale vergleichen.
 // TODO: Akkuüberwachung «Stabiles System» im Word nicht beschrieben – ergänzen oder Zeile anpassen.
-
-// Querformat, damit die Grafik lesbar bleibt
-#[
-  #set page(flipped: true)
-  #align(center + horizon)[
-    #figure(
-      {
-        image("../assets/morphologischer-kasten-unterschiede.png", width: 100%)
-        v(0.4em)
-        varianten-legende
-      },
-      caption: [Unterschiede und gemeinsame Basis der Lösungsvarianten im morphologischen Kasten],
-    ) <fig-morph-unterschiede>
-  ]
-]
 
 === Variante 1 «Schnell» <kap-variante-schnell>
 
@@ -196,13 +181,11 @@ Die Anordnung der Komponenten ist in @fig-skizze-schnell dargestellt.
 Die Beingeometrie entspricht Design C (Knickbeine, siehe @fig-skizze-schnell). Um Gewicht zu sparen, wird der Rumpf möglichst leicht und kompakt gebaut. So braucht es weniger starke Motoren für den Mechanismus am Bein. Mit diesem Mechanismus können die verschiedenen Positionen schnell verstellt werden.
 
 #thema[Antrieb]
-Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorgesehen, die sowohl die Beine als auch die Räder antreiben. Damit der Roboter erkennt, wann die Beine komplett ein- oder ausgefahren sind, werden zusätzlich Endlagenschalter verbaut. Diese Lösung ist etwas günstiger als die anderen Varianten. Sie hat aber den Nachteil, dass die Beine nicht exakt angesteuert werden können, was mögliche Kunststücke einschränkt, und dass die gefahrene Distanz nur abgeschätzt werden kann, was die Navigation erschwert.
+Für die Antriebe sind bei dieser Variante einfache DC-Motoren ohne Encoder vorgesehen, die sowohl die Beine als auch die Räder antreiben. Damit der Roboter erkennt, wann die Beine komplett ein- oder ausgefahren sind, werden zusätzlich Endlagenschalter verbaut. Da bei der Variante «Schnell» der Fokus bewusst auf Geschwindigkeit und geringem Gewicht lag, wurden andere Teilbereiche wie eine präzise Odometrie oder exakte Winkelsteuerung bewusst vernachlässigt. Diese Lösung ist zwar günstiger als die anderen Varianten, hat aber den Nachteil, dass die Beine nicht exakt angesteuert werden können, was mögliche Kunststücke einschränkt, und dass die gefahrene Distanz ohne Encoder nur grob abgeschätzt werden kann, was die Navigation erschwert.
 #vor-risiko(
   ([Geringes Gewicht und tiefe Kosten durch einfache DC-Motoren], [Schnelles Verstellen der Beinpositionen]),
   ([Keine exakte Winkelsteuerung der Beine (schränkt Kunststücke ein)], [Fehlende Rad-Encoder erschweren die Odometrie und Rückkehr ins Startfeld]),
 )
-// TODO: Navigation (Gemeinsame Basis) setzt Rad-Encoder voraus – für «Schnell» klären,
-//       wie die Odometrie ohne Encoder umgesetzt wird.
 
 ==== Elektronik <kap-schnell-elektronik>
 
@@ -218,7 +201,7 @@ Die Spannungsüberwachung mittels ADC am Mikrocontroller erkennt den Akkuzustand
 ==== Reaktion <kap-schnell-reaktion>
 
 #thema[Ausgabeelemente]
-Ein Lautsprecher dient als einziges Ausgabeelement für Emotionen des Roboterhundes. Mit einem geeigneten Verstärker und einem kleinen Lautsprecher können vom Raspberry Pi aus direkt Audiosignale ausgegeben werden.
+Ein USB-Lautsprecher dient als einziges Ausgabeelement für Emotionen des Roboterhundes. Über den direkt am Raspberry Pi angeschlossenen USB-Lautsprecher mit integriertem Verstärker können Audiosignale ausgegeben werden.
 #vor-risiko(
   ([Einfache Implementierung], [Quittierung ist schnell erkennbar]),
   ([Steuerung des Audiosignals abhängig vom Raspberry Pi],),
@@ -278,7 +261,7 @@ Für die Energieversorgung wird bei dieser Variante eine Kombination aus LiPo- o
 // Teamentscheid 29.10.2026: Lautsprecher ist in allen Varianten Pflicht. Loesungsvarianten.docx
 // sieht hier weiterhin einen Piezo-Buzzer am Mikrocontroller vor – Word nachführen.
 #thema[Ausgabeelemente]
-Um eine möglichst fehlerfreie emotionale Reaktion zu zeigen, wird bei dieser Variante auf aufwändige Ausgabeelemente verzichtet. Ein Lautsprecher mit geeignetem Verstärker, welcher vom Raspberry Pi angesteuert wird, erfüllt das akustische Feedback, wenn die Suchfunktion beendet wurde.
+Um eine möglichst fehlerfreie emotionale Reaktion zu zeigen, wird bei dieser Variante auf aufwändige Ausgabeelemente verzichtet. Ein USB-Lautsprecher mit integriertem Verstärker, welcher direkt vom Raspberry Pi angesteuert wird, erfüllt das akustische Feedback, wenn die Suchfunktion beendet wurde.
 #vor-risiko(
   ([Wenige Komponenten, welche angesteuert werden müssen], [Quittierung ist schnell erkennbar]),
   ([Steuerung des Audiosignals abhängig vom Raspberry Pi],),
@@ -338,7 +321,7 @@ Die Überwachung des Ladezustands erfolgt über ein Strommessmodul (z. B. INA228
 ==== Reaktion <kap-spass-reaktion>
 
 #thema[Ausgabeelemente]
-Eine Kombination aus LED-Matrix und einem Lautsprecher soll die Emotion des Roboterhundes bestmöglich wiedergeben. Dabei werden LED-Matrizen als Augen des Hundes verwendet, welche einzeln adressierbar über den Mikrocontroller gesteuert werden können. Mit einem geeigneten Verstärker und einem kleinen Lautsprecher können vom Raspberry Pi aus direkt Audiosignale ausgegeben werden.
+Eine Kombination aus LED-Matrix und einem USB-Lautsprecher soll die Emotion des Roboterhundes bestmöglich wiedergeben. Dabei werden LED-Matrizen als Augen des Hundes verwendet, welche einzeln adressierbar über den Raspberry Pi gesteuert werden können. Über den direkt am Raspberry Pi angeschlossenen USB-Lautsprecher mit integriertem Verstärker können Audiosignale ausgegeben werden.
 #vor-risiko(
   ([Emotionen werden gut dargestellt],),
   ([LEDs haben unter Umständen einen hohen Strombedarf ohne Helligkeitsbegrenzung], [LED-Helligkeit stört die Kamera], [Viele Aktoren, begrenzte Mikrocontroller-Pins]),
@@ -414,7 +397,7 @@ Am höchsten gewichtet ist die Energie (15.4 %), da ohne netzunabhängige Versor
 #pagebreak()
 === Nutzwertanalyse <kap-nutzwertanalyse>
 
-Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig erfüllt) bewertet. Als Grundlage diente die Technologierecherche: Bewertet wurde, welche Technologie das Ziel der jeweiligen Variante am besten erreicht. Jedes Teammitglied bewertete selbständig; danach wurde der Durchschnitt bestimmt und gerundet übernommen. Der Nutzwert ergibt sich aus der Summe der mit der Gewichtung multiplizierten Bewertungen (@tab-nutzwertanalyse).
+Die Varianten wurden pro Kriterium von 0 (nicht erfüllt) bis 10 (vollständig erfüllt) bewertet. Als Grundlage diente die Technologierecherche (@kap-technologierecherche); die Bewertung wurde jedoch durch weiterführende Recherchen und Evaluationen der einzelnen Technologien neu vorgenommen und präzisiert. Bewertet wurde, welche Technologie das Ziel der jeweiligen Variante am besten erreicht. Jedes Teammitglied bewertete selbständig; danach wurde der Durchschnitt bestimmt und gerundet übernommen. Der Nutzwert ergibt sich aus der Summe der mit der Gewichtung multiplizierten Bewertungen (@tab-nutzwertanalyse).
 
 #figure(
   {
