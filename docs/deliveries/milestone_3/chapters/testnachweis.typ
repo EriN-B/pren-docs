@@ -517,7 +517,7 @@ Ein Schlitten auf einer senkrechten Linearführung ersetzt den Rumpf und trägt 
       table.header([Bauteil], [Ausführung]),
       [Linearführung], [Profilschiene mit Laufwagen (Rexroth)],
       [Antrieb], [Digital Servo 946R MG, Metallgetriebe],
-      [Bein], [Viergelenk, 3D-gedruckt, Gelenkachsen aus Aluminiumstab],
+      [Bein], [Viergelenk, 3D-gedruckt, Gelenkachsen aus Aluminium],
       [Rad], [3D-gedruckt, rollt auf der Grundplatte],
       [Messmittel], [Federwaage für die Last am Rad; Shunt 0.15 Ω in der Versorgung des Servos, Spannung mit Oszilloskop Tektronix 2 Series aufgezeichnet],
     )
