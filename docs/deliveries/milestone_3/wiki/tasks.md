@@ -207,6 +207,11 @@ Known Issues Simulator (Erin, 04.12.2026)
 - [ ] **Fehlt:** Sitzungsprotokolle: im Teams-Ordner nur SW2–SW4, Traktanden bis 27.11. (Eric/Samuel)
 - [x] **Fehlt (PR 19):** Commit-Hash bzw. Tag der abgegebenen pren-software-Version (Anhang) *(PR 26: develop 8cc93f1 eingetragen, vor Abgabe prüfen)*
 
+### Schlussbericht (`final_report`, `TODO(schlussbericht)`)
+- [ ] **Prüfen:** Zusammenfassung und Einleitung aus MS3 1:1 übernommen; gemeinsam überarbeiten (Erin + Team)
+- [ ] **Veraltet:** Zusammenfassung «beschreibt das Gesamtkonzept zur Freigabe in Meilenstein 3» und Abschnitt 2.2 Zielsetzung (MS3-Freigabe, 80 % Doku) für den Schlussbericht anpassen
+- [ ] **Fehlt:** Abschnitt 2.2 «Aufbau des Berichts»: Verweise als Text («Kapitel 3» usw.) wieder durch Labels ersetzen, sobald die Kapitel existieren; Aufzählung an die Zielstruktur anpassen (Datenschutz neu als 9.2)
+
 ### Grafiken (`TODO(grafik-stil)`, siehe Abschnitt I)
 - [ ] Neu aus PR 20: Blockschaltbild Energie, Zustandsdiagramm (Übersicht und UML), Kinematik-Skizze, Federwaage- und Oszilloskop-Foto, Handskizzen Testaufbau Servo und DC-Motor (in der DC-Motor-Skizze ist GP16 doppelt beschriftet)
 - [ ] Aus PR 18/19: Ultralytics-Grafiken (training-*.png, «val_batch0_pred.jpg») ggf. im Diagrammstil neu zeichnen, Simulator-Grafiken
