@@ -11,6 +11,8 @@
   logo: image("../../library/assets/hslu-logo.png"),
   team-logo: image("../../library/assets/pren-logo-horizontal.svg"),
   team-symbol: image("../../library/assets/pren-logo-symbol.svg"),
+  // Rendering aus dem CAD-Gesamtmodell (Roboterhund-BG-01), Stand 04.12.2026
+  cover-image: image("assets/titelbild-cad.jpg", width: 100%, height: 7cm, fit: "cover"),
 )
 
 // Meilenstein 3 gemäss Aufgabenstellung (Abschnitt 4.3):
@@ -35,8 +37,11 @@
 
 #include "chapters/datenschutz.typ"
 
-#include "chapters/schlussdiskussion.typ"
+// Schlussdiskussion (Kapitel 10) für MS3 herausgenommen (Erin, 04.12.2026): wird separat für den
+// Schlussbericht überarbeitet, siehe docs/entwuerfe/schlussdiskussion/. Kapiteldatei bleibt hier.
 
 #bibliography("../../library/quellen.bib", title: "Quellenverzeichnis", style: "ieee")
+
+#include "chapters/ki-verzeichnis.typ"
 
 #include "chapters/anhang.typ"

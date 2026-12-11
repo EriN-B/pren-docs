@@ -37,7 +37,7 @@ Als kritisch gelten Funktionen, bei denen ein Versagen den Wettbewerb gefährdet
   caption: [Kritische Funktionen und ihr Nachweis],
 ) <tab-kritische-funktionen>
 
-Noch nicht nachgewiesen sind die Gestenerkennung und die Spracherkennung live auf dem Raspberry Pi sowie die UART-Kommunikation zwischen Raspberry Pi und Pico. Sie werden zu Beginn von PREN2 getestet (@kap-offene-punkte).
+Noch nicht nachgewiesen sind die Gestenerkennung und die Spracherkennung live auf dem Raspberry Pi sowie die UART-Kommunikation zwischen Raspberry Pi und Pico. Sie werden zu Beginn von PREN2 getestet.
 
 // ┌ Abschnitte Objekterkennung, Spracherkennung und Rechenauslastung übernommen aus MS2
 // │ (git show e7c3735:docs/deliveries/milestone_2/chapters/loesungsprinzipien.typ),
@@ -192,7 +192,7 @@ Meilenstein 3 verlangt einen lauffähigen Simulator, der die Befehlserkennung un
 
 Der Simulator ist lauffähig, und dog-core läuft darin ohne Änderung, inklusive Objekt-, Gesten- und Spracherkennung. Die Durchläufe haben zwei Schwächen von dog-core aufgedeckt, die daraufhin behoben werden konnten: Der Zustand «searching» brach ursprünglich ab, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte (behoben durch Aussetzer-Überbrückung, aktive Kopfneigung und Wiederaufnahmesequenz, @kap-simulator-nutzen), und das vorgesehene Erkennungsmodell fand den Knochen auf dem Spielfeld kaum (behoben mit einem nachtrainierten Modell, @kap-test-knochenerkennung).
 
-Zwei Schwächen sind noch offen: Die Fundgeste entspricht noch nicht dem vorgesehenen Ablauf, und beim Zurückgehen prallt der Roboter auf den Knochen, weil er nicht zuerst rückwärts fährt. Der Befehl «Hier» wurde nicht geprüft, da er im aktuellen Stand noch nicht funktioniert; der Fokus lag bewusst auf «Such» (@tab-known-issues).
+Zwei Schwächen sind noch offen: Die Fundgeste entspricht noch nicht dem vorgesehenen Ablauf, und beim Zurückgehen prallt der Roboter auf den Knochen, weil er nicht zuerst rückwärts fährt. Der Befehl «Hier» wurde nicht geprüft, da er im aktuellen Stand noch nicht funktioniert; der Fokus lag bewusst auf «Such».
 
 #pagebreak()
 == Knochenerkennung mit nachtrainiertem Modell <kap-test-knochenerkennung>
@@ -471,8 +471,7 @@ Das Bein ist ein Viergelenk (@fig-bein-kinematik). Der Servo dreht den Oberschen
   caption: [Kinematik des Beins (Prototyp «Hundebein»), eingefahren und im Stand],
 ) <fig-bein-kinematik>
 
-Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@tab-gewicht).
-// TODO: Vollständige Gewichtsabschätzung (im Versuchsbericht «Anhang C») in den Anhang aufnehmen.
+Deshalb wurde das Gewicht mit der Gewichtsabschätzung des Teams abgeschätzt, um die tatsächliche Last zu kennen. @tab-gewicht zeigt den Stand, mit dem der Versuch ausgelegt wurde. Die vollständige, nachgeführte Gewichtsabschätzung steht im Anhang (@tab-gewicht-anhang).
 
 #figure(
   {
@@ -489,11 +488,11 @@ Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@ta
       [*Gesamt*], [], [*2417 g*],
     )
   },
-  caption: [Gewichtsabschätzung (Auszug)],
+  caption: [Gewichtsabschätzung zum Zeitpunkt der Versuchsauslegung (Auszug)],
 ) <tab-gewicht>
 // TODO: Fahrmotoren 720 g = 2 × NFP-GW4058 (Schneckengetriebe); gewählt ist der DCGM-3865 (ca. 177 g/Stk.). Mit Jan klären.
 
-Für die Auslegung zählt der Körper aus Torso und Kopf mit rund 1.5 kg, den die Beine heben. Mit Sicherheitsfaktor 2 wurde der Antrieb auf 3 kg ausgelegt. Bei gleichmässiger Verteilung auf vier Beine und ohne Stossfaktor folgt daraus die Kraft, die ein Bein heben muss:
+Für die Auslegung zählt der Körper aus Torso und Kopf mit rund 1.5 kg, den die Beine heben. In der nachgeführten Abschätzung ist der Akku mit 400 g statt 630 g eingesetzt, der Körper wiegt damit rund 1.3 kg (@tab-gewicht-anhang). Die folgende Auslegung liegt damit auf der sicheren Seite. Mit Sicherheitsfaktor 2 wurde der Antrieb auf 3 kg ausgelegt. Bei gleichmässiger Verteilung auf vier Beine und ohne Stossfaktor folgt daraus die Kraft, die ein Bein heben muss:
 
 $ F_"Bein" = (m_"Ausl" dot g) / 4 = (3 "kg" dot 9.81 "m/s"^2) / 4 = 7.4 "N" $
 
@@ -613,7 +612,7 @@ Als Schadensbegrenzung für Risiko 23 sind in der Risikoanalyse kleinere Beine v
 // │ (OneDrive Abgaben/Schlussdokumentation). Das Dokument ist als «WIP» markiert.
 // │ Wortlaut übernommen, nur Rechtschreibung und Grammatik korrigiert. Zwischentitel als
 // └ Unterabschnitte, Bildunterschriften neu (im Original keine).
-// TODO: Vor der Abgabe mit den Verfassenden prüfen, ob der Testbericht fertig ist (Stand WIP).
+// Abgeglichen mit der aktuellen Fassung im Abgabeordner (Stand 04.12.2026, 10:48): Wortlaut unverändert.
 
 === Einleitung und Zweck <kap-test-motoren-zweck>
 
