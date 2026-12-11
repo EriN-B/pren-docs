@@ -471,7 +471,8 @@ Das Bein ist ein Viergelenk (@fig-bein-kinematik). Der Servo dreht den Oberschen
   caption: [Kinematik des Beins (Prototyp «Hundebein»), eingefahren und im Stand],
 ) <fig-bein-kinematik>
 
-Deshalb wurde das Gewicht in der Excel-Tabelle «Abschätzung Gewicht» abgeschätzt, um die tatsächliche Last zu kennen (@tab-gewicht; vollständige Übersicht im Anhang, @kap-anhang-gewicht).
+Deshalb wurde das Gewicht abgeschätzt, um die tatsächliche Last zu kennen (@tab-gewicht).
+// TODO: Vollständige Gewichtsabschätzung (im Versuchsbericht «Anhang C») in den Anhang aufnehmen.
 
 #figure(
   {
@@ -488,7 +489,7 @@ Deshalb wurde das Gewicht in der Excel-Tabelle «Abschätzung Gewicht» abgesch�
       [*Gesamt*], [], [*2417 g*],
     )
   },
-  caption: [Gewichtsabschätzung (Auszug aus der Excel-Tabelle «Abschätzung Gewicht», siehe @kap-anhang-gewicht)],
+  caption: [Gewichtsabschätzung (Auszug)],
 ) <tab-gewicht>
 // TODO: Fahrmotoren 720 g = 2 × NFP-GW4058 (Schneckengetriebe); gewählt ist der DCGM-3865 (ca. 177 g/Stk.). Mit Jan klären.
 
@@ -527,7 +528,7 @@ Ein Schlitten auf einer senkrechten Linearführung ersetzt den Rumpf und trägt 
 
 === Erwartung aus der NX-Simulation <kap-test-bein-erwartung>
 
-NX liefert für 7.4 N pro Bein ein maximales Moment von rund 862 N·mm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @towerpro-mg946r.
+NX liefert für 7.4 N pro Bein ein maximales Moment von rund 0.862 Nm bei 90° Drehwinkel im NX-Modell (@fig-nx-moment). Das liegt unter dem Haltemoment des Servos von 1.52 Nm bei 7.2 V @towerpro-mg946r.
 
 // TODO(grafik-stil): NX-Export 1:1 übernommen (Farbverlauf, NX-Schrift). Am Ende als eigener
 //   Graph im einheitlichen Stil neu zeichnen (NX-Daten als CSV, Farbe stil.reihen.at(0)).
