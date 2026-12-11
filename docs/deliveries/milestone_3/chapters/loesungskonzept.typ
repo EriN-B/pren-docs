@@ -582,7 +582,7 @@ Der Raspberry Pi sendet Befehle an den Pico (@tab-uart-befehle). Felder, die nic
       [`drive`], [`{"speed": 3, "angle": 0}`], [Fahrgeschwindigkeit (cm/s) und Lenkwinkel (rad) dauerhaft einstellen],
       [`rotate`], [`1.570796`], [An Ort um den Winkel (rad) drehen, danach anhalten],
       [`stop`], [`true`], [Fahrt und Drehung stoppen],
-      [`sitz`, `platz`, `auf`], [`true`], [Haltung einnehmen],
+      [`sitz`, `platz`, `auf`, `vorderbeine_runter`], [`true`], [Haltung einnehmen (`vorderbeine_runter`: Vorderbeine senken, z. B. für «Brav»)],
       [`brav`], [`true`], [Sequenz «Brav» ausführen],
       [`signal_found`], [`true`], [Fundsignal einmal ausführen],
       [`head_tilt`], [`0.523599`], [Kopf auf absoluten Neigungswinkel bewegen (begrenzt auf ±π/4)],
