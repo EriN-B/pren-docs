@@ -84,7 +84,7 @@ Die folgenden Abschnitte beschreiben das Konzept nach Fachbereichen: Mechanik (@
 
 === Fortbewegung <kap-basis-fortbewegung>
 
-Der Roboterhund bewegt sich auf vier Beinen fort, an deren Enden je ein Rad sitzt. Die eigentliche Fortbewegung erfolgt rollend über die Räder, während die Beine für die Höhenverstellung und die Körperhaltungen «Sitz», «Platz» und «Auf» genutzt werden. Gelenkt wird über unterschiedliche Raddrehzahlen der linken und rechten Seite (Differenzialantrieb). Dadurch kann sich der Roboter auch an Ort drehen, beispielsweise beim Befehl «Such» in Richtung Suchbereich.
+Der Roboterhund bewegt sich auf vier Beinen fort, an deren Enden je ein Rad sitzt. Die vorderen Räder sind angetrieben was die Fortbewegung ermöglicht, während die Beine für die Höhenverstellung und die Körperhaltungen «Sitz», «Platz» und «Auf» genutzt werden. Gelenkt wird über unterschiedliche Raddrehzahlen der linken und rechten Seite (Differenzialantrieb). Dadurch kann sich der Roboter auch an Ort drehen, beispielsweise beim Befehl «Such» in Richtung Suchbereich.
 
 Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energieeffizienter und einfacher zu regeln, da kein Gleichgewicht beim Gehen gehalten werden muss. Durch die Beine bleibt das Erscheinungsbild eines Hundes trotzdem erhalten.
 
@@ -97,13 +97,13 @@ Gegenüber Laufbeinen ist die Fortbewegung auf Rädern deutlich schneller, energ
 Der Aufbau folgt der Variante «Spass» (@kap-variante-spass). Der Rumpf besteht aus einem 3D-gedruckten Grundkörper mit Deckel und trägt Akku, Raspberry Pi 4, Pico 2, Wandler und die Servos der Beine. An den vier Ecken sitzen Beinhalter, an denen je ein Knickbein befestigt ist. Der Kopf ist über ein Kopfgelenk mit dem Rumpf verbunden und trägt Kamera, Ultraschallsensor, Mikrofon und die beiden LED-Matrizen.
 
 #thema[Beine]
-Jedes Bein ist ein Viergelenk (@fig-bein-kinematik): Ein Servo Digital Servo 946R MG dreht über einen Antriebshebel den Oberschenkel, eine Schwinge führt den Unterschenkel, und am Fuss sitzt das Rad. Zwischen der eingefahrenen Stellung und dem Stand hebt das Bein den Rumpf um 130 mm. Damit nimmt der Roboter die Haltungen «Sitz» (Hinterbeine eingefahren), «Platz» (alle Beine eingefahren) und «Auf» ein. Der Beinprüfstand hat gezeigt, dass ein Bein die Auslegungslast mit Reserve hebt, der Servo dabei aber nahe an seinem Haltemoment arbeitet (@kap-test-beinpruefstand).
+Jedes Bein ist ein Viergelenk (@fig-bein-kinematik): Ein Servo Digital Servo 946R MG dreht über einen Antriebshebel den Oberschenkel, eine Schwinge führt den Unterschenkel, und am Fuss sitzt das Rad. Zwischen der eingefahrenen Stellung und dem Stand hebt das Bein den Rumpf um ca. 65 mm. Damit nimmt der Roboter die Haltungen «Sitz» (Hinterbeine eingefahren), «Platz» (alle Beine eingefahren) und «Auf» ein. Der Beinprüfstand hat gezeigt, dass ein Bein die Auslegungslast mit Reserve hebt, der Servo dabei aber nahe an seinem Haltemoment arbeitet (@kap-test-beinpruefstand).
 
 #thema[Räder und Antrieb]
-Vorne sitzen zwei angetriebene Räder mit 80 mm Durchmesser, hinten zwei Omni-Räder mit ebenfalls 80 mm Durchmesser. Alle Räder werden selbst gedruckt. Die Vorderräder werden je von einem Getriebemotor DCGM-3865 mit Hall-Encoder angetrieben (@tab-radmotor). Die Omni-Räder rollen quer zur Fahrtrichtung frei ab, sodass die Hinterachse beim Drehen an Ort nicht radiert. Bei der Leerlaufdrehzahl von 240 min#super[−1] ergibt sich mit 80 mm Durchmesser eine theoretische Geschwindigkeit von rund 1 m/s, unter Last entsprechend weniger (Anforderung 1.12: mindestens 0.5 m/s, @kap-ber-geschwindigkeit).
+Vorne sitzen zwei angetriebene Räder mit 80 mm Durchmesser, hinten zwei Omni-Räder mit ebenfalls 80 mm Durchmesser. Alle Räder werden selbst gedruckt. Die Vorderräder werden je von einem Getriebemotor DCGM-3865 mit Hall-Encoder angetrieben (@tab-radmotor). Die Omni-Räder rollen quer zur Fahrtrichtung frei ab, sodass die Hinterachse beim Drehen nicht schleift. Bei der Leerlaufdrehzahl von 240 min#super[−1] ergibt sich mit 80 mm Durchmesser eine theoretische Geschwindigkeit von rund 1 m/s, unter Last entsprechend weniger (Anforderung 1.12: mindestens 0.5 m/s, @kap-ber-geschwindigkeit).
 
 #thema[Kopf und Schwanz]
-Ein weiterer Servo 946R MG neigt den Kopf, damit der Knochen bei der Annäherung im Bild bleibt (@kap-basis-erkennung). Ein Mikroservo SG90 bewegt den Schwanz als Teil der Reaktion auf Befehle.
+Ein weiterer Servo 946R MG neigt den Kopf, damit der Knochen bei der Annäherung im Bild bleibt (@kap-basis-erkennung). Das neigen des Kopfes kann auch als Reaktion verwendet werden. Ein Mikroservo SG90 bewegt den Schwanz als Teil der Reaktion auf Befehle.
 
 #vor-risiko(
   ([Fahren auf Rädern ist schneller und einfacher zu regeln als Laufen], [Haltungen «Sitz», «Platz» und «Auf» mit einem Servo pro Bein], [Omni-Räder hinten ermöglichen Drehen an Ort ohne Lenkung]),
