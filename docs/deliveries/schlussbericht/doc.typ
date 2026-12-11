@@ -1,0 +1,45 @@
+#import "../../library/template.typ": pren-report
+
+#show: pren-report.with(
+  title: "Schlussbericht Konzeptphase PREN1",
+  module: "PREN1 – Produktentwicklung HS26",
+  team: "Team 03",
+  members: ("Frick Eric Alexander", "Gerber Cédric", "Felder Samuel Sven", "Grisiger Jan Luca", "Kürsener Lee", "Bachmann Erin"),
+  coach: "Markus Thalmann",
+  milestone: "Schlussbericht",
+  date: datetime(year: 2027, month: 1, day: 8),
+  logo: image("../../library/assets/hslu-logo.png"),
+  team-logo: image("../../library/assets/pren-logo-horizontal.svg"),
+  team-symbol: image("../../library/assets/pren-logo-symbol.svg"),
+  cover-image: image("assets/titelbild-cad-hell.png"),
+)
+
+// Schlussbericht Konzeptphase PREN1 gemäss Aufgabenstellung (Abschnitt 4.3):
+// Teil der MEP, Abgabe 08.01.2027
+// Aufbau gemäss Input 10 «Aufbau PREN1-Bericht» (gleiche Kapitel wie Meilenstein 3)
+
+#include "chapters/zusammenfassung.typ"
+
+#include "chapters/einleitung.typ"
+
+#include "chapters/projektmanagement.typ"
+
+#include "chapters/anforderungen.typ"
+
+#include "chapters/funktionszerlegung.typ"
+
+#include "chapters/loesungsfindung.typ"
+
+#include "chapters/loesungskonzept.typ"
+
+#include "chapters/testnachweis.typ"
+
+#include "chapters/datenschutz.typ"
+
+#include "chapters/schlussdiskussion.typ"
+
+#bibliography("../../library/quellen.bib", title: "Quellenverzeichnis", style: "ieee")
+
+#include "chapters/ki-verzeichnis.typ"
+
+#include "chapters/anhang.typ"
