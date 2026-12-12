@@ -191,33 +191,35 @@ Der Sim-Host lädt dog-core aus einer eigenen Python-Umgebung, die ein Skript au
 
 === Datenfluss
 
-- *dog-core ↔ Pico-Emulator:* JSON-Zeilen über den virtuellen seriellen Port (115200 Baud 8N1 wie auf dem Roboter). Der Emulator sendet Messwerte (Encoder, IMU, Ultraschall, Not-Aus). Fahrbefehle verfallen nach 0.5 s, wenn sie nicht erneuert werden, damit der Roboter anhält, wenn dog-core nicht mehr antwortet.
+- *dog-core ↔ Pico-Emulator:* JSON-Zeilen über den virtuellen seriellen Port (115200 Baud 8N1 wie auf dem Roboter). Der Emulator sendet alle 50 ms die Telemetrie gemäss @kap-schnittstellen (Encoder, Richtung, Ultraschall, Taster). Fahrbefehle verfallen nach 0.5 s, wenn sie nicht erneuert werden, damit der Roboter anhält, wenn dog-core nicht mehr antwortet.
 - *MuJoCo ↔ Pico-Emulator:* Der Emulator setzt Servo- und Radsollwerte im Modell und liest Encoder und IMU aus.
 - *MuJoCo → SimCamera → dog-core:* Die Hundekamera wird mit 640 × 480 Pixeln und 30 Bildern pro Sekunde gerendert. Die Gestenerkennung von dog-core erhält stattdessen das Bild der Laptop-Webcam, da die gerenderte Welt keine Hände enthält.
 - *Sim-Host ↔ Viewer:* WebSocket. Beim Verbinden sendet der Sim-Host die Szene (Form, Grösse und Farbe jedes Körpers, Dreiecke der CAD-Teile). Danach folgen rund 30-mal pro Sekunde die Posen, Gelenke, Sensorwerte, der Zustand von dog-core und die Erkennungen, dazu die neuen Logzeilen. Das Kamerabild von dog-core (15 Bilder/s) und das Webcam-Bild (10 Bilder/s) werden als JPEG übertragen. Der Viewer sendet Bedienbefehle zurück (Pico-Befehle, Platzieren, Not-Aus, Reset).
 
 === UART-Protokoll im Pico-Emulator
 
-Der Emulator spricht zwei Protokolle auf demselben Port: das bisherige Protokoll, das dog-core verwendet, und einen Vorschlag nach der Schnittstellendefinition des Teams vom 13.11.2026. Damit kann dog-core schrittweise umgestellt werden. Fehlerhafte Nachrichten werden protokolliert und ignoriert. @tab-anhang-sim-uart zeigt die Unterschiede.
+Der Emulator spricht genau das UART-Protokoll aus @kap-schnittstellen, dasselbe wie dog-core. Fehlerhafte Nachrichten werden protokolliert und ignoriert. Wo das Protokoll noch nichts festlegt, trifft der Emulator die Annahmen in @tab-anhang-sim-uart.
 
 #figure(
   {
     set text(size: 9pt)
     table(
-      columns: (auto, 1fr, 1fr),
+      columns: (auto, 1fr),
       align: left,
-      table.header([Thema], [Bisher (dog-core)], [Schnittstellendefinition (Vorschlag)]),
-      [Fahren], [`drive` mit Geschwindigkeit in m/s und Lenkwinkel], [Sollgeschwindigkeit links und rechts in mm/s],
-      [Drehen], [`rotate` um einen Winkel, der Pico regelt über die IMU], [der Raspberry Pi steuert über die beiden Radgeschwindigkeiten],
-      [Haltung], [`auf`, `sitz`, `platz`, `vorderbeine_runter`], [`pose` mit STEHEN, SITZ, PLATZ, VORDERBEINE_RUNTER],
-      [Kopfneigung], [`head_tilt` mit Neigungswinkel `deg` (positiv nach unten)], [noch nicht in der Schnittstellendefinition festgelegt],
-      [Messwerte], [Odometrie alle 50 ms: Wegstrecke links/rechts, Richtung], [Messpaket alle 20 ms: Encoder, Beschleunigung, Drehrate, Ultraschall, Servowinkel (inkl. `neck_tilt`), Not-Aus],
+      table.header([Thema], [Annahme im Emulator]),
+      [Vorzeichen], [Positive Werte bei `rotate`, Lenkwinkel und `heading_rad` drehen im Uhrzeigersinn, positives `head_tilt` neigt den Kopf nach unten],
+      [Lenkwinkel], [Wie bei einem Fahrrad mit dem Abstand von Antriebsachse zu Stützrädern: Drehrate = Geschwindigkeit · tan(Winkel) / Radstand],
+      [Drehen], [`rotate` mit 90°/s über die IMU, gegen Ende langsamer, fertig innerhalb von 2°],
+      [Fahrbefehle], [`drive` verfällt nach 0.5 s ohne Erneuerung; dog-core erneuert alle 0.1 s],
+      [Ultraschall], [`null`, wenn innerhalb von 4 m nichts gemessen wird],
+      [Taster], [Der simulierte Roboter hat keinen, `search_button` ist immer `false`],
+      [Not-Aus], [Bremst die Räder, wird aber nicht über UART gemeldet (offener Punkt in @kap-schnittstellen)],
     )
   },
-  caption: [UART-Protokolle im Pico-Emulator],
+  caption: [Annahmen des Pico-Emulators zum UART-Protokoll],
 ) <tab-anhang-sim-uart>
 
-Das vorgeschlagene Messpaket passt bei 115200 Baud nicht auf die Leitung (rund 350 Byte bei 50 Hz, also 17.5 kB/s gegenüber 11.5 kB/s). Abhilfe sind eine höhere Baudrate, ein binäres Format, kürzere Schlüssel oder eine tiefere Rate.
+Eine Telemetrienachricht des Emulators umfasst 138 bis rund 145 Byte, bei 20 Hz also höchstens rund 2.9 kB/s, etwa ein Viertel der Kapazität bei 115200 Baud. Ein Befehl umfasst rund 180 Byte; da dog-core `drive` alle 0.1 s erneuert, bleiben die Befehle unter 2 kB/s.
 
 === Robotermodell
 
