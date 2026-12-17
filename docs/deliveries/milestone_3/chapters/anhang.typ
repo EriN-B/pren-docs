@@ -16,7 +16,7 @@ Die vollständigen Arbeitsdateien, Excel-Tabellen, Messdaten und weiteren Unterl
     set text(size: 9pt)
     set par(justify: false)
     table(
-      columns: (1fr, 1.4fr, auto),
+      columns: (1.3fr, 1.4fr, auto),
       align: left + top,
       table.header([Datei / Ordner], [Inhalt], [Verweis]),
       [`Projektplan_v1.xlsx`], [Detaillierter Zeitplan und Aufgaben pro Semesterwoche], [@kap-roadmap],
