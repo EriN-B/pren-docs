@@ -158,7 +158,7 @@ Das Konzept deckt alle Kernfunktionen ab, und die Knochenerkennung sowie der Sim
 #thema[Offene Punkte]
 - *Knochen berühren:* Der Ultraschallsensor sieht den Knochen nicht, und mit gesenkten Vorderbeinen bleibt die Schnauze 226 mm über dem Boden (@kap-simulator-nutzen). Wie der Roboter den Knochen berührt, ist noch zu lösen.
 - *Tests auf dem Raspberry Pi:* Gesten- und Spracherkennung live über Kamera und Mikrofon sowie Inferenzzeit und CPU-Auslastung des nachtrainierten Modells (@kap-test-knochenerkennung).
-- *UART-Protokoll:* Format (JSON oder binär), Not-Aus in der Telemetrie und Befehle für die Haltungen festlegen (@kap-schnittstellen).
+- *UART-Protokoll:* Das binäre Protokoll ist mit der Elektronik vereinbart (@kap-schnittstellen). dog-core und der Pico-Emulator sprechen noch JSON und müssen umgestellt werden.
 - *Elektronik:* 7.2-V-Wandler als eigenes PCB fertigstellen, Entscheide zu Hauptschalter und Akkuüberwachung (@kap-energieversorgung).
 - *Mechanik:* Finales Rad konstruieren, Gewichtsabschätzung mit den gewählten Radmotoren nachführen, Haftung der gedruckten Räder prüfen.
 - *Kunststück:* Kunststück festlegen und umsetzen (Anforderung 2.09).

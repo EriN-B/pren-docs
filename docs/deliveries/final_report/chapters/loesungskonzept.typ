@@ -540,17 +540,17 @@ Das Zustandsdiagramm (@fig-zustandsdiagramm) zeigt die zulässigen Übergänge i
 
 == Schnittstellen <kap-schnittstellen>
 
-// Neu (Claude, 04.12.2026). Quellen: «Konzeption/UART/UART_PROTOCOL.docx» und «UART_PROTOCOL_Kommentar_SAFE.docx»
-// (Teams-Ordner), Pinbelegung V2 (@kap-anhang-pinbelegung), Simulator-Doku (@kap-anhang-simulator).
-// TODO: UART-Protokoll im Team festlegen (JSON oder binär gemäss Kommentar SAFE, Not-Aus im Protokoll,
-//       sitz/platz oder legs_front/legs_back) und diesen Abschnitt nachführen.
+// Stand 18.12.2026: binäres UART-Protokoll, mit der Elektronik vereinbart («UART_PROTOCOL.docx»).
+// Ersetzt das JSON-Protokoll aus Meilenstein 3. dog-core und der Pico-Emulator sprechen noch JSON (siehe @kap-anhang-simulator).
 
 Die zentrale Kommunikationsschnittstelle zwischen den beiden Rechnern (Raspberry Pi 4 und Raspberry Pi Pico 2) ist die serielle UART-Verbindung (Raspberry Pi UART0 auf GPIO14/15 ↔ Pico UART1 auf GP4/GP5; alternativ über USB möglich). Die vollständige Pinbelegung aller Anschlüsse steht im Anhang (@kap-anhang-pinbelegung).
 
 #thema[UART-Protokoll Raspberry Pi ↔ Pico]
-Die Kommunikation läuft mit 115200 Baud im Format 8N1. Jede Nachricht ist ein kompaktes JSON-Objekt auf einer Zeile, abgeschlossen mit einem Zeilenumbruch. In beiden Richtungen wird jeweils das vollständige Objekt gesendet. Geschwindigkeiten werden in cm/s, Distanzen in cm und Winkel im Bogenmass übertragen.
+Die Kommunikation läuft mit 115200 Baud im Format 8N1. Auf Vorschlag der Elektronik werden feste Binärframes übertragen, die der Pico direkt aus dem UART-Buffer in ein C-Struct kopieren kann. Der Raspberry Pi übersetzt intern zwischen seinen eigenen Datenstrukturen und diesen Frames, auf dem Pico ist also kein Parsen nötig.
 
-Der Raspberry Pi sendet Befehle an den Pico (@tab-uart-befehle). Felder, die nicht gesetzt sind, enthalten `null`.
+Jeder Frame besteht aus dem Startbyte `0xA5`, einem Typbyte (`0x01` Befehl, `0x81` Telemetrie), dem Struct und einer CRC-8 (Polynom `0x07`) über Typ und Struct. Die Daten liegen in Little Endian und ohne Füllbytes (`packed`) vor, Flags sind feste Bitmasken. Startbyte und CRC erlauben es dem Empfänger, nach einem verlorenen Byte wieder Tritt zu fassen: Er wartet auf `0xA5`, nimmt die Länge aus dem Typ und prüft die CRC. Stimmt sie nicht, sucht er ein Byte weiter.
+
+Der Raspberry Pi sendet alle 50 ms den vollständigen Sollzustand (@tab-uart-befehle), auch wenn sich nichts geändert hat. Radgeschwindigkeiten und Kopfneigung gelten immer und sofort. Zum Lenken schickt der Raspberry Pi unterschiedliche Sollwerte für das linke und das rechte Rad, zum Drehen an Ort gegenläufige. Der Pico regelt damit nur zwei Drehzahlen und braucht keine Kinematik. Die Auflösung von 0.1 min#super[−1] entspricht beim 80-mm-Rad 0.04 cm/s und reicht auch für die langsame Fahrt beim Knochen.
 
 #figure(
   {
@@ -559,41 +559,47 @@ Der Raspberry Pi sendet Befehle an den Pico (@tab-uart-befehle). Felder, die nic
     table(
       columns: (auto, auto, 1fr),
       align: left + top,
-      table.header([Feld], [Beispielwert], [Bedeutung]),
-      [`drive`], [`{"speed": 3, "angle": 0}`], [Fahrgeschwindigkeit (cm/s) und Lenkwinkel (rad) dauerhaft einstellen],
-      [`rotate`], [`1.570796`], [An Ort um den Winkel (rad) drehen, danach anhalten],
-      [`stop`], [`true`], [Fahrt und Drehung stoppen],
-      [`sitz`, `platz`, `auf`, `vorderbeine_runter`], [`true`], [Haltung einnehmen (`vorderbeine_runter`: Vorderbeine senken, z. B. für «Brav»)],
-      [`brav`], [`true`], [Sequenz «Brav» ausführen],
-      [`signal_found`], [`true`], [Fundsignal einmal ausführen],
-      [`head_tilt`], [`0.523599`], [Kopf auf absoluten Neigungswinkel bewegen (begrenzt auf ±π/4)],
+      table.header([Feld], [Typ], [Bedeutung]),
+      [`speed_left`], [`int16`], [Sollgeschwindigkeit linkes Rad in 0.1 min#super[−1], positiv vorwärts],
+      [`speed_right`], [`int16`], [Sollgeschwindigkeit rechtes Rad in 0.1 min#super[−1], positiv vorwärts],
+      [`head_tilt`], [`int8`], [Kopfneigung in 0.5°, −80 bis +100 (−40° bis +50°), positiv nach unten],
+      [`flags`], [`uint8`], [Bit 0 `LEGS_FRONT`, Bit 1 `LEGS_BACK`, Bit 2 `BRAV`, Bit 3 `SIGNAL_FOUND`],
+      [`seq`], [`uint8`], [Transaktionsnummer, +1 bei jedem Frame],
     )
   },
-  caption: [UART-Befehle vom Raspberry Pi an den Pico],
+  caption: [UART-Befehl vom Raspberry Pi an den Pico (`Instructions_t`)],
 ) <tab-uart-befehle>
 
-Der Pico sendet alle 50 ms (20 Hz) die aktuellen Messwerte, auch im Stillstand (@tab-uart-telemetrie).
+Für das Verhalten des Pico gelten folgende Regeln:
+
+- *Haltungen:* Die beiden Bein-Bits kodieren vier feste Haltungen: 00 «Auf», 01 «Sitz», 10 Vorderbeine runter, 11 «Platz». Die Servowinkel pro Haltung legt die Firmware fest.
+- *Stopp:* Einen eigenen Stopp-Befehl gibt es nicht. Beide Radgeschwindigkeiten auf 0 bremsen die Räder mit Rampe, die Servos bleiben in ihrer Haltung.
+- *Einmal-Befehle:* `BRAV` und `SIGNAL_FOUND` starten, wenn das Bit von 0 auf 1 wechselt. Bleibt das Bit auf 1, passiert nichts weiter. Der Raspberry Pi setzt es für einige Frames und danach wieder auf 0.
+- *Watchdog:* Kommt 500 ms lang kein gültiger Frame, stoppt der Pico die Räder. So bleibt der Roboter stehen, wenn der Raspberry Pi abstürzt oder die Verbindung unterbrochen ist.
+
+Die Neutralstellung des Kopfs (0) entspricht dem CAD, die Kamera ist dort bereits um 20° nach unten geneigt. Der Raspberry Pi braucht bis 35° nach oben, um die Person und ihre Gesten zu sehen, und bis 45° nach unten für den Knochen direkt vor der Schnauze. Mit Reserve ergibt sich der Bereich von −40° bis +50°. Im Simulator wurde dafür ein Moment von 1.0 Nm bei einem geschätzten Kopfgewicht von 0.25 kg angenommen.
+// TODO: Kopfgewicht am echten Kopf prüfen und bestätigen, dass der Servo 1.0 Nm im ganzen Bereich schafft.
+
+Der Pico sendet alle 50 ms die Messwerte (@tab-uart-telemetrie), auch im Stillstand. Der Raspberry Pi zeichnet daraus Position und Richtung für die Rückkehr ins Startfeld auf (@kap-basis-navigation). Die Radwege sind vorzeichenbehaftet, weil der Roboter auch rückwärts fährt.
 
 #figure(
   {
     set text(size: 9pt)
     set par(justify: false)
     table(
-      columns: (auto, 1fr),
+      columns: (auto, auto, 1fr),
       align: left + top,
-      table.header([Feld], [Bedeutung]),
-      [`encoder_odometry.left_distance_cm`, `…right_distance_cm`], [Vorzeichenbehafteter Gesamtweg des linken bzw. rechten Rads (cm)],
-      [`heading_rad`], [Richtungswinkel aus der IMU (rad)],
-      [`ultrasonic_cm`], [Zuletzt gemessene Ultraschalldistanz (cm)],
-      [`search_button`], [Entprellter Zustand des Tasters],
+      table.header([Feld], [Typ], [Bedeutung]),
+      [`dist_left`], [`int16`], [Gesamtweg des linken Rads seit Start in mm, positiv vorwärts],
+      [`dist_right`], [`int16`], [Gesamtweg des rechten Rads seit Start in mm, positiv vorwärts],
+      [`ultrasonic`], [`uint16`], [Ultraschalldistanz in mm, `0xFFFF` ohne Echo],
+      [`ack_seq`], [`uint8`], [`seq` des zuletzt empfangenen Befehls],
     )
   },
-  caption: [UART-Telemetrie vom Pico an den Raspberry Pi],
+  caption: [UART-Telemetrie vom Pico an den Raspberry Pi (`SensorData_t`)],
 ) <tab-uart-telemetrie>
 
-Eine Telemetrienachricht umfasst rund 130 Byte. Bei 20 Hz sind das etwa 2.6 kB/s, deutlich unter der Kapazität der Leitung von rund 11.5 kB/s bei 115200 Baud. Der Simulator nutzt dasselbe Protokoll über einen virtuellen seriellen Port; Fahrbefehle verfallen dort nach 0.5 s, wenn sie nicht erneuert werden (@kap-anhang-simulator).
-
-Offen sind noch drei Punkte: Die Elektronik schlägt ein binäres Format mit Bitfeld für die Befehle vor, was die Auswertung auf dem Pico vereinfacht und die Datenmenge senkt. Der Not-Aus fehlt bisher in der Telemetrie. Und `heading_rad` setzt die IMU voraus, die nur noch als optionales Backup vorgesehen ist (@kap-basis-navigation).
+Ein Befehlsframe umfasst 10 Byte, ein Telemetrieframe 10 Byte. Bei je 20 Hz sind das zusammen 400 Byte/s, rund 3.5 % der Kapazität der Leitung von etwa 11.5 kB/s bei 115200 Baud.
 
 == Berechnungen <kap-berechnungen>
 
@@ -665,7 +671,7 @@ Der Simulator besteht aus drei Teilen, die auf einem Laptop laufen (@fig-simulat
   caption: [Aufbau des Simulators: dog-core läuft unverändert, der Sim-Host ersetzt die Hardware.],
 ) <fig-simulator-architektur>
 
-Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwischen Raspberry Pi und Pico (@kap-schnittstellen). dog-core sendet dieselben JSON-Befehle und erhält dieselben Messwerte wie auf dem Roboter. Kamera und Mikrofon öffnet dog-core über dieselben Aufrufe. @tab-simulator-ersatz zeigt, was der Simulator jeweils ersetzt. Die Ablauflogik (@kap-zustandsablauf) bleibt damit unverändert, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). Auch Mischformen sind möglich, z. B. echte Webcam und echtes Mikrofon mit simuliertem Antrieb und gerenderter Hundekamera.
+Die Austauschgrenze zwischen Simulator und Roboter liegt beim UART-Protokoll zwischen Raspberry Pi und Pico (@kap-schnittstellen). dog-core sendet dieselben Befehle und erhält dieselben Messwerte wie auf dem Roboter. Kamera und Mikrofon öffnet dog-core über dieselben Aufrufe. @tab-simulator-ersatz zeigt, was der Simulator jeweils ersetzt. Die Ablauflogik (@kap-zustandsablauf) bleibt damit unverändert, egal ob simulierte oder echte Komponenten angeschlossen sind (Anforderung 6.02). Auch Mischformen sind möglich, z. B. echte Webcam und echtes Mikrofon mit simuliertem Antrieb und gerenderter Hundekamera.
 
 #figure(
   {
@@ -725,7 +731,7 @@ Der Simulator macht die Erkennung testbar, bevor die Hardware existiert. Ein Bei
 Weitere Erkenntnisse, die ohne Hardware gewonnen wurden:
 
 - *Ablauflogik:* Im Simulator zeigte sich, dass der Zustand «Suchen» den Roboter ursprünglich dauerhaft anhielt, wenn der Knochen nach dem ersten Sehen in einzelnen Bildern fehlte. Daraufhin wurden eine Aussetzer-Überbrückung (6 Bilder), eine aktive Kopfneigung (`head_tilt`) zur Verfolgung im Nahbereich sowie eine 15-s-Wiederaufnahmesequenz implementiert.
-- *Schnittstelle:* Der UART-Code von dog-core lief unverändert gegen den Simulator und deckte dabei einen Fehler in der Zeilenaufteilung des simulierten seriellen Ports auf. Die Telemetrie gemäss @kap-schnittstellen umfasst rund 130 bis 150 Byte. Bei 20 Hz sind das höchstens rund 3 kB/s, weit unter den rund 11.5 kB/s der UART-Verbindung bei 115200 Baud. Der virtuelle Port des Simulators hat keine Bandbreitengrenze, die Auslastung der echten Leitung lässt sich so aber vorab rechnerisch prüfen.
+- *Schnittstelle:* Der UART-Code von dog-core lief unverändert gegen den Simulator und deckte dabei einen Fehler in der Zeilenaufteilung des simulierten seriellen Ports auf. Die JSON-Telemetrie des Simulators umfasst rund 130 bis 150 Byte. Bei 20 Hz sind das höchstens rund 3 kB/s, weit unter den rund 11.5 kB/s der UART-Verbindung bei 115200 Baud. Der virtuelle Port des Simulators hat keine Bandbreitengrenze, die Auslastung der echten Leitung lässt sich so aber vorab rechnerisch prüfen.
 - *Sensorik:* Die Kamera allein erkennt nicht, wann der Roboter beim Knochen ist, weil ein angeschobener Knochen im Bild bleibt. Ein waagrecht ausgerichteter Ultraschallsensor in der Brust misst über den flachen Knochen hinweg. Um 45° nach unten geneigt erfasst er ihn kurz vor dem Roboter. Damit beendet dog-core die Suche. Ob der echte Sensor den Knochen so erfasst, muss am Roboter geprüft werden.
 - *Mechanik:* Das CAD-Modell enthält keine Federn. Im Stand («Auf») hält ein vorderer Beinservo im Modell 0.38 Nm, knapp 30 % seines Haltemoments von 1.3 Nm. Mit gesenkten Vorderbeinen sind es 0.68 Nm, rund die Hälfte. Springt ein Servo ungebremst um einen grossen Winkel, kann das Viergelenk in die überkreuzte Lage durchschlagen. Das Modell hat dafür einen Anschlag am Kniegelenk, am echten Bein ist ein mechanischer Anschlag zu prüfen. Bremst die H-Brücke die Räder, während sich die Beine bewegen, blockieren die Servos, weil die Räder beim Spreizen der Beine abrollen müssen. Der Emulator fährt die Servos deshalb mit Rampe und lässt die Räder frei rollen, solange sich die Beine bewegen.
 
