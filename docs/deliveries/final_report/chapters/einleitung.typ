@@ -14,12 +14,8 @@ Die Funktion wird am Ende von PREN2 in einem Wettbewerb geprüft. Der Roboter re
 
 In PREN1 erarbeitet das Team das Lösungskonzept, das in PREN2 als Funktionsmuster gebaut wird @aufgabe. Mit diesem Bericht soll ersichtlich sein, wie das Funktionsmuster realisiert wird. Alle Teilfunktionen sollen im Detail festgelegt und die kritischen Punkte mit Teilfunktionsmustern oder Berechnungen verifiziert sein. Dazu gehört eine erste lauffähige Version des Simulators, der die Befehlserkennung und die Objektsuche visualisiert. 
 
-// TODO(schlussbericht): Verweise wieder als Labels setzen, sobald die Kapitel existieren:
-//   Kapitel 3 → @kap-projektmanagement, Kapitel 4 → @kap-anforderungen, Kapitel 5 → @kap-funktionszerlegung,
-//   Kapitel 6 → @kap-loesungsfindung, Kapitel 7 → @kap-loesungskonzept, Kapitel 8 → @kap-testnachweis,
-//   Abschnitt 9.2 → @kap-datenschutz, Kapitel 9 → @kap-schlussdiskussion.
-//   Nummern gemäss Zielstruktur; Aufzählung an die Zielstruktur anpassen (z. B. Datenschutz neu in Kapitel 9).
-Kapitel 3 beschreibt Ziele, Organisation, Planung mit Soll-Ist-Vergleich und Risiken. Kapitel 4 enthält die Anforderungsliste. Kapitel 5 gliedert das System in Funktionsbereiche und fasst die Technologierecherche zusammen. In Kapitel 6 werden daraus mit dem morphologischen Kasten drei Lösungsvarianten gebildet und mit einer Nutzwertanalyse bewertet. Kapitel 7 beschreibt das gewählte Lösungskonzept mit Mechanik, Elektronik, Software, Schnittstellen, Berechnungen und Simulator. Kapitel 8 weist die kritischen Funktionen mit Tests und Teilfunktionsmustern nach. Abschnitt 9.2 behandelt Datenschutz, Datensicherheit sowie gesellschaftliche und ethische Aspekte, und Kapitel 9 schliesst mit Nachhaltigkeit, Kosten, offenen Punkten und der Reflexion ab.
+// TODO(schlussbericht): Aufzählung an die Zielstruktur anpassen, falls Datenschutz noch als Abschnitt in die Schlussdiskussion wandert.
+@kap-projektmanagement beschreibt Ziele, Organisation, Planung mit Soll-Ist-Vergleich und Risiken. @kap-anforderungen enthält die Anforderungsliste. @kap-funktionszerlegung gliedert das System in Funktionsbereiche und fasst die Technologierecherche zusammen. In @kap-loesungsfindung werden daraus mit dem morphologischen Kasten drei Lösungsvarianten gebildet und mit einer Nutzwertanalyse bewertet. @kap-loesungskonzept beschreibt das gewählte Lösungskonzept mit Mechanik, Elektronik, Software, Schnittstellen, Berechnungen und Simulator. @kap-testnachweis weist die kritischen Funktionen mit Tests und Teilfunktionsmustern nach. @kap-datenschutz behandelt Datenschutz, Datensicherheit sowie gesellschaftliche und ethische Aspekte, und @kap-schlussdiskussion schliesst mit Nachhaltigkeit, Kosten, offenen Punkten und der Reflexion ab.
 
 // Ursprünglich aus Meilenstein 1, Kapitel «Aufgabenskizze».
 // Querformat, damit die Skizze möglichst gross dargestellt wird
