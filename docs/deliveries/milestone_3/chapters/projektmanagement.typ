@@ -317,7 +317,7 @@ Die erfassten Risiken sind in @tab-risikoanalyse aufgeführt. Seit Meilenstein 2
     nr: [R04], funktion: [Audio-Erfassung],
     name: [Qualität des Mikrofons zu schlecht],
     text: [Die Audioqualität des Mikrofons erweist sich als zu schlecht, um die Sprachbefehle zuverlässig erkennen zu können. Noch unklar ist, wie laut es bei der Vorführung wird.],
-    verhindern: ([Test der Spracherkennung in einer lärmigen Umgebung, zuerst mit dem Laptop-Mikrofon und später mit dem richtigen Mikrofon.],),
+    verhindern: ([Test der Spracherkennung in einer lärmigen Umgebung, zuerst mit dem Laptop-Mikrofon und später mit dem richtigen Mikrofon.], [Anderes Mikrofon organisieren.]),
     begrenzen: ([Die Zuschauer um Ruhe bitten und es nochmals versuchen.],),
     w: 2, a: 4,
   ),
