@@ -311,8 +311,6 @@ Der Hauptschalter trennt nur die Peripherie (Servos und Antriebe). Sein Zustand 
 Der Load-Switch liegt zwischen Akku und dem 5-V-Wandler von Pi und Pico. Er ist beim Einschalten standardmässig EIN. Die vorgesehene Abschaltsequenz wird folgendermassen implementiert:
 
 + Der Hauptschalter wird ausgeschaltet. Der Pico erkennt das über den ADC oder GPIO. Servos und Antriebe sind sofort stromlos.
-+ Der Pico signalisiert dem Raspberry Pi, dass er herunterfahren soll. Das läuft nicht über das UART-Protokoll (@kap-schnittstellen).
-  // TODO: Signalweg festhalten (z. B. GPIO-Leitung vom Pico zum Raspberry Pi).
 + Nach einer festgelegten Wartezeit öffnet der Pico den Load-Switch. Pi und Pico sind damit stromlos.
 
 Dieselbe Sequenz soll bei Akku-Unterspannung ausgelöst werden, bevor das BMS hart abschaltet. Die Wartezeit und die Schwelle werden im Test am fertigen Roboter ermittelt.
